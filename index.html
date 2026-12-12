@@ -1,0 +1,2694 @@
+<!DOCTYPE html>
+<html lang="th" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#ff5a6e">
+<title>REWIND · Past Simple vs Past Continuous · By T.OAT</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff5a6e'/%3E%3Cpath d='M34 18 20 32l14 14M48 18 34 32l14 14' stroke='%23fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#fff7ec; --ink:#1c2150; --ink2:#3a4075; --muted:#6c7199; --line:#e9e3f5;
+  --coral:#ff5a6e; --coral2:#ff8a5c; --sun:#ffc23d; --sun2:#ffe07a; --sky:#3b86ff; --sky2:#6fd0ff;
+  --mint:#14c08e; --mint2:#7ee8c2; --violet:#7a5cff; --violet2:#b49bff; --pink:#ff7cc4;
+  --card:#ffffff; --r:22px; --r2:16px;
+  --sh:0 22px 44px -22px rgba(28,33,80,.38), 0 2px 6px rgba(28,33,80,.06);
+  --sh2:0 10px 24px -12px rgba(28,33,80,.35);
+  --font:"Trebuchet MS","Segoe UI","Noto Sans Thai","Sarabun","Leelawadee UI","Thonburi",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);font-size:16px;line-height:1.55;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+img{max-width:100%}
+.hidden{display:none!important}
+
+/* ---------- background ---------- */
+#bgLayer{position:fixed;inset:0;z-index:-3;background:
+  radial-gradient(1200px 600px at 10% -10%,#ffe1ec 0,transparent 60%),
+  radial-gradient(900px 600px at 100% 0,#dff1ff 0,transparent 60%),
+  radial-gradient(900px 700px at 50% 110%,#fff0c9 0,transparent 60%),
+  linear-gradient(180deg,#fffaf2,#fff4e6)}
+#bgImg{position:fixed;inset:0;z-index:-2;background-size:cover;background-position:center;opacity:0;transition:opacity .6s}
+#bgImg.on{opacity:1}
+#bgImg.on::after{content:"";position:absolute;inset:0;background:rgba(255,250,242,.84)}
+.blobs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.blobs i{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;will-change:transform;animation:float 18s ease-in-out infinite alternate}
+.blobs i:nth-child(1){width:240px;height:240px;left:-60px;top:28%;background:radial-gradient(circle at 30% 30%,#ffd36b,#ffb03b 70%,transparent 71%)}
+.blobs i:nth-child(2){width:180px;height:180px;right:-40px;top:12%;background:radial-gradient(circle at 30% 30%,#9fd8ff,#5aa8ff 70%,transparent 71%);animation-duration:22s}
+.blobs i:nth-child(3){width:150px;height:150px;right:12%;bottom:-50px;background:radial-gradient(circle at 30% 30%,#ffb1c8,#ff6f92 70%,transparent 71%);animation-duration:26s}
+@keyframes float{to{transform:translate3d(30px,-40px,0) scale(1.08)}}
+body.testing .blobs i,body.lowfx .blobs i{animation:none}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}}
+
+/* ---------- layout ---------- */
+.scr{display:none;min-height:100vh;padding:18px 18px 90px;animation:scrIn .45s ease both}
+.scr.on{display:block}
+@keyframes scrIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.wrap{max-width:1120px;margin:0 auto}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+.center{text-align:center}
+
+/* ---------- brand ---------- */
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.06em}
+.brand .logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:conic-gradient(from 210deg,var(--coral),var(--sun),var(--mint),var(--sky),var(--violet),var(--coral));box-shadow:var(--sh2);position:relative}
+.brand .logo::after{content:"";position:absolute;inset:4px;border-radius:11px;background:#fff}
+.brand .logo svg{position:relative;z-index:1;width:24px;height:24px}
+.brand b{font-size:20px;background:linear-gradient(90deg,var(--coral),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{display:block;font-size:11px;letter-spacing:.12em;color:var(--muted);font-weight:700;-webkit-text-fill-color:var(--muted)}
+
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(255,255,255,.86);border:1px solid #fff;border-radius:20px;padding:10px 14px;box-shadow:var(--sh2);position:sticky;top:10px;z-index:20}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#f4f1ff;font-weight:700;font-size:14px;color:var(--ink2)}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px rgba(20,192,142,.2)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:14px;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,var(--sky),var(--violet));box-shadow:0 10px 22px -10px rgba(91,80,255,.75), inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s, box-shadow .15s, filter .15s;position:relative;overflow:hidden;white-space:nowrap}
+.btn::before{content:"";position:absolute;left:0;right:0;top:0;height:50%;background:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,0));pointer-events:none}
+.btn:hover{transform:translateY(-2px);filter:saturate(1.1)}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn[disabled]{opacity:.45;pointer-events:none;filter:grayscale(.4)}
+.btn.coral{background:linear-gradient(135deg,var(--coral),var(--coral2));box-shadow:0 10px 22px -10px rgba(255,90,110,.8), inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.mint{background:linear-gradient(135deg,#0fb383,#3dd6a8);box-shadow:0 10px 22px -10px rgba(20,192,142,.8), inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.sun{background:linear-gradient(135deg,#ffae1f,#ffcf4d);color:#4a2c00;box-shadow:0 10px 22px -10px rgba(255,174,31,.85), inset 0 1px 0 rgba(255,255,255,.45)}
+.btn.ghost{background:#fff;color:var(--ink2);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.ghost::before{display:none}
+.btn.sm{padding:8px 13px;font-size:14px;border-radius:11px}
+.btn.xs{padding:5px 9px;font-size:13px;border-radius:9px}
+.btn.big{padding:16px 26px;font-size:18px;border-radius:18px}
+.btn.block{width:100%}
+.iconbtn{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 2px var(--line);font-size:19px;position:relative}
+.badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--coral);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);border:1px solid rgba(255,255,255,.9)}
+.pad{padding:22px}
+h1,h2,h3{margin:0;line-height:1.2}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.kicker{font-size:12px;font-weight:900;letter-spacing:.18em;color:var(--violet)}
+
+/* ---------- splash ---------- */
+#scrSplash{display:none;place-items:center}
+#scrSplash.on{display:grid}
+.loader{width:90px;height:90px;border-radius:50%;background:conic-gradient(var(--coral),var(--sun),var(--mint),var(--sky),var(--violet),var(--coral));-webkit-mask:radial-gradient(circle,transparent 55%,#000 56%);mask:radial-gradient(circle,transparent 55%,#000 56%);animation:spin 1.1s linear infinite;margin:0 auto 18px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;border-radius:30px;overflow:hidden;box-shadow:var(--sh);background:linear-gradient(120deg,#2a2f86,#5b3cd6 45%,#ff5a6e 100%);color:#fff;min-height:250px}
+.hero .heroImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .heroArt{position:absolute;inset:0;width:100%;height:100%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,18,70,.72),rgba(20,18,70,.25) 60%,rgba(20,18,70,0))}
+.hero .inner{position:relative;padding:34px 34px 30px;max-width:640px}
+.hero h1{font-size:clamp(46px,8vw,86px);font-weight:900;letter-spacing:.04em;line-height:.95;text-shadow:0 6px 30px rgba(0,0,0,.25)}
+.hero h1 span{background:linear-gradient(90deg,#ffe07a,#ffb1c8,#9fd8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .vs{display:inline-flex;align-items:center;gap:10px;margin-top:12px;font-weight:800;font-size:clamp(16px,2.4vw,22px);background:rgba(255,255,255,.16);padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35)}
+.hero .vs i{font-style:normal;background:#fff;color:var(--coral);border-radius:8px;padding:0 8px;font-size:14px}
+.hero p{margin:12px 0 0;opacity:.92}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tags span{font-size:12px;font-weight:800;letter-spacing:.08em;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35)}
+
+/* ---------- login ---------- */
+.steps{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px}
+.stepTitle{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;margin-bottom:14px}
+.stepTitle em{font-style:normal;width:32px;height:32px;border-radius:11px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--coral),var(--sun))}
+.classTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.classTab{padding:18px 10px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 2px var(--line);font-weight:900;font-size:24px;color:var(--ink2);transition:.2s;position:relative;overflow:hidden}
+.classTab small{display:block;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.1em}
+.classTab.on{color:#fff;background:linear-gradient(135deg,var(--sky),var(--violet));box-shadow:0 14px 26px -14px rgba(91,80,255,.9);transform:translateY(-2px)}
+.classTab.on small{color:rgba(255,255,255,.85)}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:4px 6px 4px 14px;box-shadow:inset 0 0 0 2px var(--line);margin-bottom:14px}
+.search input{border:0;outline:0;flex:1;padding:10px 0;background:transparent;min-width:0}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;max-height:52vh;overflow:auto;padding:4px}
+.nameBtn{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 2px var(--line);transition:.15s;font-weight:700}
+.nameBtn:hover{box-shadow:inset 0 0 0 2px var(--violet2);transform:translateY(-2px)}
+.nameBtn .no{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--mint),var(--sky))}
+.empty{padding:26px;text-align:center;color:var(--muted);border:2px dashed var(--line);border-radius:18px}
+.foot{margin-top:26px;text-align:center;color:var(--muted);font-size:13px}
+.adminLink{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 2px var(--line);font-weight:800;color:var(--ink2);margin-top:8px}
+
+/* ---------- hub ---------- */
+.greet{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin:18px 0}
+.greet .hello{position:relative;overflow:hidden;background:linear-gradient(135deg,#fff 55%,#fff1f4 80%,#eef3ff)}
+.greet .hello::after{content:"⏪";position:absolute;right:-6px;bottom:-26px;font-size:120px;opacity:.12;transform:rotate(-12deg)}
+.greet .hello > *{position:relative;z-index:1}
+.greet .hello h2{font-size:clamp(26px,4vw,38px);font-weight:900}
+.greet .hello h2 span{color:var(--coral)}
+.legend{display:grid;gap:10px}
+.lg{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 2px var(--line)}
+.lg .ic{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px}
+.lg b{display:block}
+.lg.simple .ic{background:#fff1d6}
+.lg.cont .ic{background:#e3f0ff}
+.notice{display:flex;gap:12px;align-items:flex-start;padding:14px 18px;border-radius:18px;background:linear-gradient(90deg,#fff3c4,#ffe3ec);border:1px solid #ffe08a;font-weight:700;margin-top:16px}
+.tests{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.tcard{overflow:hidden;display:flex;flex-direction:column;transition:transform .25s, box-shadow .25s}
+@media (hover:hover){.tcard:hover{transform:translateY(-4px);box-shadow:0 30px 60px -26px rgba(28,33,80,.5)}}
+.tcard .pic{position:relative;aspect-ratio:16/10;background:#eef;overflow:hidden}
+.tcard .pic img,.tcard .pic svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tcard .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:14px;flex:1}
+.tcard .ttl{display:flex;align-items:center;gap:12px}
+.tcard .ttl h3{font-size:28px;font-weight:900;letter-spacing:.05em}
+.tcard.pre .ttl h3{color:#f0503f}
+.tcard.post .ttl h3{color:#5a3fe0}
+.tcard .ttl .num{margin-left:auto;font-weight:900;font-size:13px;padding:6px 12px;border-radius:999px;background:#f4f1ff;color:var(--ink2)}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.meta div{background:#faf8ff;border-radius:14px;padding:10px 8px;text-align:center}
+.meta b{display:block;font-size:22px;font-weight:900}
+.meta span{font-size:12px;color:var(--muted);font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-weight:800;font-size:13px}
+.pill.pass{background:#d8f7ea;color:#0a7a59}
+.pill.fail{background:#ffe1e5;color:#c22740}
+.pill.repaired{background:#e6e0ff;color:#4d33c9}
+.pill.none{background:#eef0f6;color:#5d6386}
+.pill.closed{background:#2b2f55;color:#fff}
+.repairBox{border-radius:16px;padding:14px;background:linear-gradient(135deg,#fff4dd,#ffe7ea);border:1px dashed #ffb35c}
+.repairBox .dots{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.repairBox .dots i{width:18px;height:18px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 2px #ffc98a}
+.repairBox .dots i.ok{background:linear-gradient(135deg,var(--mint),#58e0b5);box-shadow:none}
+.tcard .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.tcard.closed .pic::after{content:"🔒";position:absolute;right:14px;top:14px;width:46px;height:46px;border-radius:14px;background:rgba(28,33,80,.85);display:grid;place-items:center;font-size:22px}
+
+/* ---------- test ---------- */
+.tbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tbar .ttl{font-weight:900;letter-spacing:.06em}
+.tbar .ttl small{display:block;font-size:12px;color:var(--muted);letter-spacing:.04em}
+.stat{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:12px;background:#f4f1ff;font-weight:800;font-size:14px}
+.stat.warn{background:#ffe1e5;color:#c22740}
+.stat.time.low{background:#ffe1e5;color:#c22740;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.prog{height:10px;border-radius:999px;background:#ece8f8;overflow:hidden;margin:14px 0 8px}
+.prog i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--coral),var(--sun),var(--mint),var(--sky));transition:width .35s}
+.qwrap{max-width:900px;margin:0 auto}
+.qcard{padding:26px;margin-top:12px;position:relative;overflow:hidden}
+.qcard::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--coral),var(--sun),var(--mint),var(--sky),var(--violet))}
+.qcard::after{content:attr(data-n);position:absolute;right:18px;bottom:-30px;font-size:150px;font-weight:900;line-height:1;color:rgba(122,92,255,.06);pointer-events:none}
+.qcard > *{position:relative;z-index:1}
+.qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.qno{font-weight:900;font-size:15px;padding:6px 12px;border-radius:12px;background:var(--ink);color:#fff}
+.lv{font-weight:900;font-size:12px;letter-spacing:.12em;padding:6px 10px;border-radius:10px}
+.lv.E{background:#d8f7ea;color:#0a7a59}
+.lv.M{background:#fff0c9;color:#8a5a00}
+.lv.H{background:#ffe1e5;color:#c22740}
+.qtype{font-weight:800;font-size:13px;padding:6px 10px;border-radius:10px;background:#e8f1ff;color:#2457c5}
+.inst{font-size:14px;color:var(--muted);font-weight:700;margin-bottom:14px}
+.qtext{font-size:clamp(19px,2.3vw,24px);font-weight:700;line-height:1.7;margin-bottom:18px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 2px var(--line);font-size:18px;font-weight:600;transition:.15s}
+.opt .k{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-weight:900;background:#f1eefc;color:var(--violet)}
+.opt:hover{box-shadow:inset 0 0 0 2px var(--violet2)}
+.opt.sel{box-shadow:inset 0 0 0 3px var(--violet);background:#f6f3ff}
+.opt.sel .k{background:var(--violet);color:#fff}
+.opt .box{flex:none;width:26px;height:26px;border-radius:8px;box-shadow:inset 0 0 0 2px #c9c3e6;display:grid;place-items:center;font-weight:900;color:#fff}
+.opt.sel .box{background:var(--violet);box-shadow:none}
+.dialog{display:grid;gap:10px;margin-bottom:18px}
+.bub{max-width:85%;padding:12px 16px;border-radius:18px;font-size:18px;font-weight:600}
+.bub b{font-size:12px;letter-spacing:.1em;display:block;opacity:.7}
+.bub.A{background:#e8f1ff;border-bottom-left-radius:6px}
+.bub.B{background:#fff0d6;border-bottom-right-radius:6px;justify-self:end}
+.blank{display:inline-block;min-width:60px;border-bottom:3px dashed var(--violet2);margin:0 4px}
+.fillin{display:inline-block;margin:2px 4px;vertical-align:baseline}
+.fillin input{font-size:18px;font-weight:800;color:var(--violet);border:0;border-bottom:3px solid var(--violet2);background:#f6f3ff;border-radius:10px 10px 4px 4px;padding:4px 10px;width:170px;outline:none;text-align:center}
+.fillin input:focus{border-bottom-color:var(--violet);background:#efe9ff}
+.fillin sup{font-size:11px;font-weight:900;color:var(--coral);margin-right:2px}
+.hint{color:var(--coral);font-weight:800}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:120px;min-height:44px;margin:4px 4px;padding:4px 10px;border-radius:12px;border:2px dashed #c9c3e6;background:#faf8ff;vertical-align:middle;transition:.15s;font-size:17px}
+.slot.filled{border-style:solid;border-color:var(--violet);background:#f1edff;color:var(--violet);font-weight:800;cursor:pointer}
+.slot.hot,.line.hot,.pool.hot{background:#fff5d6;border-color:var(--sun)}
+.pool{display:flex;flex-wrap:wrap;gap:10px;padding:14px;border-radius:18px;background:#f7f5fd;min-height:66px;border:2px dashed transparent}
+.wchip{padding:10px 16px;border-radius:13px;background:#fff;font-weight:800;font-size:17px;box-shadow:0 4px 0 #d8d2ee, inset 0 0 0 2px #e3def5;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;transition:transform .12s, opacity .12s}
+.wchip:active{cursor:grabbing}
+.wchip.used{opacity:.25;pointer-events:none}
+.wchip.dragging{opacity:.3}
+.dragGhost{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-50%) rotate(-3deg) scale(1.06);box-shadow:0 18px 30px -10px rgba(28,33,80,.45)}
+.line{display:flex;flex-wrap:wrap;gap:8px;min-height:70px;padding:12px;border-radius:18px;border:2px dashed #c9c3e6;background:#fff;margin-bottom:12px;align-items:center}
+.line .wchip{background:#f1edff;color:var(--violet);box-shadow:0 4px 0 #cfc4ff, inset 0 0 0 2px #d9d0ff}
+.line .ph{color:var(--muted);font-size:14px;font-weight:700}
+.errSent{font-size:clamp(19px,2.3vw,24px);font-weight:700;line-height:2.6}
+.eseg{display:inline-flex;flex-direction:column;align-items:center;line-height:1.3;vertical-align:baseline;margin:0 2px;padding:4px 6px;border-radius:10px;cursor:pointer;transition:.15s}
+.eseg u{text-decoration:none;border-bottom:3px solid var(--sky)}
+.eseg small{font-size:12px;font-weight:900;color:#fff;background:var(--sky);border-radius:6px;padding:0 7px;margin-top:4px}
+.eseg:hover{background:#eef4ff}
+.eseg.sel{background:#ffe1e5}
+.eseg.sel u{border-color:var(--coral)}
+.eseg.sel small{background:var(--coral)}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.mcol{display:grid;gap:10px;align-content:start}
+.mitem{position:relative;text-align:left;padding:12px 14px 12px 44px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 2px var(--line);font-weight:700;font-size:16px;min-height:54px;transition:.15s}
+.mitem .mk{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;background:#eee;display:grid;place-items:center;font-size:13px;font-weight:900;color:#fff}
+.mitem.pick{box-shadow:inset 0 0 0 3px var(--sun);background:#fffbea}
+.mitem.p0{box-shadow:inset 0 0 0 3px #ff5a6e;background:#fff1f3}.mitem.p0 .mk{background:#ff5a6e}
+.mitem.p1{box-shadow:inset 0 0 0 3px #3b86ff;background:#eef5ff}.mitem.p1 .mk{background:#3b86ff}
+.mitem.p2{box-shadow:inset 0 0 0 3px #14c08e;background:#eafbf4}.mitem.p2 .mk{background:#14c08e}
+.mitem.p3{box-shadow:inset 0 0 0 3px #7a5cff;background:#f3efff}.mitem.p3 .mk{background:#7a5cff}
+.navq{display:flex;gap:10px;align-items:center;margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+.grid button{height:44px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 2px var(--line);font-weight:900}
+.grid button.done{background:linear-gradient(135deg,var(--mint),#4fdcb1);color:#fff;box-shadow:none}
+.grid button.cur{box-shadow:inset 0 0 0 3px var(--violet)}
+
+/* ---------- result ---------- */
+.res{display:grid;grid-template-columns:340px 1fr;gap:22px;margin-top:18px}
+.ring{width:230px;height:230px;margin:0 auto;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .val b{display:block;font-size:58px;font-weight:900;line-height:1}
+.ring .val span{font-size:14px;color:var(--muted);font-weight:800}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:110px 1fr 54px;gap:10px;align-items:center;font-weight:700;font-size:14px}
+.bar .tr{height:12px;border-radius:999px;background:#ece8f8;overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:999px}
+.rev{display:grid;gap:12px;margin-top:10px}
+.revItem{padding:14px 16px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 2px var(--line)}
+.revItem.ok{box-shadow:inset 0 0 0 2px #9fe8cd;background:#f4fdf9}
+.revItem.no{box-shadow:inset 0 0 0 2px #ffc2cb;background:#fff7f8}
+.revItem .q{font-weight:700;margin:6px 0}
+.revItem .a{font-size:14px}
+.revItem .ex{font-size:14px;color:#5a4a00;background:#fff6d6;border-radius:10px;padding:8px 10px;margin-top:8px}
+.bigmsg{font-size:30px;font-weight:900}
+
+/* ---------- modal ---------- */
+.mback{position:fixed;inset:0;z-index:100;background:rgba(24,22,60,.45);display:grid;place-items:center;padding:16px;animation:fadeIn .2s ease both}
+@keyframes fadeIn{from{opacity:0}}
+.modal{width:min(560px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:26px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5);animation:pop .3s cubic-bezier(.2,1.4,.4,1) both}
+.modal.wide{width:min(860px,100%)}
+@keyframes pop{from{transform:scale(.9) translateY(12px);opacity:0}}
+.modal .mh{padding:20px 22px 0;display:flex;align-items:center;gap:12px}
+.modal .mh h3{font-size:21px;font-weight:900}
+.modal .mb{padding:14px 22px}
+.modal .mf{padding:0 22px 22px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.mico{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:26px;background:#f4f1ff;flex:none}
+.field{display:grid;gap:6px;margin-bottom:12px}
+.field label{font-weight:800;font-size:14px}
+.inp{width:100%;padding:12px 14px;border-radius:13px;border:0;box-shadow:inset 0 0 0 2px var(--line);background:#fff;outline:none}
+.inp:focus{box-shadow:inset 0 0 0 2px var(--violet)}
+.codeInp{font-size:30px;letter-spacing:.5em;text-align:center;font-weight:900}
+
+/* ---------- face scan ---------- */
+.scanBox{position:relative;width:min(380px,100%);aspect-ratio:4/3;margin:0 auto;border-radius:22px;overflow:hidden;background:#111}
+.scanBox video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.scanBox .oval{position:absolute;left:50%;top:50%;width:52%;height:78%;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 999px rgba(20,18,60,.45);border:4px dashed rgba(255,255,255,.8);transition:border-color .3s}
+.scanBox .oval.ok{border:4px solid var(--mint)}
+.scanBox .beam{position:absolute;left:24%;right:24%;height:3px;background:linear-gradient(90deg,transparent,#7ee8c2,transparent);box-shadow:0 0 18px #7ee8c2;animation:beam 1.6s ease-in-out infinite alternate}
+@keyframes beam{from{top:14%}to{top:86%}}
+.scanProg{height:10px;border-radius:999px;background:#ece8f8;overflow:hidden;margin:14px 0 6px}
+.scanProg i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--sky));transition:width .2s}
+
+/* ---------- toast ---------- */
+#toasts{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:300;display:grid;gap:8px;width:min(440px,92vw)}
+.toast{padding:12px 16px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;box-shadow:var(--sh2);animation:pop .3s both;display:flex;gap:10px;align-items:center}
+.toast.bad{background:linear-gradient(135deg,#e2334e,#ff6a5c)}
+.toast.good{background:linear-gradient(135deg,#0fa877,#2fcf9d)}
+
+/* ---------- chat ---------- */
+#chatFab{position:fixed;right:18px;bottom:18px;z-index:60;width:62px;height:62px;border-radius:20px;font-size:28px;background:linear-gradient(135deg,var(--sun),var(--coral));box-shadow:0 16px 30px -12px rgba(255,90,110,.8);color:#fff}
+#chatPanel{position:fixed;right:18px;bottom:92px;z-index:61;width:min(380px,calc(100vw - 36px));height:min(520px,70vh);display:flex;flex-direction:column;overflow:hidden}
+#chatPanel .ch{padding:14px 16px;display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--sky),var(--violet));color:#fff}
+#chatPanel .msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:#faf9ff}
+.msg{max-width:82%;padding:9px 13px;border-radius:16px;font-size:15px;word-wrap:break-word;white-space:pre-wrap}
+.msg small{display:block;font-size:11px;opacity:.6}
+.msg.teacher{background:#fff;box-shadow:inset 0 0 0 2px var(--line);align-self:flex-start;border-bottom-left-radius:5px}
+.msg.student{background:linear-gradient(135deg,var(--sky),var(--violet));color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
+.chatIn{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#fff}
+.chatIn input{flex:1;min-width:0}
+.popMsg{font-size:20px;font-weight:800;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,#fff7d6,#ffe9ef);white-space:pre-wrap;word-wrap:break-word}
+.popMsg + .popMsg{margin-top:8px}
+
+/* ---------- admin ---------- */
+.atabs{display:flex;gap:8px;flex-wrap:wrap}
+.atab{padding:9px 16px;border-radius:12px;font-weight:800;background:#fff;box-shadow:inset 0 0 0 2px var(--line)}
+.atab.on{background:var(--ink);color:#fff;box-shadow:none}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:16px 0}
+.st{padding:14px;border-radius:18px;background:#fff;box-shadow:var(--sh2);position:relative;overflow:hidden}
+.st b{display:block;font-size:30px;font-weight:900;line-height:1.1}
+.st span{font-size:13px;color:var(--muted);font-weight:800}
+.st::after{content:"";position:absolute;right:-18px;top:-18px;width:70px;height:70px;border-radius:50%;opacity:.18;background:var(--c,var(--violet))}
+.alay{display:grid;grid-template-columns:1fr 330px;gap:16px}
+.tblWrap{overflow:auto;max-height:70vh;border-radius:18px}
+table.live{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;background:#fff}
+table.live th{position:sticky;top:0;background:#f6f4ff;text-align:left;padding:10px 8px;font-size:12px;letter-spacing:.04em;z-index:2;white-space:nowrap}
+table.live td{padding:8px;border-top:1px solid #f0edf8;vertical-align:middle}
+table.live tr.flash td{animation:flash 1.6s ease}
+@keyframes flash{0%{background:#ffd9df}100%{background:transparent}}
+.aph{width:40px;height:40px;border-radius:12px;object-fit:cover;background:#eef;display:block}
+.on1{display:inline-block;width:10px;height:10px;border-radius:50%;background:#c8cbe0;margin-right:6px}
+.on1.y{background:var(--mint);box-shadow:0 0 0 3px rgba(20,192,142,.25)}
+.mini{height:8px;border-radius:999px;background:#ece8f8;overflow:hidden;width:90px}
+.mini i{display:block;height:100%;background:linear-gradient(90deg,var(--sky),var(--mint))}
+.vio{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:8px;font-weight:900;background:#eef0f6;color:#5d6386}
+.vio.y{background:#ffe1e5;color:#c22740}
+.feed{max-height:70vh;overflow:auto;display:grid;gap:8px;align-content:start}
+.ev{padding:9px 12px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:13px;border-left:5px solid #c8cbe0}
+.ev b{font-size:13px}
+.ev .t{color:var(--muted);font-size:11px}
+.ev.violation{border-left-color:var(--coral);background:#fff6f7}
+.ev.finish{border-left-color:var(--mint)}
+.ev.start{border-left-color:var(--violet)}
+.ev.chat{border-left-color:var(--sun);background:#fffaf0}
+.ev.teacher{border-left-color:var(--sky)}
+.ev.login{border-left-color:var(--sky2)}
+.ev.scan_fail{border-left-color:var(--coral)}
+.setGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tog{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 2px var(--line)}
+.tog .tx{flex:1}
+.tog .tx b{display:block}
+.tog .tx span{font-size:13px;color:var(--muted)}
+.sw{position:relative;width:64px;height:36px;border-radius:999px;background:#d7d9e6;transition:.25s;flex:none;box-shadow:inset 0 2px 4px rgba(0,0,0,.12)}
+.sw::after{content:"";position:absolute;left:4px;top:4px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:.25s}
+.sw.on{background:linear-gradient(135deg,var(--mint),#3fd8a8)}
+.sw.on::after{left:32px}
+.sw.busy{opacity:.55;pointer-events:none}
+.swLbl{font-size:12px;font-weight:900;width:44px;text-align:center}
+.swLbl.on{color:#0a7a59}.swLbl.off{color:#9a9fbf}
+.imgPrev{width:100%;max-height:170px;aspect-ratio:16/7;border-radius:12px;object-fit:cover;background:#f1f0f8;display:block;margin-top:6px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);z-index:90;background:#fff;box-shadow:-30px 0 60px -30px rgba(0,0,0,.4);display:flex;flex-direction:column;animation:slideIn .25s ease both}
+@keyframes slideIn{from{transform:translateX(40px);opacity:0}}
+.quick{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px 0;background:#fff}
+.quick button{font-size:12px;font-weight:700;padding:5px 9px;border-radius:999px;background:#f4f1ff}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .tests,.greet,.res,.alay,.setGrid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .match{grid-template-columns:1fr 1fr;gap:8px}
+}
+@media (max-width:560px){
+  .scr{padding:12px 12px 90px}
+  .hero .inner{padding:24px 20px}
+  .qcard{padding:18px}
+  .opt{font-size:16px}
+  .names{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .mitem{font-size:14px;padding-left:40px}
+  .fillin input{width:140px}
+  .meta b{font-size:18px}
+}
+@media print{.blobs,#chatFab,#chatPanel{display:none}}
+
+/* =====================================================================
+   GRAND LAYER  (เอฟเฟกต์ใช้แค่ transform/opacity · หยุดอัตโนมัติระหว่างสอบ)
+   ===================================================================== */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+/* sparkles */
+.sparks{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.sparks b{position:absolute;width:14px;height:14px;opacity:0;animation:twinkle 4.8s ease-in-out infinite}
+.sparks b::before,.sparks b::after{content:"";position:absolute;left:50%;top:50%;background:#ffc23d;border-radius:2px;transform:translate(-50%,-50%)}
+.sparks b::before{width:3px;height:14px}.sparks b::after{width:14px;height:3px}
+.sparks b:nth-child(1){left:8%;top:18%}.sparks b:nth-child(2){left:88%;top:30%;animation-delay:.7s}
+.sparks b:nth-child(3){left:20%;top:78%;animation-delay:1.4s}.sparks b:nth-child(4){left:70%;top:86%;animation-delay:2.1s}
+.sparks b:nth-child(5){left:50%;top:8%;animation-delay:2.8s}.sparks b:nth-child(6){left:94%;top:62%;animation-delay:3.5s}
+.sparks b:nth-child(7){left:4%;top:52%;animation-delay:1s}.sparks b:nth-child(8){left:36%;top:40%;animation-delay:4s}
+.sparks b:nth-child(9){left:62%;top:22%;animation-delay:3s}.sparks b:nth-child(10){left:80%;top:8%;animation-delay:.3s}
+.sparks b:nth-child(3n)::before,.sparks b:nth-child(3n)::after{background:#ff7cc4}
+.sparks b:nth-child(3n+1)::before,.sparks b:nth-child(3n+1)::after{background:#6fd0ff}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:.9;transform:scale(1) rotate(90deg)}}
+
+/* intro curtain */
+#intro{position:fixed;inset:0;z-index:500;display:grid;place-items:center;align-content:center;gap:10px;background:radial-gradient(circle at 50% 45%,#5b3cd6,#1c1a55 70%);color:#fff;cursor:pointer;animation:introOut .5s ease 2.3s forwards}
+#intro.hidden{display:none}
+.introRing{width:150px;height:150px;border-radius:50%;position:relative;border:6px solid rgba(255,255,255,.25);display:grid;place-items:center;font-size:84px;font-weight:900}
+.introRing::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:6px solid transparent;border-top-color:#ffc23d;animation:spin .6s linear infinite}
+.introRing span{position:absolute;opacity:0}
+.introRing .n3{animation:cnt .5s 0s both}.introRing .n2{animation:cnt .5s .5s both}.introRing .n1{animation:cnt .5s 1s both}
+@keyframes cnt{0%{opacity:0;transform:scale(1.8)}30%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.6)}}
+.introTitle{font-size:clamp(60px,13vw,130px);font-weight:900;letter-spacing:.08em;background:linear-gradient(90deg,#ffe07a,#ffb1c8,#9fd8ff,#ffe07a);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:introPop .6s cubic-bezier(.2,1.5,.4,1) 1.5s both,sheen 2s linear 1.5s infinite}
+.introSub{letter-spacing:.3em;font-weight:800;font-size:14px;opacity:0;animation:fadeUp .5s 1.8s forwards}
+.introBars i{position:fixed;left:0;right:0;height:12vh;background:#0d0c2e}
+.introBars i:first-child{top:0}.introBars i:last-child{bottom:0}
+@keyframes introPop{from{opacity:0;transform:scale(.4) rotate(-6deg)}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+@keyframes fadeUp{to{opacity:.85}}
+@keyframes sheen{to{background-position:300% 0}}
+
+/* login hero upgrade */
+.hero h1 span{background:linear-gradient(90deg,#ffe07a,#ffb1c8,#9fd8ff,#ffe07a);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;animation:sheen 6s linear infinite}
+.hero{box-shadow:0 40px 80px -40px rgba(60,30,160,.65),0 0 0 4px rgba(255,255,255,.7)}
+.heroRays{position:absolute;right:-10%;top:-60%;width:80%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(rgba(255,224,122,.16) 0 8deg,transparent 8deg 20deg);animation:spin 60s linear infinite;pointer-events:none}
+.marquee{position:relative;overflow:hidden;background:#1c1a55;color:#fff;border-radius:0 0 30px 30px;margin-top:-26px;padding:34px 0 12px;box-shadow:var(--sh)}
+.marquee .trk{display:flex;gap:26px;width:max-content;animation:mq 34s linear infinite;font-weight:900;letter-spacing:.06em;font-size:15px;white-space:nowrap}
+.marquee .trk span{display:inline-flex;align-items:center;gap:8px}
+.marquee .trk em{font-style:normal;padding:2px 10px;border-radius:8px;background:#ff5a6e}
+.marquee .trk em.c{background:#3b86ff}
+@keyframes mq{to{transform:translateX(-50%)}}
+.classTab{transition:transform .2s,box-shadow .2s}
+.classTab::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s}
+.classTab:hover::after,.classTab.on::after{transform:translateX(120%)}
+.classTab.on{background:linear-gradient(135deg,#ff5a6e,#7a5cff)}
+.nameBtn{position:relative;overflow:hidden}
+.nameBtn:hover .no{transform:rotate(-8deg) scale(1.08)}
+.nameBtn .no{transition:transform .2s}
+.stepTitle em{box-shadow:0 8px 16px -8px rgba(255,90,110,.9)}
+
+/* hub stage */
+.stage{position:relative;margin:18px 0 22px;border-radius:30px;overflow:hidden;color:#fff;background:linear-gradient(120deg,#22206e,#5b3cd6 50%,#ff5a6e);box-shadow:0 40px 80px -40px rgba(60,30,160,.7),0 0 0 4px rgba(255,255,255,.7)}
+.stageArt{position:absolute;inset:0;opacity:.55}
+.stageArt svg,.stageArt img{width:100%;height:100%;object-fit:cover;display:block}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,20,80,.92),rgba(24,20,80,.55) 55%,rgba(24,20,80,.25))}
+.stageRays{position:absolute;right:-12%;top:-70%;width:70%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(rgba(255,224,122,.14) 0 8deg,transparent 8deg 20deg);animation:spin 70s linear infinite;z-index:1}
+.stageIn{position:relative;z-index:2;display:grid;grid-template-columns:1.3fr 1fr;gap:20px;padding:28px 30px;align-items:center}
+.stage h2{font-size:clamp(30px,4.6vw,48px);font-weight:900;margin:4px 0 6px}
+.stage h2 span{background:linear-gradient(90deg,#ffe07a,#ffb1c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stage p{margin:0 0 14px;opacity:.9}
+.stage .legend{grid-template-columns:1fr 1fr}
+.stage .lg{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);color:#fff}
+.stage .lg span{display:block;font-size:12px;opacity:.85}
+.stage .lg .ic{background:rgba(255,255,255,.9)!important}
+.stageR{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mring{background:rgba(255,255,255,.12);border-radius:22px;padding:14px 10px 12px;text-align:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.mring .rg{width:120px;height:120px;margin:0 auto;position:relative}
+.mring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.mring svg circle.v{transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+.mring .rv{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:34px;line-height:1}
+.mring .rv small{display:block;font-size:12px;opacity:.8;font-weight:800}
+.mring b{display:block;margin-top:6px;letter-spacing:.12em;font-size:13px}
+.mring .st2{font-size:12px;opacity:.9}
+
+/* test cards */
+.tcard{position:relative;isolation:isolate;border:0}
+.tcard::before{content:"";position:absolute;inset:-3px;border-radius:25px;z-index:-1;background:conic-gradient(from var(--ang),#ff5a6e,#ffc23d,#14c08e,#3b86ff,#7a5cff,#ff5a6e);opacity:.9}
+.tcard::after{content:"";position:absolute;inset:0;border-radius:var(--r);background:#fff;z-index:-1}
+@media (hover:hover){.tcard:hover::before{animation:spinBorder 3s linear infinite}}
+@keyframes spinBorder{to{--ang:360deg}}
+.tcard{overflow:visible}
+.tcard .pic{border-radius:var(--r) var(--r) 0 0}
+.tcard .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 62%);transform:translateX(-130%);animation:shine 5.5s ease-in-out 1s infinite;pointer-events:none}
+@keyframes shine{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+.tcard .pic > *{transition:transform 6s ease}
+@media (hover:hover){.tcard:hover .pic > svg,.tcard:hover .pic > img{transform:scale(1.07)}}
+.tcard .ttl h3{font-size:32px;background:linear-gradient(90deg,#ff5a6e,#ff8a5c);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.tcard.post .ttl h3{background:linear-gradient(90deg,#5a3fe0,#3b86ff);-webkit-background-clip:text;background-clip:text}
+.tcard .ttl .sub{display:block;font-size:11px;letter-spacing:.2em;color:var(--muted);font-weight:900;-webkit-text-fill-color:var(--muted)}
+.meta div{background:linear-gradient(180deg,#faf8ff,#f2eeff);box-shadow:inset 0 0 0 1px #ebe5ff}
+.btn.big{animation:breathe 2.8s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 14px 30px -10px rgba(255,90,110,.95),0 0 0 6px rgba(255,90,110,.12)}}
+.btn.big:not(.coral){animation-name:breathe2}
+@keyframes breathe2{50%{box-shadow:0 14px 30px -10px rgba(91,80,255,.95),0 0 0 6px rgba(91,80,255,.12)}}
+
+/* test screen */
+.prog{overflow:visible;height:12px;position:relative}
+.prog i{position:relative;min-width:12px;box-shadow:0 0 14px rgba(122,92,255,.5)}
+.prog .runner{position:absolute;right:-14px;top:-10px;font-size:22px;text-decoration:none;animation:roll 1.2s linear infinite;display:inline-block}
+@keyframes roll{to{transform:rotate(360deg)}}
+.qcard{animation:qIn .38s cubic-bezier(.2,.9,.3,1.1) both;box-shadow:0 30px 60px -30px rgba(60,30,160,.45),0 2px 6px rgba(28,33,80,.06)}
+@keyframes qIn{from{opacity:0;transform:translateX(26px) scale(.985)}}
+.qcard .opt{animation:optIn .35s ease both}
+.qcard .opt:nth-child(2){animation-delay:.05s}.qcard .opt:nth-child(3){animation-delay:.1s}.qcard .opt:nth-child(4){animation-delay:.15s}.qcard .opt:nth-child(5){animation-delay:.2s}
+@keyframes optIn{from{opacity:0;transform:translateY(8px)}}
+.opt.sel{animation:pick .3s ease!important}
+@keyframes pick{40%{transform:scale(1.025)}}
+.opt:hover .k{transform:rotate(-8deg)}
+.opt .k{transition:transform .2s}
+.slot.filled,.line .wchip{animation:pop2 .25s ease}
+@keyframes pop2{from{transform:scale(.85)}}
+.qno{background:linear-gradient(135deg,#1c2150,#5b3cd6)}
+#scrTest .topbar{background:linear-gradient(90deg,#fff,#f6f2ff)}
+
+/* result */
+.resHero{position:relative}
+.resHero .rays{position:absolute;left:50%;top:150px;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:repeating-conic-gradient(rgba(255,194,61,.22) 0 10deg,transparent 10deg 24deg);animation:spin 26s linear infinite;pointer-events:none;-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
+.resHero.fail .rays{background:repeating-conic-gradient(rgba(122,92,255,.14) 0 10deg,transparent 10deg 24deg)}
+.resHero > *{position:relative}
+.medal{font-size:58px;line-height:1;margin-top:4px;animation:medal 1s cubic-bezier(.2,1.6,.4,1) both,bob 3s ease-in-out 1s infinite}
+@keyframes medal{from{transform:scale(0) rotate(-30deg)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.bar .tr i{animation:grow 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{width:0!important}}
+
+/* admin header */
+#scrAdmin .topbar{background:linear-gradient(120deg,#1c1a55,#4b32c8 60%,#ff5a6e);color:#fff;border:0}
+#scrAdmin .topbar .brand small{-webkit-text-fill-color:rgba(255,255,255,.75);color:rgba(255,255,255,.75)}
+#scrAdmin .topbar .brand b{background:linear-gradient(90deg,#ffe07a,#ffb1c8);-webkit-background-clip:text;background-clip:text}
+#scrAdmin .atab{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+#scrAdmin .atab.on{background:#fff;color:var(--ink)}
+#scrAdmin .stats .st{background:linear-gradient(160deg,#fff,#f7f4ff)}
+#aLive .atab{background:#fff;color:var(--ink2);box-shadow:inset 0 0 0 2px var(--line)}
+#aLive .atab.on{background:var(--ink);color:#fff}
+
+/* effects off / during test */
+body.lowfx .sparks,body.testing .sparks{display:none}
+body.lowfx .heroRays,body.lowfx .stageRays,body.lowfx .marquee .trk,body.lowfx .tcard .pic::after,body.lowfx .btn.big,body.lowfx .hero h1 span,body.lowfx .resHero .rays,body.lowfx .medal,body.lowfx .tcard:hover::before{animation:none!important}
+body.testing .btn.big{animation:none}
+
+@media (max-width:900px){
+  .stageIn{grid-template-columns:1fr}
+  .stage .legend{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .stageIn{padding:22px 18px}
+  .mring .rg{width:96px;height:96px}
+  .mring .rv{font-size:26px}
+}
+
+</style>
+</head>
+<body class="notranslate">
+<script>
+/* =====================================================================
+   ⚙️  ตั้งค่า (แก้ตรงนี้ที่เดียว)
+   GAS_URL : วาง URL เว็บแอป Google Apps Script (ลงท้ายด้วย /exec)
+             ถ้าเว้นว่าง ระบบจะทำงานแบบออฟไลน์ (เก็บข้อมูลในเครื่องนี้เท่านั้น ใช้ทดลอง)
+   ===================================================================== */
+var GAS_URL = 'https://script.google.com/macros/s/AKfycbzrH9JWzPoZTe053QQD71DqzdRxDFIKZTKMiE0TRFjNaU-dUVamEZnKHLWPsGRzN_Hc/exec';
+</script>
+
+<div id="bgLayer"></div>
+<div id="bgImg"></div>
+<div class="blobs"><i></i><i></i><i></i></div>
+<div class="sparks" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+<div id="intro" class="hidden" aria-hidden="true"><div class="introRing"><span class="n3">3</span><span class="n2">2</span><span class="n1">1</span></div><div class="introTitle">REWIND</div><div class="introSub">PAST SIMPLE · PAST CONTINUOUS</div><div class="introBars"><i></i><i></i></div></div>
+
+<!-- ============ SPLASH ============ -->
+<section id="scrSplash" class="scr on">
+  <div class="center">
+    <div class="loader"></div>
+    <div class="brand" style="justify-content:center"><b style="font-size:28px">REWIND</b></div>
+    <p class="muted" id="splashMsg">กำลังเตรียมห้องสอบ…</p>
+  </div>
+</section>
+
+<!-- ============ LOGIN ============ -->
+<section id="scrLogin" class="scr">
+  <div class="wrap">
+    <div class="hero" id="loginHero"></div>
+    <div class="steps">
+      <div class="card pad">
+        <div class="stepTitle"><em>1</em>เลือกชั้นเรียน</div>
+        <div class="classTabs" id="classTabs"></div>
+      </div>
+      <div class="card pad" id="nameStep">
+        <div class="stepTitle"><em>2</em>เลือกชื่อของตัวเอง</div>
+        <div class="search"><span>🔎</span><input id="nameSearch" placeholder="พิมพ์ชื่อหรือเลขที่เพื่อค้นหา" autocomplete="off"></div>
+        <div class="names" id="nameList"></div>
+      </div>
+    </div>
+    <div class="foot">
+      <div>REWIND · Past Simple vs Past Continuous · ม.6 (TGAT / O-NET)</div>
+      <div>By T.OAT · Thanakhan-oomsin School</div>
+      <button class="adminLink" data-act="goAdmin">🛡️ Admin ครูโอ๊ต</button> <button class="adminLink" data-act="fx">✨ เอฟเฟกต์</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HUB ============ -->
+<section id="scrHub" class="scr">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand"><div class="logo"><svg viewBox="0 0 24 24"><path d="M13 6 7 12l6 6M19 6l-6 6 6 6" stroke="#ff5a6e" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><b>REWIND</b><small>PAST SIMPLE · PAST CONTINUOUS</small></div></div>
+      <div class="spacer"></div>
+      <span class="chip" id="meChip"></span>
+      <button class="iconbtn" data-act="fx" title="เปิด/ปิดเอฟเฟกต์" id="fxBtn">✨</button>
+      <button class="iconbtn" data-act="logout" title="ออกจากระบบ">⎋</button>
+    </div>
+    <div id="hubNotice"></div>
+    <div class="stage" id="hubStage">
+      <div class="stageArt" id="stageArt"></div>
+      <div class="stageRays"></div>
+      <div class="stageIn">
+        <div class="stageL">
+          <div class="kicker" style="color:#ffe07a">WELCOME BACK · ม.6</div>
+          <h2 id="hello"></h2>
+          <p>ทำได้หลายรอบ ระบบเก็บคะแนนที่ดีที่สุด · ทำเสร็จกด <b>📸 บันทึกรูป</b> ส่งครูทุกครั้ง</p>
+          <div class="legend">
+            <div class="lg simple"><div class="ic">📸</div><div><b>Past Simple = ภาพนิ่ง</b><span>จบแล้ว / สั้น / เรียงลำดับ · V2, did</span></div></div>
+            <div class="lg cont"><div class="ic">🎬</div><div><b>Past Continuous = วิดีโอ</b><span>กำลังทำอยู่ ณ ตอนนั้น · was/were + V-ing</span></div></div>
+          </div>
+        </div>
+        <div class="stageR" id="stageRings"></div>
+      </div>
+    </div>
+    <div class="tests" id="testCards"></div>
+    <div class="foot">By T.OAT · Thanakhan-oomsin School</div>
+  </div>
+</section>
+
+<!-- ============ TEST ============ -->
+<section id="scrTest" class="scr">
+  <div class="qwrap">
+    <div class="topbar tbar">
+      <div class="ttl" id="tTitle"></div>
+      <div class="spacer"></div>
+      <span class="stat" id="tCount"></span>
+      <span class="stat time" id="tTime">⏱ 00:00</span>
+      <span class="stat" id="tViol">🛡 0</span>
+      <button class="iconbtn" data-act="grid" title="ดูทุกข้อ">▦</button>
+    </div>
+    <div class="prog"><i id="tProg"><s class="runner">🎞️</s></i></div>
+    <div class="card qcard" id="qArea" translate="no"></div>
+    <div class="navq">
+      <button class="btn ghost" data-act="prev">← ก่อนหน้า</button>
+      <div class="spacer"></div>
+      <button class="btn" data-act="next" id="btnNext">ถัดไป →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULT ============ -->
+<section id="scrResult" class="scr">
+  <div class="wrap" id="resultBody"></div>
+</section>
+
+<!-- ============ LOCKED ============ -->
+<section id="scrLocked" class="scr">
+  <div class="wrap" style="max-width:560px;padding-top:8vh">
+    <div class="card pad center">
+      <div style="font-size:64px">🔒</div>
+      <h2 style="margin:6px 0 10px" id="lockTitle">ชื่อนี้ถูกใช้กับเครื่องอื่นแล้ว</h2>
+      <p class="muted" id="lockMsg">ระบบอนุญาต 1 ชื่อ ต่อ 1 เครื่องเท่านั้น หากเปลี่ยนเครื่อง ให้แจ้งครูโอ๊ตเพื่อปลดล็อก</p>
+      <button class="btn" data-act="backLogin">กลับไปเลือกชื่อ</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ADMIN LOGIN ============ -->
+<section id="scrAdminLogin" class="scr">
+  <div class="wrap" style="max-width:460px;padding-top:9vh">
+    <div class="card pad center">
+      <div class="mico" style="margin:0 auto 10px;width:70px;height:70px;font-size:36px">🛡️</div>
+      <div class="kicker">REWIND CONTROL ROOM</div>
+      <h2 style="margin:6px 0 16px">Admin ครูโอ๊ต</h2>
+      <input class="inp codeInp" id="pinInp" type="password" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off">
+      <button class="btn block big" style="margin-top:14px" data-act="adminLogin">เข้าสู่ห้องควบคุม</button>
+      <button class="btn ghost sm" style="margin-top:10px" data-act="adminBack">← กลับหน้านักเรียน</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ADMIN ============ -->
+<section id="scrAdmin" class="scr">
+  <div class="wrap" style="max-width:1400px">
+    <div class="topbar">
+      <div class="brand"><div class="logo"><svg viewBox="0 0 24 24"><path d="M13 6 7 12l6 6M19 6l-6 6 6 6" stroke="#7a5cff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><b>ADMIN ครูโอ๊ต</b><small>REWIND LIVE · อัปเดตทุก 2 วินาที</small></div></div>
+      <div class="spacer"></div>
+      <span class="chip" id="aConn"><span class="dot"></span>LIVE</span>
+      <div class="atabs" id="aTabs">
+        <button class="atab on" data-tab="live">📡 สด</button>
+        <button class="atab" data-tab="set">⚙️ ตั้งค่า</button>
+        <button class="atab" data-tab="tools">🧹 รีเซ็ต/เครื่อง</button>
+      </div>
+      <button class="iconbtn" data-act="aSound" id="aSound" title="เสียงแจ้งเตือน">🔔</button>
+      <button class="iconbtn" data-act="aLogout" title="ออก">⎋</button>
+    </div>
+    <div id="aLive"></div>
+    <div id="aSet" class="hidden"></div>
+    <div id="aTools" class="hidden"></div>
+  </div>
+</section>
+
+<button id="chatFab" class="hidden" data-act="chat">💬<span class="badge hidden" id="chatBadge">0</span></button>
+<div id="chatPanel" class="card hidden">
+  <div class="ch"><div style="font-size:24px">👩‍🏫</div><div style="flex:1"><b>คุยกับครูโอ๊ต</b><div class="small" style="opacity:.85">ข้อความส่วนตัว</div></div><button data-act="chatClose" style="color:#fff;font-size:22px">✕</button></div>
+  <div class="msgs" id="chatMsgs"></div>
+  <div class="chatIn"><input class="inp" id="chatInp" placeholder="พิมพ์ข้อความถึงครู…" maxlength="500" autocomplete="off"><button class="btn sm" data-act="chatSend">ส่ง</button></div>
+</div>
+<div id="toasts"></div>
+
+<!-- default artwork (ไม่มีตัวอักษรทับรูป) -->
+<template id="artHero">
+<svg class="heroArt" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="hs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2a8a"/><stop offset=".5" stop-color="#6a3fd8"/><stop offset="1" stop-color="#ff6a7a"/></linearGradient>
+  <linearGradient id="hr" x1="0" x2="1"><stop offset="0" stop-color="#6fd0ff"/><stop offset=".5" stop-color="#b49bff"/><stop offset="1" stop-color="#ffb1c8"/></linearGradient>
+  <radialGradient id="hsun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3b0"/><stop offset=".6" stop-color="#ffc23d"/><stop offset="1" stop-color="#ff8a5c" stop-opacity="0"/></radialGradient>
+ </defs>
+ <rect width="1600" height="600" fill="url(#hs)"/>
+ <circle cx="1250" cy="170" r="210" fill="url(#hsun)" opacity=".9"/>
+ <g fill="#fff" opacity=".85"><circle cx="980" cy="70" r="3"/><circle cx="1480" cy="60" r="2.5"/><circle cx="1110" cy="300" r="2"/><circle cx="860" cy="200" r="2.5"/><circle cx="1540" cy="300" r="3"/></g>
+ <path d="M760 430 C900 360 1000 470 1140 400 S1380 360 1600 420" stroke="url(#hr)" stroke-width="46" fill="none" stroke-linecap="round" opacity=".95"/>
+ <path d="M760 430 C900 360 1000 470 1140 400 S1380 360 1600 420" stroke="#fff" stroke-width="4" stroke-dasharray="2 18" fill="none" stroke-linecap="round" opacity=".9"/>
+ <g transform="translate(1180 250)"><path d="M30 0 0 70h34l-20 70 70-96H48L72 0z" fill="#ffe07a" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></g>
+ <g opacity=".9"><rect x="830" y="470" width="760" height="110" rx="10" fill="#1c1a55"/>
+  <g fill="#fff" opacity=".9"><rect x="845" y="480" width="22" height="14" rx="3"/><rect x="905" y="480" width="22" height="14" rx="3"/><rect x="965" y="480" width="22" height="14" rx="3"/><rect x="1025" y="480" width="22" height="14" rx="3"/><rect x="1085" y="480" width="22" height="14" rx="3"/><rect x="1145" y="480" width="22" height="14" rx="3"/><rect x="1205" y="480" width="22" height="14" rx="3"/><rect x="1265" y="480" width="22" height="14" rx="3"/><rect x="1325" y="480" width="22" height="14" rx="3"/><rect x="1385" y="480" width="22" height="14" rx="3"/><rect x="1445" y="480" width="22" height="14" rx="3"/><rect x="1505" y="480" width="22" height="14" rx="3"/><rect x="1565" y="480" width="22" height="14" rx="3"/>
+  <rect x="845" y="556" width="22" height="14" rx="3"/><rect x="905" y="556" width="22" height="14" rx="3"/><rect x="965" y="556" width="22" height="14" rx="3"/><rect x="1025" y="556" width="22" height="14" rx="3"/><rect x="1085" y="556" width="22" height="14" rx="3"/><rect x="1145" y="556" width="22" height="14" rx="3"/><rect x="1205" y="556" width="22" height="14" rx="3"/><rect x="1265" y="556" width="22" height="14" rx="3"/><rect x="1325" y="556" width="22" height="14" rx="3"/><rect x="1385" y="556" width="22" height="14" rx="3"/><rect x="1445" y="556" width="22" height="14" rx="3"/><rect x="1505" y="556" width="22" height="14" rx="3"/><rect x="1565" y="556" width="22" height="14" rx="3"/></g>
+  <rect x="880" y="500" width="150" height="50" rx="6" fill="#ff8a5c"/><rect x="1045" y="500" width="150" height="50" rx="6" fill="#ffc23d"/><rect x="1210" y="500" width="150" height="50" rx="6" fill="#14c08e"/><rect x="1375" y="500" width="150" height="50" rx="6" fill="#3b86ff"/>
+ </g>
+ <g fill="#fff" opacity=".9"><path d="M700 120c0-26 22-46 48-46 18 0 34 10 42 26 6-3 12-4 18-4 22 0 40 18 40 40H700z"/><path d="M1380 520c0-18 15-32 33-32 13 0 24 7 29 18 4-2 8-3 13-3 15 0 28 12 28 27h-103z" opacity=".5"/></g>
+</svg>
+</template>
+<template id="artPre">
+<svg viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="ps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd3a1"/><stop offset=".55" stop-color="#ff9a8b"/><stop offset="1" stop-color="#ff6a88"/></linearGradient>
+  <radialGradient id="psun"><stop offset="0" stop-color="#fffbe0"/><stop offset=".55" stop-color="#ffd23f"/><stop offset="1" stop-color="#ffb03b" stop-opacity="0"/></radialGradient>
+ </defs>
+ <rect width="1200" height="750" fill="url(#ps)"/>
+ <circle cx="860" cy="300" r="230" fill="url(#psun)"/>
+ <g stroke="#fff2c2" stroke-width="10" stroke-linecap="round" opacity=".7"><path d="M860 40v40M860 520v40M600 300h40M1080 300h40M676 116l28 28M1016 456l28 28M1044 116l-28 28M704 456l-28 28"/></g>
+ <path d="M0 560 C200 470 360 520 520 480 S860 420 1200 500 V750 H0z" fill="#ff7aa2"/>
+ <path d="M0 620 C240 560 420 640 640 590 S1000 560 1200 610 V750 H0z" fill="#e0567f"/>
+ <path d="M0 690 C300 650 600 720 900 680 S1100 670 1200 690 V750 H0z" fill="#b43d6c"/>
+ <g transform="translate(150 190) rotate(-8)">
+  <rect width="380" height="270" rx="34" fill="#2b2f6e"/>
+  <rect x="40" y="-34" width="110" height="50" rx="14" fill="#2b2f6e"/>
+  <circle cx="190" cy="140" r="96" fill="#fff"/>
+  <circle cx="190" cy="140" r="72" fill="#6fd0ff"/>
+  <circle cx="190" cy="140" r="44" fill="#2b2f6e"/>
+  <circle cx="170" cy="118" r="14" fill="#fff" opacity=".85"/>
+  <rect x="300" y="30" width="50" height="30" rx="8" fill="#ffd23f"/>
+ </g>
+ <g fill="#fff" opacity=".95"><path d="M580 150c0-22 18-40 40-40 15 0 28 8 35 21 5-2 10-3 15-3 19 0 34 15 34 34H580z"/><path d="M980 590c0-16 13-29 29-29 11 0 21 6 26 16 4-2 7-2 11-2 13 0 24 11 24 24h-90z" opacity=".6"/></g>
+ <g transform="translate(980 110)"><circle r="56" fill="#fff"/><circle r="44" fill="#ffe7ef"/><path d="M0 -30V0l20 14" stroke="#ff5a6e" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M-70 -10a72 72 0 0 1 20-48" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-60 -66l12 10-16 4z" fill="#fff"/></g>
+</svg>
+</template>
+<template id="artPost">
+<svg viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="qs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2fb0"/><stop offset=".6" stop-color="#7b5cff"/><stop offset="1" stop-color="#ff8fc4"/></linearGradient>
+  <radialGradient id="qm"><stop offset="0" stop-color="#fffbe6"/><stop offset=".7" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+ </defs>
+ <rect width="1200" height="750" fill="url(#qs)"/>
+ <circle cx="300" cy="190" r="150" fill="url(#qm)"/>
+ <circle cx="300" cy="190" r="86" fill="#fff6d6"/>
+ <circle cx="336" cy="168" r="80" fill="#4f3cc4" opacity=".55"/>
+ <g fill="#fff"><circle cx="620" cy="80" r="4"/><circle cx="760" cy="160" r="3"/><circle cx="1080" cy="70" r="5"/><circle cx="960" cy="230" r="3"/><circle cx="520" cy="250" r="3"/><circle cx="1140" cy="300" r="3"/><circle cx="120" cy="380" r="3"/></g>
+ <g fill="#251c7a" opacity=".85"><rect x="0" y="470" width="120" height="280"/><rect x="130" y="420" width="90" height="330"/><rect x="230" y="500" width="140" height="250"/><rect x="380" y="440" width="80" height="310"/><rect x="470" y="520" width="150" height="230"/><rect x="630" y="400" width="100" height="350"/><rect x="740" y="480" width="130" height="270"/><rect x="880" y="430" width="90" height="320"/><rect x="980" y="510" width="120" height="240"/><rect x="1110" y="450" width="90" height="300"/></g>
+ <g fill="#ffd23f" opacity=".9"><rect x="150" y="450" width="14" height="18"/><rect x="180" y="490" width="14" height="18"/><rect x="400" y="470" width="14" height="18"/><rect x="650" y="430" width="14" height="18"/><rect x="690" y="480" width="14" height="18"/><rect x="900" y="460" width="14" height="18"/><rect x="930" y="520" width="14" height="18"/><rect x="1130" y="480" width="14" height="18"/><rect x="20" y="500" width="14" height="18"/><rect x="760" y="510" width="14" height="18"/></g>
+ <g transform="translate(830 250)">
+  <circle r="150" fill="#fff"/><circle r="130" fill="#f3efff"/>
+  <g stroke="#7a5cff" stroke-width="8" stroke-linecap="round"><path d="M0 -112v22M0 112v-22M-112 0h22M112 0h-22"/></g>
+  <path d="M0 0V-80" stroke="#2b2f6e" stroke-width="12" stroke-linecap="round"/><path d="M0 0l58 34" stroke="#ff5a6e" stroke-width="12" stroke-linecap="round"/>
+  <circle r="14" fill="#2b2f6e"/>
+  <path d="M-176 -30a180 180 0 0 1 60-120" stroke="#ffe07a" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M-130 -168l26 20-34 10z" fill="#ffe07a"/>
+ </g>
+ <path d="M0 700 C300 660 600 730 900 690 S1100 680 1200 700 V750 H0z" fill="#ff8fc4" opacity=".7"/>
+</svg>
+</template>
+
+<script>
+/* =====================================================================
+   คลังข้อสอบ  Past Simple vs Past Continuous  (ม.6 · TGAT / O-NET)
+   set : 'both' = ออกทั้ง Pre-test และ Post-test | 'pre' | 'post'
+   lv  : 'E' ง่าย | 'M' กลาง | 'H' ยาก
+   type: mc | dialog | fill | bank | order | error | match | multi
+   Pre-test 30 ข้อ (E7 M10 H13)   Post-test 35 ข้อ (E7 M11 H17)
+   ===================================================================== */
+var BANK = [
+/* ---------------- BOTH (15) ---------------- */
+{id:'b1',set:'both',lv:'E',type:'mc',
+ q:'At 8 o\'clock last night, I ______ dinner with my family.',
+ opts:['had','was having','have had','am having'],a:1,
+ ex:'มีเวลาที่ระบุชัดเจนในอดีต (at 8 o\'clock last night) และ "กำลังทำอยู่" ณ เวลานั้น → Past Continuous (was having)'},
+{id:'b2',set:'both',lv:'E',type:'fill',
+ q:'We [1] (visit) our grandparents two weeks ago.',
+ ans:[['visited']],
+ ex:'"two weeks ago" เป็นคำบอกเวลาของเหตุการณ์ที่จบแล้ว → Past Simple: visit → visited'},
+{id:'b3',set:'both',lv:'E',type:'bank',
+ q:'She [1] TV when the phone [2].',
+ bank:['was watching','watched','rang','was ringing'],ans:['was watching','rang'],
+ ex:'เหตุการณ์ยาวที่กำลังทำ (was watching) ถูกเหตุการณ์สั้นแทรก (rang) → was V-ing + when + V2'},
+{id:'b4',set:'both',lv:'M',type:'order',
+ q:'เรียงคำให้เป็นประโยคที่ถูกต้อง: "ตอนที่ฉันเปิดประตู แมวกำลังนอนอยู่บนโซฟา"',
+ words:['the cat','was sleeping','when','I','opened','the door','on the sofa'],
+ ans:['the cat was sleeping on the sofa when I opened the door','when I opened the door the cat was sleeping on the sofa'],
+ ex:'เหตุการณ์ที่กำลังดำเนินอยู่ (was sleeping) + when + เหตุการณ์สั้นที่แทรกเข้ามา (opened)'},
+{id:'b5',set:'both',lv:'M',type:'error',
+ segs:['While my father ',{u:'A',t:'was driving'},' to work, he ',{u:'B',t:'was hearing'},' a strange noise ',{u:'C',t:'coming'},' from ',{u:'D',t:'the engine'},'.'],
+ a:'B',
+ ex:'hear เป็นกริยาที่ไม่นิยมใช้รูป continuous และเป็นเหตุการณ์สั้นที่แทรกเข้ามา → heard'},
+{id:'b6',set:'both',lv:'M',type:'dialog',
+ ctx:[['A','Why didn\'t you answer my call last night?'],['B','Sorry, I ______ a shower when you called.']],
+ opts:['took','was taking','have taken','am taking'],a:1,
+ ex:'ตอนที่โทรมา (when you called) ผู้พูด "กำลังอาบน้ำอยู่" → was taking'},
+{id:'b7',set:'both',lv:'M',type:'mc',
+ q:'While Ploy ______ the report, her computer suddenly ______.',
+ opts:['was typing / crashed','typed / was crashing','was typing / was crashing','typed / crashed'],a:0,
+ ex:'While + เหตุการณ์ยาว (was typing) และ suddenly บอกเหตุการณ์สั้นที่แทรก (crashed)'},
+{id:'b8',set:'both',lv:'M',type:'match',
+ q:'จับคู่ประโยคกับหลักการใช้ให้ถูกต้อง',
+ pairs:[['At 9 p.m. yesterday, I was reading.','กำลังทำ ณ เวลาที่ระบุในอดีต'],
+        ['I was reading when the lights went out.','เหตุการณ์ที่กำลังทำ ถูกขัดจังหวะ'],
+        ['While I was reading, my sister was singing.','สองเหตุการณ์เกิดขึ้นพร้อมกัน'],
+        ['I read the book, wrote a summary and went to bed.','เหตุการณ์เกิดต่อเนื่องตามลำดับ']],
+ ex:'Past Continuous: เวลาที่ระบุ / ถูกขัดจังหวะ / เกิดพร้อมกัน ส่วน Past Simple: เหตุการณ์เรียงลำดับ'},
+{id:'b9',set:'both',lv:'H',type:'mc',
+ q:'When the guests arrived, we ______ dinner, so they had to wait in the living room until we finished.',
+ opts:['cooked','were cooking','have cooked','had been cooked'],a:1,
+ ex:'แขกมาถึงตอนที่ "ยังทำอาหารอยู่" (จึงต้องรอจนเสร็จ) → were cooking ถ้าใช้ cooked จะแปลว่าเริ่มทำหลังแขกมา'},
+{id:'b10',set:'both',lv:'H',type:'mc',
+ q:'I ______ the answer, but I couldn\'t remember it during the test.',
+ opts:['was knowing','knew','have known','was known'],a:1,
+ ex:'know เป็น stative verb (กริยาแสดงสภาพ) ไม่ใช้รูป continuous → knew'},
+{id:'b11',set:'both',lv:'H',type:'error',
+ segs:['Neither of the boys ',{u:'A',t:'were paying'},' attention ',{u:'B',t:'while'},' the teacher ',{u:'C',t:'was explaining'},' ',{u:'D',t:'the lesson'},'.'],
+ a:'A',
+ ex:'Neither of + นามพหูพจน์ ใช้กริยาเอกพจน์ → was paying'},
+{id:'b12',set:'both',lv:'H',type:'fill',
+ q:'The phone [1] (ring) three times while I [2] (take) a bath, but I [3] (not/hear) it.',
+ ans:[['rang'],['was taking'],['didn\'t hear','did not hear']],
+ ex:'rang = เหตุการณ์สั้น, was taking = เหตุการณ์ยาว (while), didn\'t hear = ปฏิเสธ Past Simple'},
+{id:'b13',set:'both',lv:'H',type:'multi',
+ q:'เลือกประโยคที่ "ถูกต้อง" ทั้งหมด',
+ opts:['I was owning a small car when I was a student.','While we were having lunch, it began to snow.','She was finishing her homework at 10 p.m. last night.','They were go to school when the accident happened.','What were you doing when the earthquake hit?'],
+ a:[1,2,4],
+ ex:'own เป็น stative verb → owned / were go ผิด ต้องเป็น were going ประโยคที่เหลือถูกต้อง'},
+{id:'b14',set:'both',lv:'H',type:'order',
+ q:'เรียงคำให้เป็นประโยคที่ถูกต้อง: "ขณะที่เด็ก ๆ กำลังเล่นในสวน พ่อแม่ของพวกเขากำลังเตรียมบาร์บีคิว"',
+ words:['while','the children','were playing','in the garden','their parents','were preparing','the barbecue'],
+ ans:['while the children were playing in the garden their parents were preparing the barbecue','their parents were preparing the barbecue while the children were playing in the garden'],
+ ex:'สองเหตุการณ์ยาวเกิดพร้อมกัน → Past Continuous ทั้งสองฝั่ง เชื่อมด้วย while'},
+{id:'b15',set:'both',lv:'H',type:'dialog',
+ ctx:[['A','I tried to call you around noon, but you didn\'t pick up.'],['B','______']],
+ opts:['Sorry, I was meeting with a client at that time.','Sorry, I met a client tomorrow.','Sorry, I have been meet a client.','Sorry, I was meet a client then.'],a:0,
+ ex:'at that time (ตอนเที่ยง) กำลังทำอยู่ → was meeting / ตัวเลือกอื่นผิดโครงสร้าง'},
+
+/* ---------------- PRE only (15) ---------------- */
+{id:'p1',set:'pre',lv:'E',type:'mc',
+ q:'Yesterday, my brother ______ a new phone.',
+ opts:['bought','was buying','buys','has bought'],a:0,
+ ex:'Yesterday + เหตุการณ์ที่จบแล้ว → Past Simple: buy → bought'},
+{id:'p2',set:'pre',lv:'E',type:'fill',
+ q:'They [1] (play) badminton at 5 p.m. last Sunday.',
+ ans:[['were playing']],
+ ex:'at 5 p.m. last Sunday = เวลาที่ระบุในอดีต → were playing'},
+{id:'p3',set:'pre',lv:'E',type:'mc',
+ q:'______ you see the football match last night?',
+ opts:['Did','Were','Was','Do'],a:0,
+ ex:'คำถาม Past Simple: Did + S + V1 → Did you see'},
+{id:'p4',set:'pre',lv:'E',type:'bank',
+ q:'I [1] my keys while I [2] in the park.',
+ bank:['lost','was losing','was jogging','jogged'],ans:['lost','was jogging'],
+ ex:'while + เหตุการณ์ยาว (was jogging) / ทำกุญแจหายเป็นเหตุการณ์สั้น (lost)'},
+{id:'p5',set:'pre',lv:'M',type:'mc',
+ q:'The sun ______ and the birds were singing when we left the house.',
+ opts:['shone','was shining','has shone','shines'],a:1,
+ ex:'บรรยายฉากหลัง (background) คู่กับ were singing → was shining'},
+{id:'p6',set:'pre',lv:'M',type:'error',
+ segs:['Last summer, we ',{u:'A',t:'were going'},' to Phuket ',{u:'B',t:'and'},' ',{u:'C',t:'stayed'},' there ',{u:'D',t:'for a week'},'.'],
+ a:'A',
+ ex:'เล่าเหตุการณ์ที่จบแล้วตามลำดับ → went (Past Simple) ให้คู่ขนานกับ stayed'},
+{id:'p7',set:'pre',lv:'M',type:'order',
+ q:'เรียงคำให้เป็นคำถามที่ถูกต้อง: "เธอกำลังทำอะไรอยู่ตอนที่ไฟดับ"',
+ words:['what','were','you','doing','when','the lights','went out'],
+ ans:['what were you doing when the lights went out'],
+ ex:'คำถาม Past Continuous: Wh- + was/were + S + V-ing + when + V2'},
+{id:'p8',set:'pre',lv:'M',type:'dialog',
+ ctx:[['A','How did you hurt your hand?'],['B','I ______ it while I was chopping vegetables.']],
+ opts:['cut','was cutting','cutted','have cut'],a:0,
+ ex:'บาดมือเป็นเหตุการณ์สั้น → cut (V2 ของ cut คือ cut ไม่ใช่ cutted)'},
+{id:'p9',set:'pre',lv:'M',type:'fill',
+ q:'When I [1] (look) out of the window, it [2] (snow).',
+ ans:[['looked'],['was snowing']],
+ ex:'มองออกไปเป็นเหตุการณ์สั้น (looked) ขณะที่หิมะกำลังตกอยู่ (was snowing)'},
+{id:'p10',set:'pre',lv:'H',type:'mc',
+ q:'As I ______ down the stairs, I slipped and twisted my ankle.',
+ opts:['went','was going','have gone','had gone'],a:1,
+ ex:'As ในที่นี้ = While (ขณะที่) → เหตุการณ์ยาว was going ถูกแทรกด้วย slipped'},
+{id:'p11',set:'pre',lv:'H',type:'mc',
+ q:'This time last year, I ______ for my university entrance exam.',
+ opts:['prepared','was preparing','have prepared','am preparing'],a:1,
+ ex:'This time last year = จุดเวลาที่ระบุในอดีต → was preparing'},
+{id:'p12',set:'pre',lv:'H',type:'error',
+ segs:['When the fire alarm ',{u:'A',t:'was ringing'},', everyone ',{u:'B',t:'left'},' the building ',{u:'C',t:'immediately'},' ',{u:'D',t:'and'},' waited outside.'],
+ a:'A',
+ ex:'เหตุการณ์เรียงลำดับ: สัญญาณดังก่อน แล้วทุกคนออกทันที → rang'},
+{id:'p13',set:'pre',lv:'H',type:'match',
+ q:'จับคู่คำถามกับคำตอบที่เหมาะสมที่สุด',
+ pairs:[['What were you doing at midnight?','I was sleeping, of course.'],
+        ['When did you finish the project?','I finished it two days ago.'],
+        ['Why were you laughing in class?','Because Ton was making funny faces.'],
+        ['Where did you buy that bag?','I bought it at a market in Bangkok.']],
+ ex:'ถามด้วย tense ไหน ตอบด้วย tense นั้น: were doing → was sleeping / did finish → finished'},
+{id:'p14',set:'pre',lv:'H',type:'fill',
+ q:'While Mom [1] (cook), Dad [2] (wash) the car, and we [3] (do) our homework.',
+ ans:[['was cooking'],['was washing'],['were doing']],
+ ex:'หลายเหตุการณ์ยาวเกิดพร้อมกัน → Past Continuous ทุกส่วน (we → were)'},
+{id:'p15',set:'pre',lv:'H',type:'multi',
+ q:'เลือกประโยคที่ "ถูกต้อง" ทั้งหมด',
+ opts:['The police was looking for the thief all night.','I didn\'t hear the doorbell because I was listening to music.','She was believing everything he said.','We watched a movie, ate pizza and went to bed.'],
+ a:[1,3],
+ ex:'police เป็นพหูพจน์ → were / believe เป็น stative verb → believed'},
+
+/* ---------------- POST only (20) ---------------- */
+{id:'q1',set:'post',lv:'E',type:'mc',
+ q:'Somchai ______ his homework at 9 p.m. yesterday.',
+ opts:['was doing','did do','does','is doing'],a:0,
+ ex:'at 9 p.m. yesterday = เวลาที่ระบุในอดีต → was doing'},
+{id:'q2',set:'post',lv:'E',type:'fill',
+ q:'She [1] (not/go) to school yesterday because she was sick.',
+ ans:[['didn\'t go','did not go']],
+ ex:'ปฏิเสธ Past Simple: did not / didn\'t + V1'},
+{id:'q3',set:'post',lv:'E',type:'bank',
+ q:'While we [1] dinner, the lights [2] out.',
+ bank:['were having','had','went','were going'],ans:['were having','went'],
+ ex:'While + เหตุการณ์ยาว (were having) / ไฟดับเป็นเหตุการณ์สั้น (went out)'},
+{id:'q4',set:'post',lv:'E',type:'dialog',
+ ctx:[['A','Were you at home last night?'],['B','Yes, I ______.']],
+ opts:['was','were','did','am'],a:0,
+ ex:'ถามด้วย Were you…? ตอบสั้นด้วย Yes, I was.'},
+{id:'q5',set:'post',lv:'M',type:'mc',
+ q:'Who ______ to when I saw you at the mall?',
+ opts:['were you talking','did you talk','you were talking','have you talked'],a:0,
+ ex:'กำลังคุยอยู่ตอนที่เห็น → Past Continuous และเรียงแบบคำถาม: were you talking'},
+{id:'q6',set:'post',lv:'M',type:'error',
+ segs:['Nid ',{u:'A',t:'was writing'},' an email ',{u:'B',t:'when'},' her boss ',{u:'C',t:'was calling'},' her ',{u:'D',t:'into his office'},'.'],
+ a:'C',
+ ex:'เหตุการณ์สั้นที่แทรกเข้ามาหลัง when → called'},
+{id:'q7',set:'post',lv:'M',type:'order',
+ q:'เรียงคำให้เป็นประโยคที่ถูกต้อง: "ฉันกำลังเซลฟี่อยู่ตอนที่ทำโทรศัพท์หล่น"',
+ words:['I','was taking','a selfie','when','I','dropped','my phone'],
+ ans:['I was taking a selfie when I dropped my phone','when I dropped my phone I was taking a selfie'],
+ ex:'was taking (เหตุการณ์ยาว) + when + dropped (เหตุการณ์สั้น)'},
+{id:'q8',set:'post',lv:'M',type:'fill',
+ q:'I [1] (meet) an old friend while I [2] (shop) at Siam yesterday.',
+ ans:[['met'],['was shopping']],
+ ex:'met = เหตุการณ์สั้น (meet → met), was shopping = เหตุการณ์ยาวหลัง while (shop → shopping)'},
+{id:'q9',set:'post',lv:'M',type:'match',
+ q:'จับคู่กริยากับรูป Past Simple ที่ถูกต้อง',
+ pairs:[['catch','caught'],['fall','fell'],['drive','drove'],['think','thought']],
+ ex:'กริยาไม่ปกติ: catch-caught, fall-fell, drive-drove, think-thought'},
+{id:'q10',set:'post',lv:'M',type:'mc',
+ q:'Look at this photo! We ______ on the beach when someone took it.',
+ opts:['were relaxing','relaxed','have relaxed','relax'],a:0,
+ ex:'ตอนที่ถ่ายรูป "กำลังพักผ่อนอยู่" → were relaxing'},
+{id:'q11',set:'post',lv:'H',type:'mc',
+ q:'When I got to the garage, my car ______, so I had to wait.',
+ opts:['was being repaired','was repairing','repaired','has been repaired'],a:0,
+ ex:'รถถูกซ่อม (passive) และกำลังซ่อมอยู่ → Past Continuous Passive: was being repaired'},
+{id:'q12',set:'post',lv:'H',type:'mc',
+ q:'He ______ his wallet with him, so he couldn\'t pay for lunch.',
+ opts:['didn\'t have','wasn\'t having','hasn\'t had','doesn\'t have'],a:0,
+ ex:'have ที่แปลว่า "มี/ครอบครอง" เป็น stative verb → didn\'t have'},
+{id:'q13',set:'post',lv:'H',type:'error',
+ segs:['Everybody ',{u:'A',t:'were dancing'},' ',{u:'B',t:'when'},' the music ',{u:'C',t:'suddenly'},' ',{u:'D',t:'stopped'},'.'],
+ a:'A',
+ ex:'Everybody ใช้กริยาเอกพจน์ → was dancing'},
+{id:'q14',set:'post',lv:'H',type:'error',
+ segs:['While I ',{u:'A',t:'walked'},' along the beach, I ',{u:'B',t:'found'},' ',{u:'C',t:'a beautiful shell'},' ',{u:'D',t:'in the sand'},'.'],
+ a:'A',
+ ex:'While + เหตุการณ์ยาว → was walking'},
+{id:'q15',set:'post',lv:'H',type:'fill',
+ q:'When the teacher [1] (enter) the room, the students [2] (talk) loudly, so she [3] (shout) at them.',
+ ans:[['entered'],['were talking'],['shouted']],
+ ex:'entered = เหตุการณ์สั้น / were talking = กำลังคุยอยู่ / shouted = ผลที่ตามมา'},
+{id:'q16',set:'post',lv:'H',type:'order',
+ q:'เรียงคำให้เป็นประโยคที่ถูกต้อง: "ฝนเริ่มตกหนักพอดีตอนที่เรากำลังจะออกจากบ้าน"',
+ words:['just as','we','were leaving','the house','it','started','to pour'],
+ ans:['just as we were leaving the house it started to pour','it started to pour just as we were leaving the house'],
+ ex:'just as = พอดีตอนที่ ตามด้วยเหตุการณ์ที่กำลังดำเนิน (were leaving)'},
+{id:'q17',set:'post',lv:'H',type:'multi',
+ q:'เลือกประโยคที่ "ถูกต้อง" ทั้งหมด',
+ opts:['At this time yesterday, I was flying to Tokyo.','When I was a child, I was liking ice cream.','He was fixing the roof when he fell off the ladder.','Did you went to the concert last night?','The children were sleeping when the storm hit the village.'],
+ a:[0,2,4],
+ ex:'like เป็น stative verb → liked / Did + V1 → Did you go'},
+{id:'q18',set:'post',lv:'H',type:'dialog',
+ ctx:[['A','Why is your shirt wet?'],['B','______']],
+ opts:['I was walking home when it started to rain.','I walked home when it was starting rain.','I was walk home and it rain.','I have walked home while it rained.'],a:0,
+ ex:'was walking (เหตุการณ์ยาว) + when + started (เหตุการณ์สั้น) ถูกต้องตามโครงสร้าง'},
+{id:'q19',set:'post',lv:'H',type:'bank',
+ q:'The plane [1] off while the passengers [2] the safety video, and nobody [3] a word.',
+ bank:['took','was taking','were watching','watched','said','was saying'],ans:['took','were watching','said'],
+ ex:'took off = เหตุการณ์สั้น / were watching = เหตุการณ์ยาวหลัง while / nobody said = Past Simple'},
+{id:'q20',set:'post',lv:'H',type:'mc',
+ q:'What a coincidence! I ______ about calling you when you knocked on the door!',
+ opts:['was just thinking','just thought','have just thought','am just thinking'],a:0,
+ ex:'กำลังคิดอยู่พอดีตอนที่มีคนเคาะประตู → was just thinking'}
+];
+
+var TESTS = {
+  pre:  {code:'pre',  title:'PRE-TEST',  sub:'Start Line',  items:BANK.filter(function(x){return x.set==='both'||x.set==='pre';}).map(function(x){return x.id;})},
+  post: {code:'post', title:'POST-TEST', sub:'Finish Line', items:BANK.filter(function(x){return x.set==='both'||x.set==='post';}).map(function(x){return x.id;})}
+};
+
+</script>
+<script>
+(function () {
+'use strict';
+
+/* =====================================================================
+   0) utils
+   ===================================================================== */
+var $ = function (id) { return document.getElementById(id); };
+var BYID = {}; BANK.forEach(function (x) { BYID[x.id] = x; });
+var CLASSES = ['6/1', '6/2', '6/3'];
+var LV = { E: 'EASY', M: 'MEDIUM', H: 'HARD' };
+var TYPE = { mc: 'เลือกคำตอบ', dialog: 'บทสนทนา', fill: 'เติมคำ', bank: 'ลากคำตอบ', order: 'เรียงประโยค', error: 'หาจุดผิด', match: 'จับคู่', multi: 'เลือกหลายข้อ' };
+var INST = {
+  mc: 'เลือกคำตอบที่ถูกต้องที่สุด',
+  dialog: 'เลือกคำตอบที่เหมาะสมที่สุดในบทสนทนา',
+  fill: 'พิมพ์รูปกริยาที่ถูกต้องลงในช่องว่าง (ดูกริยาในวงเล็บ)',
+  bank: 'ลากคำ (หรือแตะคำ) ไปวางในช่องว่างให้ถูกต้อง · แตะคำในช่องเพื่อเอาออก',
+  order: 'แตะหรือลากคำเพื่อเรียงเป็นประโยค · แตะคำในแถวคำตอบเพื่อเอาออก (ไม่ต้องใส่จุด/จุลภาค)',
+  error: 'แตะเลือกส่วนที่ "ผิด" ไวยากรณ์',
+  match: 'แตะฝั่งซ้าย แล้วแตะฝั่งขวาเพื่อจับคู่ (ต้องถูกครบทุกคู่จึงได้คะแนน)',
+  multi: 'เลือกให้ครบทุกข้อที่ถูก (ต้องถูกครบจึงได้คะแนน)'
+};
+function esc(s) { return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function range(n) { var a = []; for (var i = 0; i < n; i++) a.push(i); return a; }
+function norm(s) { return String(s || '').toLowerCase().replace(/[‘’`´]/g, "'").replace(/[.,!?;:"]/g, ' ').replace(/\s+/g, ' ').trim(); }
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function fmtDur(sec) { sec = Math.max(0, Math.floor(sec)); var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60; return (h ? h + ':' + pad2(m) : pad2(m)) + ':' + pad2(s); }
+function bkk(d) {
+  d = d || new Date();
+  try {
+    var p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(d);
+    var o = {}; p.forEach(function (x) { o[x.type] = x.value; });
+    return o.day + '/' + o.month + '/' + o.year + ' ' + o.hour + ':' + o.minute + ':' + o.second;
+  } catch (e) { return d.toLocaleString(); }
+}
+var store = {
+  get: function (k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+function rid(n) {
+  var c = 'abcdefghijkmnpqrstuvwxyz23456789', s = '';
+  var arr = null;
+  try { arr = new Uint8Array(n); (window.crypto || window.msCrypto).getRandomValues(arr); } catch (e) { arr = null; }
+  for (var i = 0; i < n; i++) s += c[(arr ? arr[i] : Math.floor(Math.random() * 256)) % c.length];
+  return s;
+}
+function deviceId() {
+  var d = store.get('rw_device', null);
+  if (!d) { d = 'D' + rid(14); store.set('rw_device', d); }
+  return d;
+}
+function toast(msg, kind, ms) {
+  var t = document.createElement('div');
+  t.className = 'toast ' + (kind || '');
+  t.innerHTML = msg;
+  $('toasts').appendChild(t);
+  setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, ms || 3200);
+}
+
+function countUp(el, to, ms) {
+  if (!el) return;
+  to = Number(to) || 0;
+  if (document.body.classList.contains('lowfx') || to <= 0) { el.textContent = to; return; }
+  var t0 = null; ms = ms || 900;
+  (function f(t) { if (t0 === null) t0 = t; var p = Math.min(1, (t - t0) / ms); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); })(performance.now());
+  setTimeout(function () { el.textContent = to; }, ms + 120);
+}
+function applyFx() {
+  var off = store.get('rw_fx', 'on') === 'off';
+  document.body.classList.toggle('lowfx', off);
+  var b = $('fxBtn'); if (b) { b.textContent = off ? '💤' : '✨'; b.title = off ? 'เอฟเฟกต์ปิดอยู่ (เครื่องลื่นขึ้น)' : 'เอฟเฟกต์เปิดอยู่'; }
+}
+function toggleFx() {
+  store.set('rw_fx', store.get('rw_fx', 'on') === 'off' ? 'on' : 'off');
+  applyFx();
+  toast(document.body.classList.contains('lowfx') ? '💤 ปิดเอฟเฟกต์แล้ว (เครื่องลื่น/ไม่ร้อน)' : '✨ เปิดเอฟเฟกต์อลังการแล้ว', 'good', 1800);
+}
+function playIntro() {
+  var el = $('intro');
+  if (!el || store.get('rw_fx', 'on') === 'off') return;
+  try { if (sessionStorage.getItem('rw_intro')) return; sessionStorage.setItem('rw_intro', '1'); } catch (e) {}
+  el.classList.remove('hidden');
+  var gone = function () { el.classList.add('hidden'); };
+  el.addEventListener('click', gone);
+  setTimeout(gone, 2900);
+}
+
+/* ---------- sound ---------- */
+var AC = null;
+function tone(seq) {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    var t0 = AC.currentTime;
+    seq.forEach(function (n) {
+      var o = AC.createOscillator(), g = AC.createGain();
+      o.type = n[3] || 'sine'; o.frequency.value = n[0];
+      g.gain.setValueAtTime(0.0001, t0 + n[1]);
+      g.gain.exponentialRampToValueAtTime(0.18, t0 + n[1] + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + n[1] + n[2]);
+      o.connect(g); g.connect(AC.destination); o.start(t0 + n[1]); o.stop(t0 + n[1] + n[2] + 0.05);
+    });
+  } catch (e) {}
+}
+var SND = {
+  ding: function () { tone([[880, 0, .18], [1320, .12, .35]]); },
+  warn: function () { tone([[300, 0, .22, 'square'], [220, .2, .3, 'square']]); },
+  win: function () { tone([[523, 0, .2], [659, .12, .2], [784, .24, .2], [1047, .36, .5]]); },
+  soft: function () { tone([[440, 0, .2], [554, .14, .35]]); },
+  tap: function () { tone([[660, 0, .06, 'triangle']]); }
+};
+
+/* ---------- modal ---------- */
+function modal(o) {
+  var back = document.createElement('div');
+  back.className = 'mback';
+  var html = '<div class="modal ' + (o.wide ? 'wide' : '') + '"><div class="mh">' + (o.icon ? '<div class="mico">' + o.icon + '</div>' : '') + '<h3>' + (o.title || '') + '</h3></div><div class="mb">' + (o.html || '') + '</div><div class="mf"></div></div>';
+  back.innerHTML = html;
+  var mf = back.querySelector('.mf');
+  (o.buttons || [{ label: 'ตกลง' }]).forEach(function (b) {
+    var el = document.createElement('button');
+    el.className = 'btn ' + (b.cls || '');
+    el.innerHTML = b.label;
+    el.addEventListener('click', function () {
+      var r = b.onClick ? b.onClick(back) : undefined;
+      if (r !== false) close();
+    });
+    mf.appendChild(el);
+  });
+  if (o.dismiss) back.addEventListener('click', function (e) { if (e.target === back) close(); });
+  function close() { if (back.parentNode) back.parentNode.removeChild(back); if (o.onClose) o.onClose(); }
+  back.close = close;
+  document.body.appendChild(back);
+  return back;
+}
+function confirmBox(title, html, okLabel, cls) {
+  return new Promise(function (res) {
+    modal({ title: title, html: html, icon: '❓', buttons: [
+      { label: 'ยกเลิก', cls: 'ghost', onClick: function () { res(false); } },
+      { label: okLabel || 'ยืนยัน', cls: cls || '', onClick: function () { res(true); } }
+    ] });
+  });
+}
+
+/* =====================================================================
+   1) API  (GAS online / Local offline)
+   ===================================================================== */
+function api(action, data) {
+  var body = {}; var k;
+  data = data || {};
+  for (k in data) if (Object.prototype.hasOwnProperty.call(data, k)) body[k] = data[k];
+  body.action = action;
+  if (!GAS_URL) return LocalServer.handle(body);
+  var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  var to = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
+  return fetch(GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow', signal: ctrl ? ctrl.signal : undefined })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { clearTimeout(to); return j || { ok: false, error: 'empty' }; },
+          function () { clearTimeout(to); return { ok: false, error: 'network' }; });
+}
+
+/* ---------- shared summary logic ---------- */
+var TOTALS = { pre: TESTS.pre.items.length, post: TESTS.post.items.length };
+function derive(t, test, st) {
+  t = t || { n: 0, best: -1, last: -1, repairs: [] };
+  var pass = Number(test === 'pre' ? st.passPre : st.passPost) || 0;
+  var rmin = Number(test === 'pre' ? st.repairMinPre : st.repairMinPost) || 0;
+  var need = t.best < 0 ? 0 : Math.max(0, pass - t.best);
+  var done = 0;
+  (t.repairs || []).forEach(function (s) { if (s >= rmin) done++; });
+  var status = t.best < 0 ? 'none' : (t.best >= pass ? 'pass' : (done >= need ? 'repaired' : 'fail'));
+  return { n: t.n, best: t.best, last: t.last, pass: pass, repairMin: rmin, need: need, repairDone: Math.min(done, need), repairTries: (t.repairs || []).length, status: status, total: TOTALS[test] };
+}
+
+/* ---------- Local (offline) server: same API, stored in this browser ---------- */
+var LocalServer = (function () {
+  var KEY = 'rw_localdb_v1';
+  var DEF = { adminPin: '7846', faceCode: '1112', deviceLock: 'on', faceScan: 'on', antiCheat: 'on', preOpen: 'on', postOpen: 'on', repairOn: 'on', showReview: 'on', passPre: '21', passPost: '25', repairMinPre: '18', repairMinPost: '21', timePre: '0', timePost: '0', heroImg: '', preImg: '', postImg: '', bgImg: '', notice: '' };
+  var ONOFF = ['deviceLock', 'faceScan', 'antiCheat', 'preOpen', 'postOpen', 'repairOn', 'showReview'];
+  var NUM = ['passPre', 'passPost', 'repairMinPre', 'repairMinPost', 'timePre', 'timePost'];
+  var DEMO = { '6/1': ['สมชาย ใจดี', 'สมหญิง รักเรียน', 'ปิยะ แก้วใส', 'กานต์ ทองคำ', 'ณัฐ วงศ์ไทย'], '6/2': ['พลอย ศรีสุข', 'ต้น มีสุข', 'แพรว ดวงดี', 'บีม สายลม', 'มิว ฟ้าใส'], '6/3': ['เจ สุขใจ', 'ฝน ใบไม้', 'ภูมิ ภูผา', 'ข้าว หอมมะลิ', 'น้ำ ใสสะอาด'] };
+  function load() {
+    var db = store.get(KEY, null);
+    if (!db) {
+      db = { settings: JSON.parse(JSON.stringify(DEF)), roster: [], devices: {}, attempts: [], chat: [], events: { seq: 0, list: [] }, live: {}, inbox: {}, cmd: {}, tinbox: {}, photos: {} };
+      Object.keys(DEMO).forEach(function (c) { DEMO[c].forEach(function (n, i) { db.roster.push({ key: c + '-' + (i + 1), name: n, cls: c, no: i + 1 }); }); });
+    }
+    Object.keys(DEF).forEach(function (k) { if (db.settings[k] === undefined) db.settings[k] = DEF[k]; });
+    return db;
+  }
+  function save(db) { store.set(KEY, db); }
+  function pub(st) { var o = {}; Object.keys(st).forEach(function (k) { if (k !== 'adminPin' && k !== 'faceCode') o[k] = st[k]; }); return o; }
+  function stu(db, key) { for (var i = 0; i < db.roster.length; i++) if (db.roster[i].key === key) return db.roster[i]; return null; }
+  function ev(db, s, list) {
+    list.forEach(function (e) {
+      db.events.seq++;
+      db.events.list.push({ s: db.events.seq, t: bkk(), key: s.key, name: s.name, cls: s.cls, no: s.no, type: String(e.type || ''), d: String(e.d || '') });
+    });
+    if (db.events.list.length > 400) db.events.list = db.events.list.slice(-400);
+  }
+  function raw(db) {
+    var m = {};
+    db.attempts.forEach(function (a) {
+      var s = m[a.key] || (m[a.key] = {});
+      var t = s[a.test] || (s[a.test] = { n: 0, best: -1, last: -1, repairs: [] });
+      if (a.mode === 'repair') t.repairs.push(a.score); else { t.n++; if (a.score > t.best) t.best = a.score; t.last = a.score; }
+    });
+    return m;
+  }
+  function sumFor(db, key) { var s = raw(db)[key] || {}; return { pre: derive(s.pre, 'pre', db.settings), post: derive(s.post, 'post', db.settings) }; }
+  function devOk(db, key, dev) { return db.settings.deviceLock !== 'on' || !db.devices[key] || db.devices[key] === dev; }
+  function handle(b) {
+    var db = load(), r;
+    try { r = route(db, b); } catch (e) { r = { ok: false, error: String(e.message || e) }; }
+    save(db);
+    return new Promise(function (res) { setTimeout(function () { res(JSON.parse(JSON.stringify(r))); }, 40); });
+  }
+  function admin(db, b) { return String(b.pin || '') === String(db.settings.adminPin); }
+  function route(db, b) {
+    var st = db.settings, s, key = String(b.key || '');
+    switch (b.action) {
+      case 'init': return { ok: true, settings: pub(st), roster: db.roster, offline: true };
+      case 'checkCode': return { ok: String(b.code || '').trim() === String(st.faceCode) };
+      case 'login':
+        s = stu(db, key); if (!s) return { ok: false, error: 'not_found' };
+        if (st.deviceLock === 'on') {
+          if (db.devices[key] && db.devices[key] !== b.deviceId) return { ok: false, error: 'device_locked' };
+          for (var k in db.devices) if (k !== key && db.devices[k] === b.deviceId) { var o = stu(db, k); return { ok: false, error: 'device_used', other: o ? o.name + ' (' + o.cls + ' เลขที่ ' + o.no + ')' : k }; }
+          db.devices[key] = b.deviceId;
+        }
+        ev(db, s, [{ type: 'login', d: 'เข้าสู่ระบบ' }]);
+        return { ok: true, student: s, summary: sumFor(db, key), settings: pub(st) };
+      case 'heartbeat':
+        s = stu(db, key); if (!s) return { ok: false, error: 'not_found' };
+        if (!devOk(db, key, b.deviceId)) return { ok: true, kicked: 'device', settings: pub(st) };
+        var live = b.live || {}; live.ts = Date.now(); live.photoTs = (db.photos[key] && db.photos[key].ts) || 0;
+        db.live[key] = live;
+        if (b.events && b.events.length) ev(db, s, b.events);
+        var inbox = db.inbox[key] || [], cmd = db.cmd[key] || null;
+        delete db.inbox[key]; delete db.cmd[key];
+        var res = { ok: true, settings: pub(st), inbox: inbox, cmd: cmd };
+        if (b.wantSummary || cmd) res.summary = sumFor(db, key);
+        return res;
+      case 'start':
+        s = stu(db, key); if (!s) return { ok: false, error: 'not_found' };
+        if (b.test !== 'pre' && b.test !== 'post') return { ok: false, error: 'bad_test' };
+        if (!devOk(db, key, b.deviceId)) return { ok: false, error: 'device_locked' };
+        if (st[b.test + 'Open'] !== 'on') return { ok: false, error: 'closed' };
+        if (b.mode === 'repair') {
+          if (st.repairOn !== 'on') return { ok: false, error: 'repair_off' };
+          if (sumFor(db, key)[b.test].status !== 'fail') return { ok: false, error: 'repair_not_needed' };
+        }
+        ev(db, s, [{ type: 'start', d: 'เริ่ม ' + (b.test === 'pre' ? 'Pre-test' : 'Post-test') + (b.mode === 'repair' ? ' (สอบซ่อม)' : '') }]);
+        return { ok: true, attemptId: rid(10) };
+      case 'finish':
+        s = stu(db, key); if (!s) return { ok: false, error: 'not_found' };
+        if ((b.test !== 'pre' && b.test !== 'post') || !b.attemptId) return { ok: false, error: 'bad_request' };
+        var mode = b.mode === 'repair' ? 'repair' : 'normal';
+        for (var i = 0; i < db.attempts.length; i++) if (db.attempts[i].id === b.attemptId) return { ok: true, round: db.attempts[i].round, dup: true, summary: sumFor(db, key) };
+        var round = 1; db.attempts.forEach(function (a) { if (a.key === key && a.test === b.test && a.mode === mode) round++; });
+        var score = Math.max(0, Math.min(TOTALS[b.test], parseInt(b.score, 10) || 0));
+        db.attempts.push({ id: b.attemptId, key: key, test: b.test, mode: mode, round: round, score: score, total: TOTALS[b.test], viol: b.violations || 0, dur: b.durationSec || 0, at: bkk() });
+        ev(db, s, [{ type: 'finish', d: 'ส่ง ' + (b.test === 'pre' ? 'Pre-test' : 'Post-test') + (mode === 'repair' ? ' ซ่อมรอบ ' : ' รอบ ') + round + ' ได้ ' + score + '/' + TOTALS[b.test] }]);
+        return { ok: true, round: round, summary: sumFor(db, key) };
+      case 'chatSend':
+        s = stu(db, key); var tx = String(b.text || '').trim().slice(0, 500); if (!s || !tx) return { ok: false, error: 'bad_request' };
+        db.chat.push({ t: bkk(), key: key, from: 'student', text: tx });
+        db.tinbox[key] = (db.tinbox[key] || 0) + 1;
+        ev(db, s, [{ type: 'chat', d: '💬 ' + tx.slice(0, 80) }]);
+        return { ok: true };
+      case 'thread': return { ok: true, messages: db.chat.filter(function (c) { return c.key === key; }).slice(-80) };
+      case 'photo': if (!stu(db, key)) return { ok: false, error: 'not_found' }; db.photos[key] = { img: b.img, ts: Date.now() }; return { ok: true };
+      case 'adminLogin': return { ok: admin(db, b) };
+    }
+    if (!admin(db, b)) return { ok: false, error: 'bad_pin' };
+    switch (b.action) {
+      case 'adminPoll':
+        var rw = raw(db);
+        var students = db.roster.map(function (r) { var x = rw[r.key] || {}; return { key: r.key, name: r.name, cls: r.cls, no: r.no, live: db.live[r.key] || null, dev: !!db.devices[r.key], pre: derive(x.pre, 'pre', st), post: derive(x.post, 'post', st) }; });
+        var since = Number(b.since) || 0; if (since > db.events.seq) since = 0;
+        return { ok: true, now: Date.now(), students: students, events: db.events.list.filter(function (e) { return e.s > since; }).slice(-150), seq: db.events.seq, tinbox: db.tinbox, settings: st };
+      case 'adminPhotos': var ph = {}; (b.keys || []).forEach(function (k2) { if (db.photos[k2]) ph[k2] = db.photos[k2].img; }); return { ok: true, photos: ph };
+      case 'adminSet':
+        var kk = String(b.key || ''), v = String(b.value === undefined ? '' : b.value).trim();
+        if (!(kk in DEF)) return { ok: false, error: 'bad_key' };
+        if (ONOFF.indexOf(kk) >= 0 && v !== 'on' && v !== 'off') return { ok: false, error: 'bad_value' };
+        if (NUM.indexOf(kk) >= 0) { var n = parseInt(v, 10); var lim = /^time/.test(kk) ? 300 : (/Pre$/.test(kk) ? 30 : 35); if (isNaN(n) || n < 0 || n > lim) return { ok: false, error: 'bad_value' }; v = String(n); }
+        if ((kk === 'adminPin' || kk === 'faceCode') && !/^\d{4,8}$/.test(v)) return { ok: false, error: 'bad_value' };
+        if (/Img$/.test(kk) && v && !/^https?:\/\//i.test(v)) return { ok: false, error: 'bad_value' };
+        st[kk] = v; return { ok: true, key: kk, value: v };
+      case 'adminChat':
+        s = stu(db, key); var t2 = String(b.text || '').trim().slice(0, 500); if (!s || !t2) return { ok: false, error: 'bad_request' };
+        db.chat.push({ t: bkk(), key: key, from: 'teacher', text: t2 });
+        (db.inbox[key] = db.inbox[key] || []).push({ t: bkk(), text: t2 });
+        ev(db, s, [{ type: 'teacher', d: '👩‍🏫 ครูส่งข้อความ: ' + t2.slice(0, 70) }]);
+        return { ok: true };
+      case 'adminThread': delete db.tinbox[key]; return { ok: true, messages: db.chat.filter(function (c) { return c.key === key; }).slice(-80) };
+      case 'adminRelease': if (key === 'ALL') db.devices = {}; else delete db.devices[key]; return { ok: true };
+      case 'adminReset':
+        var keys = {}; db.roster.forEach(function (r) { if (b.scope === 'all' || (b.scope === 'class' && r.cls === b.target) || (b.scope === 'student' && r.key === b.target)) keys[r.key] = 1; });
+        var tests = b.test === 'both' ? { pre: 1, post: 1 } : {}; if (b.test === 'pre' || b.test === 'post') tests[b.test] = 1;
+        var before = db.attempts.length;
+        db.attempts = db.attempts.filter(function (a) { return !(keys[a.key] && tests[a.test]); });
+        Object.keys(keys).forEach(function (k3) { db.cmd[k3] = { type: 'reset', test: b.test }; });
+        return { ok: true, removed: before - db.attempts.length };
+      case 'adminAttempts': return { ok: true, attempts: db.attempts.filter(function (a) { return a.key === key; }).map(function (a) { return { test: a.test, mode: a.mode, round: a.round, score: a.score, total: a.total, passed: '', viol: a.viol, dur: a.dur, at: a.at }; }) };
+    }
+    return { ok: false, error: 'unknown_action' };
+  }
+  return { handle: handle };
+})();
+
+/* =====================================================================
+   2) state
+   ===================================================================== */
+var S = {
+  settings: {}, roster: [], me: null, summary: null, dev: deviceId(), view: 'splash',
+  cls: '6/1', A: null, hbTimer: null, hbBusy: false, evq: [], unread: 0, chatOpen: false,
+  thread: [], kicked: false, lastViolAt: 0, tick: null, submitting: false, settingsJson: '', lastRep: {}
+};
+function setView(v) {
+  S.view = v;
+  ['scrSplash', 'scrLogin', 'scrHub', 'scrTest', 'scrResult', 'scrLocked', 'scrAdminLogin', 'scrAdmin'].forEach(function (id) {
+    $(id).classList.toggle('on', id === 'scr' + v.charAt(0).toUpperCase() + v.slice(1));
+  });
+  document.body.classList.toggle('testing', v === 'test');
+  $('chatFab').classList.toggle('hidden', !S.me || v === 'login' || v === 'locked' || v === 'splash' || v.indexOf('admin') === 0);
+  if ($('chatFab').classList.contains('hidden')) $('chatPanel').classList.add('hidden');
+  window.scrollTo(0, 0);
+}
+function queue(type, d) { S.evq.push({ type: type, d: d }); if (S.evq.length > 60) S.evq.splice(0, S.evq.length - 60); }
+
+function applyBg(url) {
+  var el = $('bgImg');
+  if (url) { el.style.backgroundImage = 'url("' + String(url).replace(/"/g, '%22') + '")'; el.classList.add('on'); }
+  else { el.style.backgroundImage = ''; el.classList.remove('on'); }
+}
+function applySettings(st) {
+  if (!st) return;
+  var j = JSON.stringify(st);
+  if (j === S.settingsJson) return;
+  S.settingsJson = j;
+  var first = !S.settings || !S.settings.passPre;
+  S.settings = st;
+  if (S.me && !first) S.wantSummary = true;
+  applyBg(st.bgImg);
+  if (S.view === 'hub') renderHub();
+  if (S.view === 'login') renderLoginHero();
+}
+
+/* =====================================================================
+   3) boot
+   ===================================================================== */
+function boot() {
+  document.addEventListener('click', onClick);
+  applyFx();
+  if (/[?&]admin=1/.test(location.search)) { setView('adminLogin'); setTimeout(function () { $('pinInp').focus(); }, 50); return; }
+  playIntro();
+  $('splashMsg').textContent = 'กำลังเชื่อมต่อห้องสอบ…';
+  api('init').then(function (r) {
+    if (!r.ok) {
+      $('splashMsg').innerHTML = 'เชื่อมต่อไม่สำเร็จ 😥<br><button class="btn sm" style="margin-top:12px" onclick="location.reload()">ลองใหม่</button>';
+      return;
+    }
+    S.roster = r.roster || [];
+    applySettings(r.settings);
+    var me = store.get('rw_me', null);
+    if (me && me.key) { doLogin(me.key, true); return; }
+    showLogin();
+  });
+}
+
+/* =====================================================================
+   4) login
+   ===================================================================== */
+function renderLoginHero() {
+  var st = S.settings, h = $('loginHero');
+  var art = st.heroImg ? '<img class="heroImg" src="' + esc(st.heroImg) + '" alt="">' : $('artHero').innerHTML;
+  var words = [['was walking', 'c'], ['when', ''], ['it started to rain', ''], ['while', 'c'], ['were playing', 'c'], ['did you see', ''], ['at 8 p.m. last night', 'c'], ['suddenly', ''], ['was / were + V-ing', 'c'], ['V2', '']];
+  var trk = words.map(function (w) { return '<span><em class="' + w[1] + '">' + (w[1] ? '🎬' : '📸') + '</em>' + w[0] + '</span>'; }).join('');
+  var mq = $('loginMarquee');
+  if (!mq) { mq = document.createElement('div'); mq.id = 'loginMarquee'; mq.className = 'marquee'; h.parentNode.insertBefore(mq, h.nextSibling); }
+  mq.innerHTML = '<div class="trk">' + trk + trk + '</div>';
+  h.innerHTML = art + (st.heroImg ? '' : '<div class="heroRays"></div>') + '<div class="shade"></div><div class="inner"><div class="kicker" style="color:#ffe07a">M.6 · TGAT / O-NET · BY T.OAT</div><h1><span>REWIND</span></h1><div class="vs">Past Simple <i>VS</i> Past Continuous</div><p>เลือกชั้นและชื่อของตัวเองเพื่อเข้าสอบ</p><div class="tags"><span>PRE-TEST 30</span><span>POST-TEST 35</span><span>8 QUESTION TYPES</span></div></div>';
+}
+function showLogin() {
+  renderLoginHero();
+  $('classTabs').innerHTML = CLASSES.map(function (c) {
+    var n = S.roster.filter(function (r) { return r.cls === c; }).length;
+    return '<button class="classTab' + (c === S.cls ? ' on' : '') + '" data-act="cls" data-v="' + c + '">ม.' + c + '<small>' + n + ' คน</small></button>';
+  }).join('');
+  renderNames();
+  setView('login');
+}
+function renderNames() {
+  var q = norm($('nameSearch').value);
+  var list = S.roster.filter(function (r) { return r.cls === S.cls && (!q || norm(r.name).indexOf(q) >= 0 || String(r.no) === q); });
+  $('nameList').innerHTML = list.length ? list.map(function (r) {
+    return '<button class="nameBtn" data-act="pick" data-v="' + esc(r.key) + '"><span class="no">' + r.no + '</span><span>' + esc(r.name) + '</span></button>';
+  }).join('') : '<div class="empty">ยังไม่มีรายชื่อในชั้นนี้ — แจ้งครูโอ๊ตให้เพิ่มชื่อในชีท Roster</div>';
+}
+function pickName(key) {
+  var r = null; S.roster.forEach(function (x) { if (x.key === key) r = x; });
+  if (!r) return;
+  modal({ icon: '🙋', title: 'ใช่คุณหรือเปล่า?', html: '<div style="font-size:22px;font-weight:900">' + esc(r.name) + '</div><div class="muted">ชั้น ม.' + r.cls + ' · เลขที่ ' + r.no + '</div><p class="small muted" style="margin-top:12px">⚠️ เมื่อเข้าสู่ระบบแล้ว ชื่อนี้จะผูกกับเครื่องนี้เท่านั้น ห้ามเข้าชื่อเพื่อนเด็ดขาด</p>',
+    buttons: [{ label: 'ไม่ใช่', cls: 'ghost' }, { label: 'ใช่ เข้าสู่ระบบ', cls: 'mint', onClick: function () { doLogin(key, false); } }] });
+}
+function doLogin(key, silent) {
+  if (!silent) toast('กำลังเข้าสู่ระบบ…');
+  api('login', { key: key, deviceId: S.dev }).then(function (r) {
+    if (!r.ok) {
+      if (r.error === 'device_locked') { showLocked('ชื่อนี้ถูกใช้กับเครื่องอื่นแล้ว', 'ระบบอนุญาต 1 ชื่อ ต่อ 1 เครื่องเท่านั้น ถ้าเปลี่ยนเครื่องจริง ให้แจ้งครูโอ๊ตเพื่อ "ปลดล็อกเครื่อง"'); return; }
+      if (r.error === 'device_used') { store.del('rw_me'); showLocked('เครื่องนี้ใช้กับชื่ออื่นไปแล้ว', 'เครื่องนี้ถูกผูกกับ <b>' + esc(r.other || '') + '</b> — 1 เครื่องเข้าได้ 1 ชื่อ ถ้าเลือกชื่อผิด ให้แจ้งครูโอ๊ตเพื่อปลดล็อก'); return; }
+      if (r.error === 'not_found') { store.del('rw_me'); toast('ไม่พบชื่อในระบบ', 'bad'); showLogin(); return; }
+      toast('เข้าสู่ระบบไม่สำเร็จ (' + esc(r.error) + ')', 'bad');
+      if (silent) showLogin();
+      return;
+    }
+    S.me = r.student; S.summary = r.summary; S.kicked = false;
+    store.set('rw_me', { key: S.me.key });
+    applySettings(r.settings);
+    startHeartbeat();
+    var active = loadActiveAny();
+    if (active) { resumeAttempt(active); return; }
+    renderHub(); setView('hub');
+    if (!silent) { SND.soft(); toast('ยินดีต้อนรับ ' + esc(S.me.name) + ' 🎉', 'good'); }
+  });
+}
+function showLocked(t, m) {
+  stopHeartbeat();
+  S.kicked = true;
+  $('lockTitle').innerHTML = t; $('lockMsg').innerHTML = m;
+  setView('locked');
+}
+function logout() {
+  var go = function () {
+    queue('logout', 'ออกจากระบบ');
+    flushHeartbeat().then(function () {
+      stopHeartbeat(); S.me = null; S.summary = null; store.del('rw_me'); S.thread = []; S.unread = 0; updBadge();
+      showLogin();
+    });
+  };
+  confirmBox('ออกจากระบบ?', 'ชื่อนี้ยังคงผูกกับเครื่องนี้อยู่', 'ออกจากระบบ', 'coral').then(function (y) { if (y) go(); });
+}
+
+/* =====================================================================
+   5) heartbeat (ทุก 2 วินาที)
+   ===================================================================== */
+function liveInfo() {
+  var o = { name: S.me ? S.me.name : '', cls: S.me ? S.me.cls : '', no: S.me ? S.me.no : 0, view: S.view, chat: S.chatOpen ? 1 : 0 };
+  if (S.A && (S.view === 'test' || S.submitting)) {
+    var A = S.A, st = attemptStats(A);
+    o.test = A.test; o.mode = A.mode; o.q = A.cur + 1; o.total = A.order.length; o.answered = st.answered; o.correct = st.correct; o.viol = A.viol;
+    o.el = Math.floor((Date.now() - A.startedAt) / 1000);
+  } else if (S.view === 'result' && S.lastResult) {
+    o.test = S.lastResult.test; o.mode = S.lastResult.mode; o.score = S.lastResult.score; o.total = S.lastResult.total;
+  }
+  if (S.scanning) o.view = 'scan';
+  return o;
+}
+function startHeartbeat() { stopHeartbeat(); S.hbTimer = setInterval(heartbeat, 2000); heartbeat(); }
+function stopHeartbeat() { if (S.hbTimer) clearInterval(S.hbTimer); S.hbTimer = null; }
+function flushHeartbeat() { return heartbeat(true); }
+function heartbeat(force) {
+  if (!S.me || S.kicked) return Promise.resolve();
+  if (S.hbBusy && !force) return Promise.resolve();
+  S.hbBusy = true;
+  var evs = S.evq.splice(0, S.evq.length);
+  var want = !!S.wantSummary; S.wantSummary = false;
+  return api('heartbeat', { key: S.me.key, deviceId: S.dev, live: liveInfo(), events: evs, wantSummary: want }).then(function (r) {
+    S.hbBusy = false;
+    if (!r.ok) {
+      if (evs.length) S.evq = evs.concat(S.evq);
+      if (want) S.wantSummary = true;
+      if (r.error === 'not_found') { store.del('rw_me'); showLocked('ไม่พบชื่อในระบบ', 'ชื่อนี้ถูกลบออกจากรายชื่อแล้ว'); }
+      return;
+    }
+    if (r.kicked) { showLocked('ชื่อนี้ถูกใช้กับเครื่องอื่นแล้ว', 'ครูปลดล็อกชื่อนี้และมีการเข้าสู่ระบบจากเครื่องอื่น — ระบบอนุญาต 1 ชื่อ ต่อ 1 เครื่อง'); return; }
+    applySettings(r.settings);
+    if (r.summary) { S.summary = r.summary; if (S.view === 'hub') renderHub(); }
+    if (r.cmd) handleCmd(r.cmd);
+    if (r.inbox && r.inbox.length) onTeacherMsgs(r.inbox);
+  });
+}
+function handleCmd(cmd) {
+  if (cmd.type === 'reset') {
+    var tests = cmd.test === 'both' ? ['pre', 'post'] : [cmd.test];
+    var inTest = S.A && tests.indexOf(S.A.test) >= 0;
+    tests.forEach(function (t) { store.del(activeKey(t)); store.del(lastKey(t)); });
+    if (inTest) { S.A = null; stopTick(); }
+    if (inTest || S.view === 'hub' || S.view === 'result') { renderHub(); setView('hub'); }
+    modal({ icon: '♻️', title: 'ครูรีเซ็ตคะแนนแล้ว', html: 'ครูโอ๊ตรีเซ็ตคะแนน ' + (cmd.test === 'both' ? 'Pre-test และ Post-test' : (cmd.test === 'pre' ? 'Pre-test' : 'Post-test')) + ' ของคุณ เริ่มทำใหม่ได้เลย' });
+  }
+}
+
+/* =====================================================================
+   6) chat
+   ===================================================================== */
+function updBadge() { var b = $('chatBadge'); b.textContent = S.unread; b.classList.toggle('hidden', !S.unread); }
+function renderThread() {
+  var box = $('chatMsgs');
+  box.innerHTML = S.thread.length ? S.thread.map(function (m) {
+    return '<div class="msg ' + (m.from === 'teacher' ? 'teacher' : 'student') + '"><small>' + (m.from === 'teacher' ? '👩‍🏫 ครูโอ๊ต' : 'ฉัน') + ' · ' + esc(m.t || '') + '</small>' + esc(m.text) + '</div>';
+  }).join('') : '<div class="muted center small" style="margin-top:30px">ส่งข้อความถึงครูโอ๊ตได้ที่นี่ 💬</div>';
+  box.scrollTop = box.scrollHeight;
+}
+function openChat() {
+  S.chatOpen = true; S.unread = 0; updBadge();
+  $('chatPanel').classList.remove('hidden');
+  renderThread();
+  api('thread', { key: S.me.key, deviceId: S.dev }).then(function (r) { if (r.ok) { S.thread = r.messages || []; renderThread(); } });
+  setTimeout(function () { $('chatInp').focus(); }, 60);
+}
+function closeChat() { S.chatOpen = false; $('chatPanel').classList.add('hidden'); }
+function sendChat() {
+  var inp = $('chatInp'), t = inp.value.trim();
+  if (!t || !S.me) return;
+  inp.value = '';
+  S.thread.push({ t: bkk(), from: 'student', text: t }); renderThread();
+  api('chatSend', { key: S.me.key, deviceId: S.dev, text: t }).then(function (r) { if (!r.ok) toast('ส่งข้อความไม่สำเร็จ', 'bad'); });
+}
+var popEl = null;
+function onTeacherMsgs(list) {
+  list.forEach(function (m) { S.thread.push({ t: m.t, from: 'teacher', text: m.text }); });
+  if (S.chatOpen) { renderThread(); }
+  else { S.unread += list.length; updBadge(); }
+  SND.ding();
+  var html = list.map(function (m) { return '<div class="popMsg">' + esc(m.text) + '</div>'; }).join('');
+  if (popEl && popEl.parentNode) { popEl.querySelector('.mb').insertAdjacentHTML('beforeend', html); return; }
+  popEl = modal({ icon: '📩', title: 'ข้อความจากครูโอ๊ต', html: html,
+    buttons: [{ label: '✍️ ตอบกลับ', cls: 'ghost', onClick: function () { queue('read', 'อ่านข้อความครูแล้ว (ตอบกลับ)'); openChat(); } },
+              { label: 'รับทราบ 👍', cls: 'mint', onClick: function () { queue('read', 'อ่านข้อความครูแล้ว'); } }],
+    onClose: function () { popEl = null; } });
+}
+
+/* =====================================================================
+   7) hub
+   ===================================================================== */
+function activeKey(t) { return 'rw_active_' + (S.me ? S.me.key : '') + '_' + t; }
+function lastKey(t) { return 'rw_last_' + (S.me ? S.me.key : '') + '_' + t; }
+function loadActive(t) { var a = store.get(activeKey(t), null); return a && a.order && a.order.length ? a : null; }
+function loadActiveAny() { return loadActive('pre') || loadActive('post'); }
+
+function statusPill(sm, open) {
+  if (!open) return '<span class="pill closed">🔒 ปิดอยู่</span>';
+  var m = { none: ['none', 'ยังไม่ได้ทำ'], pass: ['pass', '✅ ผ่านแล้ว'], fail: ['fail', '❌ ยังไม่ผ่าน'], repaired: ['repaired', '🛠 ผ่าน (ซ่อม)'] }[sm.status];
+  return '<span class="pill ' + m[0] + '">' + m[1] + '</span>';
+}
+function renderHub() {
+  if (!S.me) return;
+  var st = S.settings, me = S.me;
+  $('meChip').innerHTML = '<span class="dot"></span>' + esc(me.name) + ' · ม.' + me.cls + ' · เลขที่ ' + me.no;
+  $('hello').innerHTML = 'สวัสดี <span>' + esc(me.name.split(' ')[0]) + '</span> 👋';
+  $('stageArt').innerHTML = st.heroImg ? '<img src="' + esc(st.heroImg) + '" alt="">' : $('artHero').innerHTML;
+  var ringKey = JSON.stringify([S.summary, st.passPre, st.passPost]);
+  if (S.ringKey !== ringKey) {
+    S.ringKey = ringKey;
+    var C = 2 * Math.PI * 50;
+    $('stageRings').innerHTML = ['pre', 'post'].map(function (t) {
+      var sm = (S.summary && S.summary[t]) || derive(null, t, st), v = Math.max(0, sm.best), col = sm.status === 'pass' || sm.status === 'repaired' ? '#7ee8c2' : (sm.status === 'fail' ? '#ffb1c8' : '#ffe07a');
+      var lab = { none: 'ยังไม่ได้ทำ', pass: '✅ ผ่าน', fail: '🛠 ต้องซ่อม ' + (sm.need - sm.repairDone) + ' รอบ', repaired: '🛠✅ ผ่าน (ซ่อม)' }[sm.status];
+      return '<div class="mring"><div class="rg"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" stroke="rgba(255,255,255,.2)" stroke-width="12" fill="none"/><circle class="v" cx="60" cy="60" r="50" stroke="' + col + '" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + C + '" data-to="' + (C * (1 - v / sm.total)) + '"/></svg><div class="rv"><div><span class="cu" data-to="' + v + '">0</span><small>/ ' + sm.total + '</small></div></div></div><b>' + TESTS[t].title + '</b><div class="st2">' + lab + '</div></div>';
+    }).join('');
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      $('stageRings').querySelectorAll('circle.v').forEach(function (c) { c.style.strokeDashoffset = c.getAttribute('data-to'); });
+      $('stageRings').querySelectorAll('.cu').forEach(function (e) { countUp(e, e.getAttribute('data-to'), 1200); });
+    }); });
+  }
+  $('hubNotice').innerHTML = st.notice ? '<div class="notice"><span style="font-size:22px">📢</span><div>' + esc(st.notice) + '</div></div>' : '';
+  var html = '';
+  ['pre', 'post'].forEach(function (t) {
+    var T = TESTS[t], sm = (S.summary && S.summary[t]) || derive(null, t, st), open = st[t + 'Open'] === 'on';
+    var img = st[t + 'Img'];
+    var art = img ? '<img src="' + esc(img) + '" alt="">' : $(t === 'pre' ? 'artPre' : 'artPost').innerHTML;
+    var active = loadActive(t), last = store.get(lastKey(t), null);
+    var acts = '';
+    if (active) {
+      acts += '<button class="btn big ' + (t === 'pre' ? 'coral' : '') + '" data-act="resume" data-v="' + t + '"' + (open ? '' : ' disabled') + '>▶ ทำต่อ (ข้อ ' + (active.cur + 1) + '/' + active.order.length + ')</button>';
+      acts += '<button class="btn ghost sm" data-act="discard" data-v="' + t + '">เริ่มใหม่</button>';
+    } else {
+      acts += '<button class="btn big ' + (t === 'pre' ? 'coral' : '') + '" data-act="start" data-v="' + t + '"' + (open ? '' : ' disabled') + '>' + (sm.n ? '🔁 ทำใหม่' : '🚀 เริ่มทำ') + '</button>';
+    }
+    if (last) acts += '<button class="btn ghost" data-act="lastRes" data-v="' + t + '">📸 ผลล่าสุด / บันทึกรูป</button>';
+    var rep = '';
+    if (sm.status === 'fail' && st.repairOn === 'on') {
+      var dots = ''; for (var i = 0; i < sm.need; i++) dots += '<i class="' + (i < sm.repairDone ? 'ok' : '') + '"></i>';
+      rep = '<div class="repairBox"><b>🛠 สอบซ่อม: ต้องผ่านอีก ' + (sm.need - sm.repairDone) + ' รอบ</b><div class="small muted">คะแนนผ่าน ' + sm.pass + ' · ได้สูงสุด ' + sm.best + ' → ต้องซ่อม ' + sm.need + ' รอบ · แต่ละรอบต้องได้ ≥ ' + sm.repairMin + ' คะแนน</div><div class="dots">' + dots + '</div>' +
+        (active && active.mode === 'repair' ? '' : '<button class="btn sun sm" data-act="repair" data-v="' + t + '"' + (open && !active ? '' : ' disabled') + '>🛠 สอบซ่อม รอบที่ ' + (sm.repairDone + 1) + '/' + sm.need + '</button>') + '</div>';
+    } else if (sm.status === 'repaired') {
+      rep = '<div class="repairBox" style="background:linear-gradient(135deg,#ece6ff,#e3f7ff);border-color:#b49bff"><b>🎉 สอบซ่อมครบ ' + sm.need + ' รอบแล้ว — ผ่าน!</b></div>';
+    }
+    html += '<div class="card tcard ' + t + (open ? '' : ' closed') + '"><div class="pic">' + art + '</div><div class="body">' +
+      '<div class="ttl"><div><h3>' + T.title + '</h3><span class="sub">' + (t === 'pre' ? 'START LINE' : 'FINISH LINE') + '</span></div>' + statusPill(sm, open) + '<span class="num">' + T.items.length + ' ข้อ</span></div>' +
+      '<div class="meta"><div><b>' + (sm.best < 0 ? '–' : sm.best) + '</b><span>คะแนนสูงสุด</span></div><div><b>' + sm.pass + '</b><span>เกณฑ์ผ่าน</span></div><div><b>' + sm.n + '</b><span>ทำไปแล้ว (รอบ)</span></div></div>' +
+      rep + '<div class="acts">' + acts + '</div></div></div>';
+  });
+  $('testCards').innerHTML = html;
+}
+
+/* =====================================================================
+   8) start flow: rules → face scan → start
+   ===================================================================== */
+function startFlow(t, mode) {
+  var st = S.settings;
+  if (st[t + 'Open'] !== 'on') { toast('ครูปิดชุดนี้อยู่', 'bad'); return; }
+  if (mode === 'repair' && st.repairOn !== 'on') { toast('ครูปิดการสอบซ่อมอยู่', 'bad'); return; }
+  if (loadActive(t)) { toast('มีการสอบค้างอยู่ กด "ทำต่อ" หรือ "เริ่มใหม่"', 'bad'); return; }
+  var T = TESTS[t], lim = Number(st[t === 'pre' ? 'timePre' : 'timePost']) || 0;
+  var rules = '<div style="display:grid;gap:8px;font-weight:600">' +
+    '<div>📝 ' + T.title + (mode === 'repair' ? ' <b style="color:#c25a00">(สอบซ่อม · ต้องได้ ≥ ' + (S.summary[t].repairMin) + ')</b>' : '') + ' · ' + T.items.length + ' ข้อ · ' + (lim ? 'เวลา ' + lim + ' นาที' : 'ไม่จำกัดเวลา') + '</div>' +
+    '<div>🧩 มีหลายรูปแบบ: เลือกตอบ · เติมคำ · ลากคำ · เรียงประโยค · หาจุดผิด · จับคู่</div>' +
+    (st.antiCheat === 'on' ? '<div>🛡 ระบบกันโกงเปิดอยู่: ห้ามสลับแท็บ/แอป ห้ามคัดลอก ห้ามแปลภาษา (ครูเห็นทุกครั้ง)</div>' : '') +
+    (st.faceScan === 'on' ? '<div>📷 ต้องสแกนใบหน้าก่อนเริ่ม (สแกนไม่ได้ขอรหัสจากครู)</div>' : '') +
+    '<div>💾 ถ้าเน็ตหลุด/รีเฟรช คำตอบยังอยู่ กลับมาทำต่อได้</div></div>';
+  modal({ icon: mode === 'repair' ? '🛠' : '🚀', title: 'พร้อมเริ่มหรือยัง?', html: rules, buttons: [
+    { label: 'ยังก่อน', cls: 'ghost' },
+    { label: 'เริ่มเลย!', cls: 'mint', onClick: function () {
+      if (st.faceScan === 'on') faceScan().then(function (ok) { if (ok) beginAttempt(t, mode); });
+      else beginAttempt(t, mode);
+    } }] });
+}
+function beginAttempt(t, mode) {
+  toast('กำลังเปิดข้อสอบ…');
+  api('start', { key: S.me.key, deviceId: S.dev, test: t, mode: mode }).then(function (r) {
+    if (!r.ok) {
+      var m = { closed: 'ครูปิดชุดนี้อยู่', repair_off: 'ครูปิดการสอบซ่อมอยู่', repair_not_needed: 'ไม่ต้องสอบซ่อมแล้ว', device_locked: 'ชื่อนี้ถูกล็อกกับเครื่องอื่น', network: 'เชื่อมต่อไม่ได้ ลองใหม่' }[r.error] || r.error;
+      toast('เริ่มไม่ได้: ' + esc(m), 'bad');
+      S.wantSummary = true;
+      return;
+    }
+    var ids = shuffle(TESTS[t].items);
+    var order = ids.map(function (id) {
+      var it = BYID[id], o = { id: id };
+      if (it.opts) o.perm = (it.type === 'dialog' && it.opts.length === 4) || it.type === 'mc' || it.type === 'multi' ? shuffle(range(it.opts.length)) : range(it.opts.length);
+      if (it.bank) o.perm = shuffle(range(it.bank.length));
+      if (it.words) o.perm = shuffleNotSolved(it);
+      if (it.pairs) o.perm = shuffle(range(it.pairs.length));
+      return o;
+    });
+    S.A = { id: r.attemptId, test: t, mode: mode, order: order, ans: {}, cur: 0, startedAt: Date.now(), startedStr: bkk(), viol: 0, rep: {} };
+    saveActive();
+    enterTest();
+  });
+}
+function shuffleNotSolved(it) {
+  for (var k = 0; k < 20; k++) {
+    var p = shuffle(range(it.words.length));
+    var s = norm(p.map(function (i) { return it.words[i]; }).join(' '));
+    if (it.ans.map(norm).indexOf(s) < 0) return p;
+  }
+  return range(it.words.length).reverse();
+}
+function saveActive() { if (S.A) store.set(activeKey(S.A.test), S.A); }
+function resumeAttempt(a) {
+  S.A = a;
+  if (S.settings[a.test + 'Open'] !== 'on') { toast('ชุดนี้ถูกปิดชั่วคราว คำตอบยังถูกเก็บไว้', 'bad'); S.A = null; renderHub(); setView('hub'); return; }
+  queue('resume', 'กลับมาทำต่อ ' + TESTS[a.test].title + ' ข้อ ' + (a.cur + 1));
+  enterTest();
+}
+
+/* ---------- face scan ---------- */
+function faceScan() {
+  return new Promise(function (resolve) {
+    var stream = null, timer = null, hits = 0, need = 8, done = false, prev = null, tries = 0;
+    S.scanning = true;
+    var m = modal({ icon: '📷', title: 'สแกนใบหน้าก่อนเข้าสอบ', html:
+      '<div class="scanBox" id="scanBox"><video id="scanVid" playsinline muted autoplay></video><div class="oval" id="scanOval"></div><div class="beam"></div></div>' +
+      '<div class="scanProg"><i id="scanBar"></i></div><div class="center" id="scanMsg" style="font-weight:800">กำลังเปิดกล้อง…</div>' +
+      '<div class="center" style="margin-top:12px"><button class="btn ghost sm" id="scanCodeBtn">🔑 สแกนไม่ได้? ใส่รหัสจากครู</button></div>' +
+      '<div id="scanCode" class="hidden" style="margin-top:12px"><input class="inp codeInp" id="scanCodeInp" inputmode="numeric" maxlength="8" placeholder="รหัส" autocomplete="off"><button class="btn block" style="margin-top:10px" id="scanCodeOk">ยืนยันรหัส</button></div>',
+      buttons: [{ label: 'ยกเลิก', cls: 'ghost', onClick: function () { finish(false); } }] });
+    var vid = m.querySelector('#scanVid'), bar = m.querySelector('#scanBar'), msg = m.querySelector('#scanMsg'), oval = m.querySelector('#scanOval');
+    m.querySelector('#scanCodeBtn').addEventListener('click', function () { m.querySelector('#scanCode').classList.remove('hidden'); m.querySelector('#scanCodeInp').focus(); });
+    m.querySelector('#scanCodeOk').addEventListener('click', function () {
+      var c = m.querySelector('#scanCodeInp').value.trim();
+      if (!c) return;
+      api('checkCode', { code: c }).then(function (r) {
+        if (r.ok) { queue('scan_code', 'ผ่านด้วยรหัสครู'); toast('รหัสถูกต้อง ✅', 'good'); snap(); finish(true); }
+        else { toast('รหัสไม่ถูกต้อง', 'bad'); queue('scan_fail', 'ใส่รหัสผิด'); }
+      });
+    });
+    function finish(ok) {
+      if (done) return; done = true; S.scanning = false;
+      if (timer) clearInterval(timer);
+      if (stream) stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+      if (m.parentNode) m.close();
+      resolve(ok);
+    }
+    function snap() {
+      try {
+        if (!vid.videoWidth) return;
+        var c = document.createElement('canvas'); c.width = 160; c.height = 120;
+        var x = c.getContext('2d'); x.translate(160, 0); x.scale(-1, 1); x.drawImage(vid, 0, 0, 160, 120);
+        api('photo', { key: S.me.key, deviceId: S.dev, img: c.toDataURL('image/jpeg', 0.6) });
+      } catch (e) {}
+    }
+    function noCam(why) { msg.innerHTML = '⚠️ ' + why + '<br><span class="small muted">กด "ใส่รหัสจากครู" เพื่อเข้าสอบ</span>'; m.querySelector('#scanCode').classList.remove('hidden'); queue('scan_fail', why); }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { noCam('อุปกรณ์นี้เปิดกล้องไม่ได้'); return; }
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: false }).then(function (s) {
+      if (done) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
+      stream = s; vid.srcObject = s;
+      var p = vid.play(); if (p && p.catch) p.catch(function () {});
+      msg.textContent = 'มองกล้อง ให้ใบหน้าอยู่ในกรอบวงรี';
+      var fd = null; try { if ('FaceDetector' in window) fd = new window.FaceDetector({ fastMode: true, maxDetectedFaces: 1 }); } catch (e) { fd = null; }
+      var cv = document.createElement('canvas'); cv.width = 64; cv.height = 48; var cx = cv.getContext('2d', { willReadFrequently: true });
+      timer = setInterval(function () {
+        if (done || !vid.videoWidth) return;
+        tries++;
+        var check = fd ? fd.detect(vid).then(function (f) { return f && f.length > 0; }, function () { return heur(); }) : Promise.resolve(heur());
+        check.then(function (ok) {
+          if (done) return;
+          if (ok) { hits++; oval.classList.add('ok'); msg.textContent = 'พบใบหน้า… อยู่นิ่ง ๆ'; }
+          else { hits = Math.max(0, hits - 1); oval.classList.remove('ok'); msg.textContent = 'ยังไม่พบใบหน้า ขยับเข้ามาในกรอบ / เพิ่มแสง'; }
+          bar.style.width = Math.min(100, hits / need * 100) + '%';
+          if (hits >= need) { msg.textContent = '✅ ยืนยันตัวตนสำเร็จ'; SND.ding(); queue('scan_ok', 'สแกนหน้าผ่าน'); snap(); setTimeout(function () { finish(true); }, 500); }
+          else if (tries === 100) { msg.innerHTML = 'สแกนนานเกินไป ลองเพิ่มแสง หรือกด "ใส่รหัสจากครู"'; m.querySelector('#scanCode').classList.remove('hidden'); }
+        });
+      }, 220);
+      function heur() {
+        cx.drawImage(vid, 0, 0, 64, 48);
+        var d = cx.getImageData(16, 6, 32, 36).data, skin = 0, n = 0, sum = 0, sum2 = 0, diff = 0;
+        for (var i = 0; i < d.length; i += 4) {
+          var r = d[i], g = d[i + 1], b = d[i + 2];
+          var y = 0.299 * r + 0.587 * g + 0.114 * b, cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b, cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+          if (cb > 77 && cb < 130 && cr > 132 && cr < 175 && y > 40) skin++;
+          sum += y; sum2 += y * y; n++;
+          if (prev) diff += Math.abs(prev[i] - r);
+        }
+        prev = d;
+        var mean = sum / n, varr = sum2 / n - mean * mean;
+        return skin / n > 0.22 && mean > 45 && varr > 120 && diff / n < 60;
+      }
+    }, function () { noCam('ไม่ได้รับอนุญาตให้ใช้กล้อง'); });
+  });
+}
+
+/* =====================================================================
+   9) test engine
+   ===================================================================== */
+function itemOf(o) { return BYID[o.id]; }
+function isAnswered(it, a) {
+  if (a === undefined || a === null) return false;
+  switch (it.type) {
+    case 'mc': case 'dialog': case 'error': return a !== '' && a !== null;
+    case 'multi': return a.length > 0;
+    case 'fill': return a.length === it.ans.length && a.every(function (x) { return String(x || '').trim() !== ''; });
+    case 'bank': return a.length === it.ans.length && a.every(function (x) { return x !== null && x !== undefined; });
+    case 'order': return a.length === it.words.length;
+    case 'match': return a.length === it.pairs.length && a.every(function (x) { return x !== null && x !== undefined; });
+  }
+  return false;
+}
+function isCorrect(it, a) {
+  if (!isAnswered(it, a)) return false;
+  switch (it.type) {
+    case 'mc': case 'dialog': return a === it.a;
+    case 'error': return a === it.a;
+    case 'multi': var x = a.slice().sort().join(','), y = it.a.slice().sort().join(','); return x === y;
+    case 'fill': return it.ans.every(function (acc, i) { return acc.map(norm).indexOf(norm(a[i])) >= 0; });
+    case 'bank': return it.ans.every(function (w, i) { return it.bank[a[i]] === w; });
+    case 'order': return it.ans.map(norm).indexOf(norm(a.map(function (i) { return it.words[i]; }).join(' '))) >= 0;
+    case 'match': return a.every(function (r, i) { return r === i; });
+  }
+  return false;
+}
+function attemptStats(A) {
+  var answered = 0, correct = 0;
+  A.order.forEach(function (o) { var it = itemOf(o), a = A.ans[o.id]; if (isAnswered(it, a)) answered++; if (isCorrect(it, a)) correct++; });
+  return { answered: answered, correct: correct };
+}
+
+function enterTest() {
+  var A = S.A;
+  $('tTitle').innerHTML = TESTS[A.test].title + (A.mode === 'repair' ? ' <span class="pill fail" style="font-size:11px">สอบซ่อม</span>' : '') + '<small>' + esc(S.me.name) + ' · ม.' + S.me.cls + ' · เลขที่ ' + S.me.no + '</small>';
+  setView('test');
+  renderQ();
+  startTick();
+  armAntiCheat();
+}
+function startTick() { stopTick(); S.tick = setInterval(tickTime, 1000); tickTime(); }
+function stopTick() { if (S.tick) clearInterval(S.tick); S.tick = null; }
+function limitSec() { if (!S.A) return 0; return (Number(S.settings[S.A.test === 'pre' ? 'timePre' : 'timePost']) || 0) * 60; }
+function tickTime() {
+  if (!S.A) return;
+  var el = (Date.now() - S.A.startedAt) / 1000, lim = limitSec(), t = $('tTime');
+  if (lim) {
+    var left = lim - el;
+    t.textContent = '⏳ ' + fmtDur(left);
+    t.classList.toggle('low', left < 120);
+    if (left <= 0 && !S.submitting && !S.A.autoTried) { S.A.autoTried = true; saveActive(); toast('หมดเวลา! ระบบส่งคำตอบให้อัตโนมัติ', 'bad'); queue('timeout', 'หมดเวลา ส่งอัตโนมัติ'); submitAttempt(true); }
+  } else { t.textContent = '⏱ ' + fmtDur(el); t.classList.remove('low'); }
+}
+function updHeader() {
+  var A = S.A, st = attemptStats(A), n = A.order.length;
+  $('tCount').textContent = 'ข้อ ' + (A.cur + 1) + '/' + n + ' · ตอบแล้ว ' + st.answered;
+  $('tProg').style.width = (st.answered / n * 100) + '%';
+  $('tViol').textContent = '🛡 ' + A.viol;
+  $('tViol').classList.toggle('warn', A.viol > 0);
+  $('btnNext').innerHTML = A.cur === n - 1 ? '✅ ส่งคำตอบ' : 'ถัดไป →';
+  $('btnNext').className = 'btn ' + (A.cur === n - 1 ? 'mint' : '');
+}
+function setAns(v) { S.A.ans[S.A.order[S.A.cur].id] = v; saveActive(); updHeader(); }
+function getAns() { return S.A.ans[S.A.order[S.A.cur].id]; }
+
+function reportCur() {
+  var A = S.A; if (!A) return;
+  var o = A.order[A.cur], it = itemOf(o), a = A.ans[o.id];
+  if (!isAnswered(it, a)) return;
+  var sig = JSON.stringify(a);
+  if (A.rep[o.id] === sig) return;
+  A.rep[o.id] = sig; saveActive();
+  queue('answer', 'ตอบข้อ ' + (A.cur + 1) + ' [' + TYPE[it.type] + '·' + LV[it.lv] + '] ' + (isCorrect(it, a) ? '✓' : '✗'));
+}
+function go(i) {
+  var A = S.A; if (!A) return;
+  if (i < 0 || i >= A.order.length) return;
+  reportCur();
+  A.cur = i; saveActive(); renderQ();
+  window.scrollTo(0, 0);
+}
+
+function renderQ() {
+  var A = S.A, o = A.order[A.cur], it = itemOf(o), a = A.ans[o.id];
+  var h = '<div class="qhead"><span class="qno">ข้อ ' + (A.cur + 1) + '</span><span class="lv ' + it.lv + '">' + LV[it.lv] + '</span><span class="qtype">' + TYPE[it.type] + '</span></div>';
+  h += '<div class="inst">' + INST[it.type] + '</div>';
+  h += '<div id="qBody"></div>';
+  var qa = $('qArea'); qa.style.animation = 'none'; void qa.offsetWidth; qa.style.animation = '';
+  $('qArea').innerHTML = h;
+  $('qArea').setAttribute('data-n', A.cur + 1);
+  var B = $('qBody');
+  switch (it.type) {
+    case 'mc': rMC(B, it, o, a); break;
+    case 'dialog': rDialog(B, it, o, a); break;
+    case 'multi': rMulti(B, it, o, a); break;
+    case 'fill': rFill(B, it, o, a); break;
+    case 'bank': rBank(B, it, o, a); break;
+    case 'order': rOrder(B, it, o, a); break;
+    case 'error': rError(B, it, o, a); break;
+    case 'match': rMatch(B, it, o, a); break;
+  }
+  updHeader();
+}
+function sentenceHtml(s) { return esc(s).replace(/_{3,}/g, '<span class="blank">&nbsp;</span>'); }
+function optsHtml(it, o, a, multi) {
+  return '<div class="opts">' + o.perm.map(function (oi, k) {
+    var sel = multi ? (a || []).indexOf(oi) >= 0 : a === oi;
+    return '<button class="opt' + (sel ? ' sel' : '') + '" data-oi="' + oi + '">' + (multi ? '<span class="box">' + (sel ? '✓' : '') + '</span>' : '<span class="k">' + 'ABCDE'[k] + '</span>') + '<span>' + esc(it.opts[oi]) + '</span></button>';
+  }).join('') + '</div>';
+}
+function bindOpts(B, it, o, multi) {
+  B.querySelectorAll('.opt').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var oi = Number(el.getAttribute('data-oi'));
+      if (multi) {
+        var cur = (getAns() || []).slice(), p = cur.indexOf(oi);
+        if (p >= 0) cur.splice(p, 1); else cur.push(oi);
+        cur.sort(); setAns(cur);
+      } else setAns(oi);
+      SND.tap();
+      var a = getAns();
+      B.querySelectorAll('.opt').forEach(function (e2) {
+        var v = Number(e2.getAttribute('data-oi')), sel = multi ? a.indexOf(v) >= 0 : a === v;
+        e2.classList.toggle('sel', sel);
+        var bx = e2.querySelector('.box'); if (bx) bx.textContent = sel ? '✓' : '';
+      });
+    });
+  });
+}
+function rMC(B, it, o, a) { B.innerHTML = '<div class="qtext">' + sentenceHtml(it.q) + '</div>' + optsHtml(it, o, a, false); bindOpts(B, it, o, false); }
+function rMulti(B, it, o, a) { B.innerHTML = '<div class="qtext">' + esc(it.q) + '</div>' + optsHtml(it, o, a, true); bindOpts(B, it, o, true); }
+function rDialog(B, it, o, a) {
+  B.innerHTML = '<div class="dialog">' + it.ctx.map(function (c) { return '<div class="bub ' + c[0] + '"><b>' + (c[0] === 'A' ? 'SPEAKER A' : 'SPEAKER B') + '</b>' + sentenceHtml(c[1]) + '</div>'; }).join('') + '</div>' + optsHtml(it, o, a, false);
+  bindOpts(B, it, o, false);
+}
+function rFill(B, it, o, a) {
+  a = a || [];
+  var html = esc(it.q).replace(/\[(\d)\]\s*\(([^)]*)\)/g, function (m, n, v) {
+    var i = Number(n) - 1;
+    return '<span class="fillin"><sup>' + n + '</sup><input data-i="' + i + '" value="' + esc(a[i] || '') + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="ช่องที่ ' + n + '"></span> <span class="hint">(' + v + ')</span>';
+  });
+  B.innerHTML = '<div class="qtext" style="line-height:2.3">' + html + '</div><div class="small muted">💡 ตัวอย่างรูปที่ต้องพิมพ์: <b>walked</b> หรือ <b>was walking</b> · ปฏิเสธพิมพ์ <b>didn\'t go</b> หรือ <b>did not go</b></div>';
+  B.querySelectorAll('input').forEach(function (inp) {
+    inp.addEventListener('input', function () {
+      var cur = (getAns() || []).slice(); while (cur.length < it.ans.length) cur.push('');
+      cur[Number(inp.getAttribute('data-i'))] = inp.value; setAns(cur);
+    });
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var nx = B.querySelector('input[data-i="' + (Number(inp.getAttribute('data-i')) + 1) + '"]'); if (nx) nx.focus(); else inp.blur(); } });
+  });
+}
+
+/* ---------- drag engine (pointer events, iPad friendly, tap fallback) ---------- */
+function dragify(root, onTap, onDrop) {
+  root.querySelectorAll('.wchip').forEach(function (chip) {
+    chip.addEventListener('pointerdown', function (e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      e.preventDefault();
+      var sx = e.clientX, sy = e.clientY, moved = false, ghost = null, hot = null;
+      function mv(ev) {
+        var dx = ev.clientX - sx, dy = ev.clientY - sy;
+        if (!moved && dx * dx + dy * dy > 64) {
+          moved = true;
+          ghost = chip.cloneNode(true); ghost.classList.add('dragGhost'); document.body.appendChild(ghost);
+          chip.classList.add('dragging');
+        }
+        if (moved) {
+          ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px';
+          var t = document.elementFromPoint(ev.clientX, ev.clientY);
+          var z = t && t.closest ? t.closest('[data-drop]') : null;
+          if (hot && hot !== z) hot.classList.remove('hot');
+          hot = z; if (hot) hot.classList.add('hot');
+        }
+      }
+      function up(ev) {
+        document.removeEventListener('pointermove', mv);
+        document.removeEventListener('pointerup', up);
+        document.removeEventListener('pointercancel', cancel);
+        if (hot) hot.classList.remove('hot');
+        if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost);
+        chip.classList.remove('dragging');
+        if (!moved) { onTap(chip); return; }
+        var t = document.elementFromPoint(ev.clientX, ev.clientY);
+        var tgtChip = t && t.closest ? t.closest('.wchip') : null;
+        var z = t && t.closest ? t.closest('[data-drop]') : null;
+        onDrop(chip, z, tgtChip !== chip ? tgtChip : null);
+      }
+      function cancel() {
+        document.removeEventListener('pointermove', mv);
+        document.removeEventListener('pointerup', up);
+        document.removeEventListener('pointercancel', cancel);
+        if (hot) hot.classList.remove('hot');
+        if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost);
+        chip.classList.remove('dragging');
+      }
+      document.addEventListener('pointermove', mv);
+      document.addEventListener('pointerup', up);
+      document.addEventListener('pointercancel', cancel);
+    });
+  });
+}
+
+function rBank(B, it, o, a) {
+  var nb = it.ans.length;
+  a = (a || []).slice(); while (a.length < nb) a.push(null);
+  var used = {}; a.forEach(function (x) { if (x !== null && x !== undefined) used[x] = 1; });
+  var sent = esc(it.q).replace(/\[(\d)\]/g, function (m, n) {
+    var i = Number(n) - 1, v = a[i];
+    return v === null || v === undefined ? '<span class="slot" data-drop="slot" data-i="' + i + '"><span class="muted small">' + n + '</span></span>'
+      : '<span class="slot filled" data-drop="slot" data-i="' + i + '"><span class="wchip" data-from="slot" data-i="' + i + '" data-w="' + v + '" style="box-shadow:none;background:transparent;padding:4px 6px;color:inherit">' + esc(it.bank[v]) + '</span></span>';
+  });
+  B.innerHTML = '<div class="qtext" style="line-height:2.4">' + sent + '</div><div class="pool" data-drop="pool">' +
+    o.perm.map(function (w) { return '<span class="wchip' + (used[w] ? ' used' : '') + '" data-from="pool" data-w="' + w + '">' + esc(it.bank[w]) + '</span>'; }).join('') + '</div>';
+  function commit(arr) { setAns(arr.every(function (x) { return x === null; }) ? undefined : arr); rBank(B, it, o, getAns()); }
+  dragify(B, function (chip) {
+    var arr = a.slice(), w = Number(chip.getAttribute('data-w'));
+    if (chip.getAttribute('data-from') === 'slot') { arr[Number(chip.getAttribute('data-i'))] = null; }
+    else { var e = arr.indexOf(null); if (e < 0) { toast('ช่องเต็มแล้ว แตะคำในช่องเพื่อเอาออกก่อน'); return; } arr[e] = w; }
+    SND.tap(); commit(arr);
+  }, function (chip, zone) {
+    var arr = a.slice(), w = Number(chip.getAttribute('data-w')), from = chip.getAttribute('data-from');
+    if (!zone) return;
+    if (zone.getAttribute('data-drop') === 'pool') { if (from === 'slot') { arr[Number(chip.getAttribute('data-i'))] = null; commit(arr); } return; }
+    var ti = Number(zone.getAttribute('data-i'));
+    if (from === 'slot') { var fi = Number(chip.getAttribute('data-i')); var tmp = arr[ti]; arr[ti] = w; arr[fi] = tmp === undefined ? null : tmp; }
+    else { arr[ti] = w; }
+    SND.tap(); commit(arr);
+  });
+}
+
+function rOrder(B, it, o, a) {
+  a = (a || []).slice();
+  var used = {}; a.forEach(function (x) { used[x] = 1; });
+  B.innerHTML = '<div class="qtext" style="font-size:17px">' + esc(it.q) + '</div>' +
+    '<div class="line" data-drop="line">' + (a.length ? a.map(function (w, k) { return '<span class="wchip" data-from="line" data-k="' + k + '" data-w="' + w + '">' + esc(it.words[w]) + '</span>'; }).join('') : '<span class="ph">แตะหรือลากคำมาวางที่นี่ ✍️</span>') + '</div>' +
+    '<div class="pool" data-drop="pool">' + o.perm.map(function (w) { return used[w] ? '' : '<span class="wchip" data-from="pool" data-w="' + w + '">' + esc(it.words[w]) + '</span>'; }).join('') + '</div>' +
+    (a.length ? '<div style="margin-top:10px"><button class="btn ghost xs" id="ordClear">↺ ล้างทั้งหมด</button></div>' : '');
+  function commit(arr) { setAns(arr.length ? arr : undefined); rOrder(B, it, o, getAns()); }
+  var clr = B.querySelector('#ordClear'); if (clr) clr.addEventListener('click', function () { commit([]); });
+  dragify(B, function (chip) {
+    var arr = a.slice(), w = Number(chip.getAttribute('data-w'));
+    if (chip.getAttribute('data-from') === 'line') arr.splice(Number(chip.getAttribute('data-k')), 1); else arr.push(w);
+    SND.tap(); commit(arr);
+  }, function (chip, zone, onChip) {
+    var arr = a.slice(), w = Number(chip.getAttribute('data-w')), from = chip.getAttribute('data-from');
+    if (!zone) return;
+    if (from === 'line') arr.splice(Number(chip.getAttribute('data-k')), 1);
+    if (zone.getAttribute('data-drop') === 'line') {
+      var pos = arr.length;
+      if (onChip && onChip.getAttribute('data-from') === 'line') {
+        var tk = Number(onChip.getAttribute('data-k'));
+        if (from === 'line' && Number(chip.getAttribute('data-k')) < tk) tk--;
+        pos = tk;
+      }
+      arr.splice(pos, 0, w);
+    } else if (from !== 'line') return;
+    SND.tap(); commit(arr);
+  });
+}
+
+function rError(B, it, o, a) {
+  B.innerHTML = '<div class="errSent">' + it.segs.map(function (s) {
+    if (typeof s === 'string') return esc(s);
+    return '<span class="eseg' + (a === s.u ? ' sel' : '') + '" data-u="' + s.u + '"><u>' + esc(s.t) + '</u><small>' + s.u + '</small></span>';
+  }).join('') + '</div>';
+  B.querySelectorAll('.eseg').forEach(function (el) {
+    el.addEventListener('click', function () {
+      setAns(el.getAttribute('data-u')); SND.tap();
+      B.querySelectorAll('.eseg').forEach(function (e2) { e2.classList.toggle('sel', e2 === el); });
+    });
+  });
+}
+
+function rMatch(B, it, o, a) {
+  var n = it.pairs.length;
+  a = (a || []).slice(); while (a.length < n) a.push(null);
+  var pick = S.mpick && S.mpick.id === o.id ? S.mpick : null;
+  var rightOwner = {}; a.forEach(function (r, l) { if (r !== null && r !== undefined) rightOwner[r] = l; });
+  var left = range(n).map(function (l) {
+    var cls = a[l] !== null && a[l] !== undefined ? ' p' + l : '';
+    if (pick && pick.side === 'L' && pick.i === l) cls += ' pick';
+    return '<button class="mitem' + cls + '" data-side="L" data-i="' + l + '"><span class="mk">' + (cls.indexOf(' p') >= 0 ? (l + 1) : '') + '</span>' + esc(it.pairs[l][0]) + '</button>';
+  }).join('');
+  var right = o.perm.map(function (r) {
+    var ow = rightOwner[r], cls = ow !== undefined ? ' p' + ow : '';
+    if (pick && pick.side === 'R' && pick.i === r) cls += ' pick';
+    return '<button class="mitem' + cls + '" data-side="R" data-i="' + r + '"><span class="mk">' + (ow !== undefined ? (ow + 1) : '') + '</span>' + esc(it.pairs[r][1]) + '</button>';
+  }).join('');
+  B.innerHTML = '<div class="qtext" style="font-size:18px">' + esc(it.q) + '</div><div class="match"><div class="mcol">' + left + '</div><div class="mcol">' + right + '</div></div>';
+  B.querySelectorAll('.mitem').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var side = el.getAttribute('data-side'), i = Number(el.getAttribute('data-i')), arr = a.slice();
+      SND.tap();
+      if (side === 'L') {
+        if (pick && pick.side === 'R') { arr = arr.map(function (x) { return x === pick.i ? null : x; }); arr[i] = pick.i; S.mpick = null; }
+        else if (arr[i] !== null && arr[i] !== undefined) { arr[i] = null; S.mpick = { id: o.id, side: 'L', i: i }; }
+        else S.mpick = (pick && pick.side === 'L' && pick.i === i) ? null : { id: o.id, side: 'L', i: i };
+      } else {
+        if (pick && pick.side === 'L') { arr = arr.map(function (x) { return x === i ? null : x; }); arr[pick.i] = i; S.mpick = null; }
+        else if (rightOwner[i] !== undefined) { arr[rightOwner[i]] = null; S.mpick = { id: o.id, side: 'R', i: i }; }
+        else S.mpick = (pick && pick.side === 'R' && pick.i === i) ? null : { id: o.id, side: 'R', i: i };
+      }
+      setAns(arr.every(function (x) { return x === null; }) ? undefined : arr);
+      rMatch(B, it, o, getAns());
+    });
+  });
+}
+
+function showGrid() {
+  var A = S.A;
+  var html = '<div class="grid">' + A.order.map(function (o, i) {
+    var done = isAnswered(itemOf(o), A.ans[o.id]);
+    return '<button class="' + (done ? 'done ' : '') + (i === A.cur ? 'cur' : '') + '" data-g="' + i + '">' + (i + 1) + '</button>';
+  }).join('') + '</div><p class="small muted">สีเขียว = ตอบแล้ว · กรอบม่วง = ข้อปัจจุบัน</p>';
+  var m = modal({ icon: '▦', title: 'ทุกข้อ', html: html, dismiss: true, buttons: [{ label: 'ปิด', cls: 'ghost' }, { label: '✅ ส่งคำตอบ', cls: 'mint', onClick: function () { askSubmit(); } }] });
+  m.querySelectorAll('[data-g]').forEach(function (b) { b.addEventListener('click', function () { m.close(); go(Number(b.getAttribute('data-g'))); }); });
+}
+function askSubmit() {
+  reportCur();
+  var A = S.A, st = attemptStats(A), left = A.order.length - st.answered;
+  modal({ icon: '📮', title: 'ส่งคำตอบเลยไหม?', html: left ? '<b style="color:#c22740">ยังไม่ได้ตอบ ' + left + ' ข้อ</b> — ข้อที่ไม่ตอบจะได้ 0 คะแนน' : 'ตอบครบทุกข้อแล้ว 👍 ส่งแล้วแก้ไขไม่ได้',
+    buttons: [{ label: 'กลับไปตรวจ', cls: 'ghost' }, { label: 'ส่งคำตอบ', cls: 'mint', onClick: function () { submitAttempt(false); } }] });
+}
+
+function buildResult(A) {
+  var score = 0, lv = { E: [0, 0], M: [0, 0], H: [0, 0] }, ty = {}, marks = [];
+  A.order.forEach(function (o) {
+    var it = itemOf(o), ok = isCorrect(it, A.ans[o.id]);
+    if (ok) score++;
+    lv[it.lv][1]++; if (ok) lv[it.lv][0]++;
+    ty[it.type] = ty[it.type] || [0, 0]; ty[it.type][1]++; if (ok) ty[it.type][0]++;
+    marks.push(ok ? 1 : 0);
+  });
+  return { score: score, total: A.order.length, lv: lv, ty: ty, marks: marks };
+}
+function submitAttempt(auto) {
+  if (S.submitting || !S.A) return;
+  S.submitting = true;
+  reportCur();
+  var A = S.A, R = buildResult(A), dur = Math.floor((Date.now() - A.startedAt) / 1000);
+  var wait = modal({ icon: '⏳', title: 'กำลังส่งคำตอบ…', html: '<div class="loader" style="width:60px;height:60px"></div><p class="center muted">อย่าเพิ่งปิดหน้านี้</p>', buttons: [] });
+  var payload = { key: S.me.key, deviceId: S.dev, attemptId: A.id, test: A.test, mode: A.mode, score: R.score, violations: A.viol, durationSec: dur, startedAt: A.startedStr,
+    detail: { marks: R.marks.join(''), order: A.order.map(function (o) { return o.id; }).join(','), lv: R.lv, auto: !!auto } };
+  var tries = 0;
+  (function send() {
+    tries++;
+    api('finish', payload).then(function (r) {
+      if (!r.ok && tries < 4 && (r.error === 'network' || r.error === 'busy')) { setTimeout(send, 1500 * tries); return; }
+      wait.close();
+      if (!r.ok) {
+        S.submitting = false;
+        modal({ icon: '⚠️', title: 'ส่งคำตอบไม่สำเร็จ', html: 'เน็ตอาจหลุด คำตอบยังอยู่ครบ กด "ส่งอีกครั้ง" ได้เลย<br><span class="small muted">(' + esc(r.error) + ')</span>', buttons: [{ label: 'ส่งอีกครั้ง', cls: 'mint', onClick: function () { submitAttempt(auto); } }] });
+        return;
+      }
+      S.submitting = false;
+      stopTick(); disarmAntiCheat();
+      if (r.summary) S.summary = r.summary;
+      var sm = S.summary[A.test];
+      var thr = A.mode === 'repair' ? sm.repairMin : sm.pass;
+      var res = { test: A.test, mode: A.mode, round: r.round || 1, score: R.score, total: R.total, thr: thr, passed: R.score >= thr, lv: R.lv, ty: R.ty,
+        at: bkk(), dur: dur, viol: A.viol, order: A.order, ans: A.ans, status: sm.status, need: sm.need, repairDone: sm.repairDone, best: sm.best, pass: sm.pass,
+        name: S.me.name, cls: S.me.cls, no: S.me.no };
+      store.set(lastKey(A.test), res);
+      store.del(activeKey(A.test));
+      S.A = null;
+      showResult(res, true);
+    });
+  })();
+}
+
+/* ---------- anti-cheat ---------- */
+var AC_ON = false;
+function violation(why) {
+  if (!S.A || S.view !== 'test' || S.settings.antiCheat !== 'on' || S.submitting) return;
+  var now = Date.now();
+  if (now - S.lastViolAt < 1500) return;
+  S.lastViolAt = now;
+  S.A.viol++; saveActive(); updHeader();
+  queue('violation', '🚨 ' + why + ' (ครั้งที่ ' + S.A.viol + ')');
+  SND.warn();
+  toast('🚨 ตรวจพบ: ' + why + ' — ครูเห็นแล้ว (' + S.A.viol + ')', 'bad', 4000);
+}
+function onVis() { if (document.hidden) violation('ออกจากหน้าสอบ / สลับแท็บ'); }
+function onBlur() { setTimeout(function () { if (!document.hidden && !document.hasFocus()) violation('คลิกออกนอกหน้าต่างสอบ'); }, 1200); }
+function onCopy(e) { if (S.settings.antiCheat === 'on' && S.view === 'test') { e.preventDefault(); violation('พยายามคัดลอก/วาง'); } }
+function onCtx(e) { if (S.settings.antiCheat === 'on' && S.view === 'test') e.preventDefault(); }
+function onKey(e) {
+  if (S.settings.antiCheat !== 'on' || S.view !== 'test') return;
+  var k = (e.key || '').toLowerCase();
+  if (k === 'printscreen' || k === 'f12' || ((e.ctrlKey || e.metaKey) && ['c', 'v', 'x', 'u', 'p', 's'].indexOf(k) >= 0) || ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c', 's'].indexOf(k) >= 0)) {
+    e.preventDefault(); violation(k === 'printscreen' ? 'กดแคปหน้าจอ' : 'ใช้ปุ่มลัดต้องห้าม');
+  }
+}
+var MO = null;
+function armAntiCheat() {
+  if (AC_ON) return; AC_ON = true;
+  document.addEventListener('visibilitychange', onVis);
+  window.addEventListener('blur', onBlur);
+  document.addEventListener('copy', onCopy); document.addEventListener('cut', onCopy); document.addEventListener('paste', onCopy);
+  document.addEventListener('contextmenu', onCtx);
+  document.addEventListener('keydown', onKey);
+  try {
+    MO = new MutationObserver(function (ms) {
+      for (var i = 0; i < ms.length; i++) if (ms[i].type === 'characterData') { violation('ใช้โปรแกรมแปลภาษา'); return; }
+      var hc = document.documentElement.className || '';
+      if (/translated/.test(hc)) violation('ใช้โปรแกรมแปลภาษา');
+    });
+    MO.observe($('qArea'), { characterData: true, subtree: true });
+    MO.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'lang'] });
+  } catch (e) {}
+}
+function disarmAntiCheat() {
+  AC_ON = false;
+  document.removeEventListener('visibilitychange', onVis);
+  window.removeEventListener('blur', onBlur);
+  document.removeEventListener('copy', onCopy); document.removeEventListener('cut', onCopy); document.removeEventListener('paste', onCopy);
+  document.removeEventListener('contextmenu', onCtx);
+  document.removeEventListener('keydown', onKey);
+  if (MO) { MO.disconnect(); MO = null; }
+}
+
+/* =====================================================================
+   10) result
+   ===================================================================== */
+function ansText(it, a, perm) {
+  if (!isAnswered(it, a)) return '<i class="muted">ไม่ได้ตอบ</i>';
+  switch (it.type) {
+    case 'mc': case 'dialog': return esc(it.opts[a]);
+    case 'multi': return a.map(function (i) { return esc(it.opts[i]); }).join('<br>');
+    case 'error': var t = ''; it.segs.forEach(function (s) { if (s.u === a) t = s.t; }); return a + ') ' + esc(t);
+    case 'fill': return a.map(function (x, i) { return '(' + (i + 1) + ') ' + esc(x); }).join(' · ');
+    case 'bank': return a.map(function (x, i) { return '(' + (i + 1) + ') ' + esc(it.bank[x]); }).join(' · ');
+    case 'order': return esc(a.map(function (i) { return it.words[i]; }).join(' '));
+    case 'match': return a.map(function (r, l) { return esc(it.pairs[l][0]) + ' → ' + esc(it.pairs[r][1]); }).join('<br>');
+  }
+  return '';
+}
+function keyText(it) {
+  switch (it.type) {
+    case 'mc': case 'dialog': return esc(it.opts[it.a]);
+    case 'multi': return it.a.map(function (i) { return esc(it.opts[i]); }).join('<br>');
+    case 'error': var t = ''; it.segs.forEach(function (s) { if (s.u === it.a) t = s.t; }); return it.a + ') ' + esc(t);
+    case 'fill': return it.ans.map(function (x, i) { return '(' + (i + 1) + ') ' + esc(x[0]); }).join(' · ');
+    case 'bank': return it.ans.map(function (x, i) { return '(' + (i + 1) + ') ' + esc(x); }).join(' · ');
+    case 'order': return esc(it.ans[0]);
+    case 'match': return it.pairs.map(function (p) { return esc(p[0]) + ' → ' + esc(p[1]); }).join('<br>');
+  }
+  return '';
+}
+function qText(it) {
+  if (it.type === 'dialog') return it.ctx.map(function (c) { return c[0] + ': ' + esc(c[1]); }).join('<br>');
+  if (it.type === 'error') return it.segs.map(function (s) { return typeof s === 'string' ? esc(s) : '<u>' + esc(s.t) + '</u><sup>' + s.u + '</sup>'; }).join('');
+  return esc(it.q || '');
+}
+function showResult(res, fresh) {
+  S.lastResult = res;
+  var pct = Math.round(res.score / res.total * 100), C = 2 * Math.PI * 100;
+  var col = res.passed ? '#14c08e' : '#ff5a6e';
+  var title = TESTS[res.test].title + (res.mode === 'repair' ? ' · สอบซ่อมรอบที่ ' + res.round : ' · รอบที่ ' + res.round);
+  var head = res.mode === 'repair'
+    ? (res.passed ? '🛠 รอบซ่อมนี้ผ่าน!' : '😅 รอบซ่อมนี้ยังไม่ถึง ' + res.thr)
+    : (res.passed ? '🎉 ผ่านเกณฑ์!' : '💪 ยังไม่ถึงเกณฑ์ ' + res.thr);
+  var st = S.settings, extra = '', cs = S.summary && S.summary[res.test];
+  if (cs) { res = Object.assign({}, res, { status: cs.status, need: cs.need, repairDone: cs.repairDone, best: cs.best }); }
+  if (res.status === 'fail' && st.repairOn === 'on') extra = '<div class="repairBox" style="margin-top:12px"><b>🛠 ต้องสอบซ่อมอีก ' + (res.need - res.repairDone) + ' รอบ</b><div class="small muted">ซ่อมผ่านแล้ว ' + res.repairDone + '/' + res.need + ' · แต่ละรอบต้องได้ ≥ ' + (S.summary ? S.summary[res.test].repairMin : '') + '</div></div>';
+  else if (res.status === 'repaired') extra = '<div class="repairBox" style="margin-top:12px;background:#ece6ff;border-color:#b49bff"><b>🎉 สอบซ่อมครบแล้ว — ผ่าน!</b></div>';
+  else if (res.status === 'pass') extra = '<div class="repairBox" style="margin-top:12px;background:#dcf8ec;border-color:#7ee8c2"><b>✅ สถานะ: ผ่านแล้ว (สูงสุด ' + res.best + '/' + res.total + ')</b></div>';
+  var bars = ['E', 'M', 'H'].map(function (k) {
+    var v = res.lv[k]; var p = v[1] ? v[0] / v[1] * 100 : 0;
+    return '<div class="bar"><span>' + LV[k] + '</span><div class="tr"><i style="width:' + p + '%;background:' + { E: '#14c08e', M: '#ffb020', H: '#ff5a6e' }[k] + '"></i></div><b>' + v[0] + '/' + v[1] + '</b></div>';
+  }).join('') + Object.keys(res.ty).map(function (k) {
+    var v = res.ty[k]; return '<div class="bar"><span>' + TYPE[k] + '</span><div class="tr"><i style="width:' + (v[0] / v[1] * 100) + '%;background:linear-gradient(90deg,#3b86ff,#7a5cff)"></i></div><b>' + v[0] + '/' + v[1] + '</b></div>';
+  }).join('');
+  var rev = '';
+  if (st.showReview === 'on') {
+    rev = '<div class="card pad" style="margin-top:22px"><h3>📖 เฉลยและคำอธิบาย</h3><div class="rev">' + res.order.map(function (o, i) {
+      var it = BYID[o.id], a = res.ans[o.id], ok = isCorrect(it, a);
+      return '<div class="revItem ' + (ok ? 'ok' : 'no') + '"><div class="row" style="gap:6px"><span class="qno" style="font-size:12px">ข้อ ' + (i + 1) + '</span><span class="lv ' + it.lv + '">' + LV[it.lv] + '</span><span class="qtype">' + TYPE[it.type] + '</span><span class="spacer"></span><b style="font-size:20px">' + (ok ? '✅' : '❌') + '</b></div>' +
+        '<div class="q">' + qText(it) + '</div><div class="a">คำตอบของคุณ: ' + ansText(it, a) + '</div>' + (ok ? '' : '<div class="a" style="color:#0a7a59;margin-top:4px"><b>เฉลย:</b> ' + keyText(it) + '</div>') + '<div class="ex">💡 ' + esc(it.ex) + '</div></div>';
+    }).join('') + '</div></div>';
+  }
+  var sm = S.summary ? S.summary[res.test] : null;
+  var canRepair = sm && sm.status === 'fail' && st.repairOn === 'on' && st[res.test + 'Open'] === 'on';
+  $('resultBody').innerHTML = '<div class="topbar"><div class="brand"><div><b>REWIND</b><small>RESULT · ผลการสอบ</small></div></div><div class="spacer"></div><span class="chip">' + esc(res.name) + ' · ม.' + res.cls + ' · เลขที่ ' + res.no + '</span></div>' +
+    '<div class="res"><div class="card pad center resHero' + (res.passed ? '' : ' fail') + '"><div class="rays"></div><div class="kicker">' + esc(title) + '</div><div class="medal">' + (res.passed ? (pct >= 90 ? '🏆' : '🥇') : '💪') + '</div><div class="ring" style="margin-top:10px"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="100" stroke="#ece8f8" stroke-width="18" fill="none"/><circle cx="110" cy="110" r="100" stroke="' + col + '" stroke-width="18" fill="none" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + C + '" data-to="' + (C * (1 - res.score / res.total)) + '" id="resArc" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)"/></svg><div class="val"><div><b id="resNum">' + res.score + '</b><span>เต็ม ' + res.total + ' · ' + pct + '%</span></div></div></div>' +
+    '<div class="bigmsg" style="color:' + col + ';margin-top:8px">' + head + '</div><div class="muted small">' + esc(res.at) + ' · ใช้เวลา ' + fmtDur(res.dur) + ' · กันโกง ' + res.viol + ' ครั้ง</div>' + extra + '</div>' +
+    '<div class="card pad"><h3 style="margin-bottom:12px">📊 วิเคราะห์คะแนน</h3><div class="bars">' + bars + '</div>' +
+    '<div class="row" style="margin-top:18px"><button class="btn sun big" data-act="saveImg">📸 บันทึกรูปส่งครู</button>' +
+    (canRepair ? '<button class="btn coral" data-act="repair" data-v="' + res.test + '">🛠 สอบซ่อม</button>' : '') +
+    (st[res.test + 'Open'] === 'on' ? '<button class="btn" data-act="start" data-v="' + res.test + '">🔁 ทำใหม่</button>' : '') +
+    '<button class="btn ghost" data-act="home">🏠 หน้าหลัก</button></div></div></div>' + rev;
+  setView('result');
+  requestAnimationFrame(function () { requestAnimationFrame(function () { var a = $('resArc'); if (a) a.style.strokeDashoffset = a.getAttribute('data-to'); }); });
+  countUp($('resNum'), res.score, 1300);
+  if (fresh) {
+    if (res.passed) { SND.win(); confetti(); } else SND.soft();
+    renderHub();
+  }
+}
+function confetti() {
+  if (document.body.classList.contains('lowfx')) return;
+  var c = document.createElement('canvas'); c.style.cssText = 'position:fixed;inset:0;z-index:400;pointer-events:none';
+  c.width = innerWidth; c.height = innerHeight; document.body.appendChild(c);
+  var x = c.getContext('2d'); if (!x) { c.remove(); return; }
+  var P = [], cols = ['#ff5a6e', '#ffc23d', '#14c08e', '#3b86ff', '#7a5cff', '#ff7cc4'];
+  for (var i = 0; i < 170; i++) P.push({ x: Math.random() * c.width, y: -20 - Math.random() * c.height * .4, vx: -2 + Math.random() * 4, vy: 2 + Math.random() * 4, r: Math.random() * 6.28, s: 6 + Math.random() * 6, c: cols[i % 6] });
+  var t0 = Date.now();
+  (function f() {
+    var t = Date.now() - t0; x.clearRect(0, 0, c.width, c.height);
+    P.forEach(function (p) { p.x += p.vx; p.y += p.vy; p.vy += .05; p.r += .1; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); });
+    if (t < 2600) requestAnimationFrame(f); else c.remove();
+  })();
+}
+
+/* ---------- result image ---------- */
+function rr(x, X, Y, W, H, R) { x.beginPath(); x.moveTo(X + R, Y); x.arcTo(X + W, Y, X + W, Y + H, R); x.arcTo(X + W, Y + H, X, Y + H, R); x.arcTo(X, Y + H, X, Y, R); x.arcTo(X, Y, X + W, Y, R); x.closePath(); }
+function drawCard(res) {
+  var W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+  var x = c.getContext('2d');
+  var F = '"Trebuchet MS","Noto Sans Thai","Sarabun","Leelawadee UI","Thonburi",sans-serif';
+  var g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#2a2f86'); g.addColorStop(.5, '#6a3fd8'); g.addColorStop(1, '#ff6a7a');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.globalAlpha = .18; x.fillStyle = '#fff';
+  for (var i = 0; i < 14; i++) { x.beginPath(); x.arc((i * 173) % W, (i * 311) % H, 30 + (i % 4) * 24, 0, 6.29); x.fill(); }
+  x.globalAlpha = 1;
+  x.fillStyle = '#ffe07a'; x.font = '900 30px ' + F; x.textAlign = 'center';
+  x.fillText('M.6 · PAST SIMPLE vs PAST CONTINUOUS', W / 2, 80);
+  x.fillStyle = '#fff'; x.font = '900 110px ' + F; x.fillText('REWIND', W / 2, 190);
+  rr(x, 60, 230, W - 120, 1040, 46); x.fillStyle = '#fff'; x.fill();
+  var badge = TESTS[res.test].title + (res.mode === 'repair' ? '  ·  สอบซ่อม' : '');
+  x.font = '900 40px ' + F;
+  var bw = x.measureText(badge).width + 70;
+  rr(x, W / 2 - bw / 2, 270, bw, 74, 37); x.fillStyle = res.test === 'pre' ? '#ff5a6e' : '#7a5cff'; x.fill();
+  x.fillStyle = '#fff'; x.fillText(badge, W / 2, 321);
+  var rl = (res.mode === 'repair' ? 'สอบซ่อม รอบที่ ' : 'รอบที่ ') + res.round;
+  x.font = '900 64px ' + F;
+  var rw = x.measureText(rl).width + 80;
+  rr(x, W / 2 - rw / 2, 368, rw, 96, 30); x.fillStyle = '#ffc23d'; x.fill();
+  x.fillStyle = '#3d2500'; x.fillText(rl, W / 2, 438);
+  x.fillStyle = '#1c2150'; x.font = '800 46px ' + F; x.fillText(res.name, W / 2, 530);
+  x.fillStyle = '#6c7199'; x.font = '700 32px ' + F; x.fillText('ชั้น ม.' + res.cls + '   ·   เลขที่ ' + res.no, W / 2, 580);
+  var cx = W / 2, cy = 760, R = 135, col = res.passed ? '#14c08e' : '#ff5a6e';
+  x.lineWidth = 34; x.lineCap = 'round';
+  x.strokeStyle = '#ece8f8'; x.beginPath(); x.arc(cx, cy, R, 0, 6.2832); x.stroke();
+  x.strokeStyle = col; x.beginPath(); x.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + 6.2832 * res.score / res.total); x.stroke();
+  x.fillStyle = '#1c2150'; x.font = '900 110px ' + F; x.fillText(String(res.score), cx, cy + 22);
+  x.fillStyle = '#6c7199'; x.font = '800 32px ' + F; x.fillText('/ ' + res.total + '  (' + Math.round(res.score / res.total * 100) + '%)', cx, cy + 70);
+  var msg = res.passed ? (res.mode === 'repair' ? 'ผ่านรอบซ่อม ✓' : 'ผ่านเกณฑ์ ✓') : ('ยังไม่ถึงเกณฑ์ ' + res.thr);
+  x.font = '900 48px ' + F;
+  var mw = x.measureText(msg).width + 80;
+  rr(x, W / 2 - mw / 2, 935, mw, 80, 40); x.fillStyle = res.passed ? '#d8f7ea' : '#ffe1e5'; x.fill();
+  x.fillStyle = res.passed ? '#0a7a59' : '#c22740'; x.fillText(msg, W / 2, 991);
+  var bx = 140, by = 1050;
+  [['EASY', 'E', '#14c08e'], ['MEDIUM', 'M', '#ffb020'], ['HARD', 'H', '#ff5a6e']].forEach(function (z, k) {
+    var v = res.lv[z[1]], X = bx + k * 275;
+    rr(x, X, by, 250, 110, 26); x.fillStyle = '#f6f4ff'; x.fill();
+    x.fillStyle = z[2]; x.font = '900 26px ' + F; x.fillText(z[0], X + 125, by + 42);
+    x.fillStyle = '#1c2150'; x.font = '900 42px ' + F; x.fillText(v[0] + '/' + v[1], X + 125, by + 92);
+  });
+  x.fillStyle = '#6c7199'; x.font = '700 26px ' + F;
+  x.fillText(res.at + '   ·   ' + fmtDur(res.dur) + '   ·   กันโกง ' + res.viol + ' ครั้ง', W / 2, 1220);
+  x.fillStyle = '#fff'; x.font = '800 30px ' + F; x.fillText('By T.OAT · Thanakhan-oomsin School', W / 2, 1316);
+  return c.toDataURL('image/png');
+}
+function saveImage() {
+  var res = S.lastResult; if (!res) return;
+  var url;
+  try { url = drawCard(res); } catch (e) { toast('สร้างรูปไม่สำเร็จ ให้แคปหน้าจอแทน', 'bad'); return; }
+  var fn = 'REWIND_' + res.test.toUpperCase() + (res.mode === 'repair' ? '_ซ่อม' : '') + '_R' + res.round + '_' + res.cls.replace('/', '-') + '_' + res.no + '.png';
+  var m = modal({ icon: '📸', title: 'รูปผลสอบ (ส่งครู)', wide: true, dismiss: true,
+    html: '<img src="' + url + '" style="width:100%;max-width:420px;display:block;margin:0 auto;border-radius:18px;box-shadow:var(--sh)" alt="ผลสอบ"><p class="small muted center" style="margin-top:10px">iPad / มือถือ: แตะค้างที่รูป → "บันทึกรูปภาพ" · Chromebook: กดปุ่มดาวน์โหลด</p>',
+    buttons: [{ label: 'ปิด', cls: 'ghost' }, { label: '⬇️ ดาวน์โหลด', cls: 'mint', onClick: function () {
+      try {
+        var a = document.createElement('a'); a.href = url; a.download = fn; document.body.appendChild(a); a.click(); a.remove();
+        queue('save_image', 'บันทึกรูปผล ' + TESTS[res.test].title + ' รอบ ' + res.round);
+        toast('ดาวน์โหลดแล้ว ✅', 'good');
+      } catch (e) { toast('ดาวน์โหลดไม่ได้ ให้แตะค้างที่รูปแทน', 'bad'); }
+      return false;
+    } }] });
+  return m;
+}
+
+/* =====================================================================
+   11) click router
+   ===================================================================== */
+function onClick(e) {
+  var el = e.target.closest ? e.target.closest('[data-act]') : null;
+  if (!el) {
+    var tab = e.target.closest ? e.target.closest('[data-tab]') : null;
+    if (tab) ADMIN.tab(tab.getAttribute('data-tab'));
+    return;
+  }
+  var act = el.getAttribute('data-act'), v = el.getAttribute('data-v');
+  switch (act) {
+    case 'cls': S.cls = v; $('nameSearch').value = ''; showLogin(); break;
+    case 'pick': pickName(v); break;
+    case 'logout': logout(); break;
+    case 'start': startFlow(v, 'normal'); break;
+    case 'repair': startFlow(v, 'repair'); break;
+    case 'resume': var a = loadActive(v); if (a) resumeAttempt(a); break;
+    case 'discard': confirmBox('เริ่มใหม่?', 'คำตอบที่ทำค้างไว้จะถูกลบ (ไม่นับคะแนน)', 'ลบและเริ่มใหม่', 'coral').then(function (y) { if (y) { store.del(activeKey(v)); queue('abort', 'ยกเลิกการสอบที่ค้าง ' + TESTS[v].title); renderHub(); } }); break;
+    case 'lastRes': var l = store.get(lastKey(v), null); if (l) showResult(l, false); break;
+    case 'prev': go(S.A.cur - 1); break;
+    case 'next': if (S.A.cur === S.A.order.length - 1) askSubmit(); else go(S.A.cur + 1); break;
+    case 'grid': showGrid(); break;
+    case 'saveImg': saveImage(); break;
+    case 'home': renderHub(); setView('hub'); break;
+    case 'backLogin': store.del('rw_me'); S.me = null; S.kicked = false; showLogin(); break;
+    case 'chat': if (S.chatOpen) closeChat(); else openChat(); break;
+    case 'chatClose': closeChat(); break;
+    case 'chatSend': sendChat(); break;
+    case 'fx': toggleFx(); break;
+    case 'goAdmin': location.search = '?admin=1'; break;
+    case 'adminBack': location.href = location.pathname; break;
+    default: if (ADMIN[act]) ADMIN[act](el, v);
+  }
+}
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Enter' && document.activeElement === $('chatInp')) sendChat();
+  if (e.key === 'Enter' && document.activeElement === $('pinInp')) ADMIN.adminLogin();
+});
+$('nameSearch').addEventListener('input', renderNames);
+
+/* =====================================================================
+   12) ADMIN ครูโอ๊ต
+   ===================================================================== */
+var ADMIN = (function () {
+  var A = { pin: '', timer: null, busy: false, seq: 0, data: null, feed: [], cls: 'all', q: '', sort: 'no', onlyOn: false, tabName: 'live', sound: true, photoTs: {}, photos: {}, chatKey: null, chatTimer: null, flash: {}, setBusy: {} };
+  var TOG = [
+    ['deviceLock', '🔐 1 ชื่อ = 1 เครื่อง', 'กันเข้าชื่อเพื่อน / กันใช้เครื่องเดียวสวมหลายชื่อ'],
+    ['faceScan', '📷 สแกนใบหน้าก่อนสอบ', 'สแกนไม่ได้ใช้รหัสแทน (ตั้งรหัสด้านล่าง)'],
+    ['antiCheat', '🛡 ระบบกันโกง', 'จับสลับแท็บ/แอป, คัดลอก, แปลภาษา, ปุ่มลัด'],
+    ['preOpen', '🟠 เปิดให้ทำ PRE-TEST', 'ปิด = นักเรียนเริ่มใหม่ไม่ได้'],
+    ['postOpen', '🟣 เปิดให้ทำ POST-TEST', 'ปิด = นักเรียนเริ่มใหม่ไม่ได้'],
+    ['repairOn', '🛠 เปิดปุ่มสอบซ่อม', 'รอบซ่อม = คะแนนผ่าน − คะแนนสูงสุด'],
+    ['showReview', '📖 แสดงเฉลยหลังส่ง', 'ปิดถ้าไม่อยากให้เห็นเฉลยทันที']
+  ];
+  var NUMS = [
+    ['passPre', 'คะแนนผ่าน PRE-TEST (เต็ม 30)'], ['passPost', 'คะแนนผ่าน POST-TEST (เต็ม 35)'],
+    ['repairMinPre', 'ขั้นต่ำต่อรอบซ่อม PRE'], ['repairMinPost', 'ขั้นต่ำต่อรอบซ่อม POST'],
+    ['timePre', 'เวลา PRE (นาที, 0=ไม่จำกัด)'], ['timePost', 'เวลา POST (นาที, 0=ไม่จำกัด)'],
+    ['faceCode', 'รหัสแทนการสแกนหน้า'], ['adminPin', 'รหัสเข้า Admin']
+  ];
+  var IMGS = [['heroImg', 'รูปแบนเนอร์หน้าแรก', '1600×600'], ['preImg', 'รูปการ์ด PRE-TEST', '1200×750'], ['postImg', 'รูปการ์ด POST-TEST', '1200×750'], ['bgImg', 'รูปพื้นหลังทั้งเว็บ', '1920×1080']];
+
+  function call(action, d) { d = d || {}; d.pin = A.pin; return api(action, d); }
+  function adminLogin() {
+    var p = $('pinInp').value.trim(); if (!p) return;
+    api('adminLogin', { pin: p }).then(function (r) {
+      if (!r.ok) { toast(r.error === 'network' ? 'เชื่อมต่อไม่ได้' : 'รหัสไม่ถูกต้อง', 'bad'); $('pinInp').value = ''; return; }
+      A.pin = p; try { sessionStorage.setItem('rw_pin', p); } catch (e) {}
+      enter();
+    });
+  }
+  function enter() {
+    setView('admin');
+    document.body.classList.add('lowfx');
+    $('aLive').innerHTML = '<div class="card pad center muted" style="margin-top:16px">กำลังโหลดข้อมูลสด…</div>';
+    poll(); A.timer = setInterval(poll, 2000);
+  }
+  function aLogout() { clearInterval(A.timer); A.pin = ''; try { sessionStorage.removeItem('rw_pin'); } catch (e) {} location.href = location.pathname; }
+  function tab(name) {
+    A.tabName = name;
+    $('aTabs').querySelectorAll('.atab').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === name); });
+    $('aLive').classList.toggle('hidden', name !== 'live'); $('aSet').classList.toggle('hidden', name !== 'set'); $('aTools').classList.toggle('hidden', name !== 'tools');
+    if (name === 'set') renderSet();
+    if (name === 'tools') renderTools();
+  }
+  function poll() {
+    if (A.busy) return; A.busy = true;
+    call('adminPoll', { since: A.seq }).then(function (r) {
+      A.busy = false;
+      var conn = $('aConn');
+      if (!r.ok) {
+        conn.innerHTML = '<span class="dot" style="background:#ff5a6e"></span>' + (r.error === 'bad_pin' ? 'รหัสเปลี่ยน' : 'หลุด');
+        if (r.error === 'bad_pin') { clearInterval(A.timer); toast('รหัส Admin ถูกเปลี่ยน กรุณาเข้าใหม่', 'bad'); setTimeout(aLogout, 1500); }
+        return;
+      }
+      conn.innerHTML = '<span class="dot"></span>LIVE ' + new Date().toLocaleTimeString('th-TH');
+      A.serverNow = r.now; A.data = r;
+      var newViol = false;
+      (r.events || []).forEach(function (e) { A.feed.unshift(e); if (e.type === 'violation' || e.type === 'chat' || e.type === 'scan_fail') { A.flash[e.key] = Date.now(); if (e.type === 'violation') newViol = true; } });
+      var newChat = (r.events || []).some(function (e) { return e.type === 'chat'; });
+      if (A.seq && (newViol || newChat) && A.sound) (newViol ? SND.warn : SND.ding)();
+      if (A.feed.length > 300) A.feed.length = 300;
+      A.seq = r.seq || A.seq;
+      var need = [];
+      r.students.forEach(function (s) { var ts = s.live && s.live.photoTs; if (ts && ts !== A.photoTs[s.key]) { A.photoTs[s.key] = ts; need.push(s.key); } });
+      if (need.length) call('adminPhotos', { keys: need }).then(function (p) { if (p.ok) { Object.keys(p.photos || {}).forEach(function (k) { A.photos[k] = p.photos[k]; }); renderLive(); } });
+      if (A.tabName === 'live') renderLive();
+      if (A.chatKey && r.tinbox && r.tinbox[A.chatKey]) loadThread();
+      if (A.tabName === 'set' && !A.setRendered) renderSet();
+    });
+  }
+  function online(s) { return s.live && A.serverNow && (A.serverNow - s.live.ts) < 9000; }
+  function activity(s) {
+    if (!online(s)) return '<span class="muted">ออฟไลน์</span>';
+    var L = s.live, t = L.test ? (L.test === 'pre' ? 'PRE' : 'POST') + (L.mode === 'repair' ? '·ซ่อม' : '') : '';
+    switch (L.view) {
+      case 'test': return '✍️ <b>' + t + '</b> ข้อ ' + L.q + '/' + L.total;
+      case 'scan': return '📷 กำลังสแกนหน้า';
+      case 'result': return '🏁 ดูผล ' + t + (L.score !== undefined ? ' (' + L.score + '/' + L.total + ')' : '');
+      case 'hub': return '🏠 หน้าหลัก';
+      case 'login': return 'หน้าเลือกชื่อ';
+      case 'locked': return '🔒 ถูกล็อก';
+    }
+    return esc(L.view || '');
+  }
+  function stCell(d) {
+    var m = { none: ['none', '–'], pass: ['pass', '✅'], fail: ['fail', '❌'], repaired: ['repaired', '🛠✅'] }[d.status];
+    return '<span class="pill ' + m[0] + '" title="ทำ ' + d.n + ' รอบ">' + (d.best < 0 ? '–' : d.best + '/' + d.total) + ' ' + m[1] + '</span>' + (d.status === 'fail' ? '<div class="small muted">ซ่อม ' + d.repairDone + '/' + d.need + '</div>' : '');
+  }
+  function filtered() {
+    var r = A.data ? A.data.students : [];
+    var q = norm(A.q);
+    r = r.filter(function (s) { return (A.cls === 'all' || s.cls === A.cls) && (!q || norm(s.name).indexOf(q) >= 0 || String(s.no) === q) && (!A.onlyOn || online(s)); });
+    r = r.slice().sort(function (a, b) {
+      if (A.sort === 'act') { var x = online(a) ? (a.live.view === 'test' ? 2 : 1) : 0, y = online(b) ? (b.live.view === 'test' ? 2 : 1) : 0; if (x !== y) return y - x; }
+      if (A.sort === 'viol') { var va = (a.live && a.live.viol) || 0, vb = (b.live && b.live.viol) || 0; if (va !== vb) return vb - va; }
+      return a.cls < b.cls ? -1 : a.cls > b.cls ? 1 : a.no - b.no;
+    });
+    return r;
+  }
+  function renderLive() {
+    var d = A.data; if (!d) return;
+    if (document.activeElement && document.activeElement.id === 'aSort') return;
+    var all = d.students.filter(function (s) { return A.cls === 'all' || s.cls === A.cls; });
+    var on = all.filter(online).length, testing = all.filter(function (s) { return online(s) && s.live.view === 'test'; }).length;
+    var preP = all.filter(function (s) { return s.pre.status === 'pass' || s.pre.status === 'repaired'; }).length;
+    var postP = all.filter(function (s) { return s.post.status === 'pass' || s.post.status === 'repaired'; }).length;
+    var rep = all.filter(function (s) { return s.pre.status === 'fail' || s.post.status === 'fail'; }).length;
+    var unread = 0; Object.keys(d.tinbox || {}).forEach(function (k) { unread += d.tinbox[k]; });
+    var keepFocus = document.activeElement && document.activeElement.id === 'aSearch';
+    var stats = '<div class="stats">' +
+      '<div class="st" style="--c:#14c08e"><b>' + on + '/' + all.length + '</b><span>🟢 ออนไลน์</span></div>' +
+      '<div class="st" style="--c:#7a5cff"><b>' + testing + '</b><span>✍️ กำลังสอบ</span></div>' +
+      '<div class="st" style="--c:#ff5a6e"><b>' + preP + '</b><span>PRE ผ่าน</span></div>' +
+      '<div class="st" style="--c:#3b86ff"><b>' + postP + '</b><span>POST ผ่าน</span></div>' +
+      '<div class="st" style="--c:#ffb020"><b>' + rep + '</b><span>🛠 ต้องซ่อม</span></div>' +
+      '<div class="st" style="--c:#ff7cc4"><b>' + unread + '</b><span>💬 ข้อความใหม่</span></div></div>';
+    var ctr = '<div class="row" style="margin-bottom:12px">' + ['all'].concat(CLASSES).map(function (c) { return '<button class="atab' + (A.cls === c ? ' on' : '') + '" data-act="aCls" data-v="' + c + '">' + (c === 'all' ? 'ทุกห้อง' : 'ม.' + c) + '</button>'; }).join('') +
+      '<div class="search" style="margin:0;flex:1;min-width:180px"><span>🔎</span><input id="aSearch" placeholder="ค้นหาชื่อ/เลขที่" value="' + esc(A.q) + '"></div>' +
+      '<select class="inp" style="width:auto" id="aSort"><option value="no"' + (A.sort === 'no' ? ' selected' : '') + '>เรียงเลขที่</option><option value="act"' + (A.sort === 'act' ? ' selected' : '') + '>กำลังสอบก่อน</option><option value="viol"' + (A.sort === 'viol' ? ' selected' : '') + '>กันโกงมากสุด</option></select>' +
+      '<label class="chip" style="cursor:pointer"><input type="checkbox" id="aOnly"' + (A.onlyOn ? ' checked' : '') + '> เฉพาะออนไลน์</label>' +
+      '<button class="btn sm sun" data-act="aBroadcast">📢 ส่งถึงทุกคนที่ออนไลน์</button><button class="btn sm ghost" data-act="aCsv">⬇️ CSV</button></div>';
+    var rows = filtered().map(function (s) {
+      var L = s.live || {}, onl = online(s), pr = onl && L.view === 'test' ? Math.round((L.answered || 0) / (L.total || 1) * 100) : 0;
+      var fl = A.flash[s.key] && Date.now() - A.flash[s.key] < 2500;
+      var un = (d.tinbox || {})[s.key] || 0;
+      return '<tr class="' + (fl ? 'flash' : '') + '"><td>' + (A.photos[s.key] ? '<img class="aph" src="' + A.photos[s.key] + '" alt="">' : '<div class="aph" style="display:grid;place-items:center">👤</div>') + '</td>' +
+        '<td><b>' + s.no + '</b></td><td><a href="#" data-act="aHist" data-v="' + esc(s.key) + '" style="color:inherit;font-weight:800;text-decoration:none">' + esc(s.name) + '</a><div class="small muted">ม.' + s.cls + '</div></td>' +
+        '<td><span class="on1' + (onl ? ' y' : '') + '"></span>' + activity(s) + (onl && L.view === 'test' ? '<div class="mini" style="margin-top:4px"><i style="width:' + pr + '%"></i></div><div class="small muted">ตอบ ' + (L.answered || 0) + ' · ถูก ' + (L.correct || 0) + ' · ' + fmtDur(L.el || 0) + '</div>' : '') + '</td>' +
+        '<td><span class="vio' + ((L.viol || 0) > 0 && onl && L.view === 'test' ? ' y' : '') + '">' + (onl && L.view === 'test' ? (L.viol || 0) : '–') + '</span></td>' +
+        '<td>' + stCell(s.pre) + '</td><td>' + stCell(s.post) + '</td>' +
+        '<td>' + (s.dev ? '🔒' : '<span class="muted">–</span>') + '</td>' +
+        '<td style="white-space:nowrap"><button class="btn xs" data-act="aChat" data-v="' + esc(s.key) + '" style="position:relative">💬' + (un ? '<span class="badge">' + un + '</span>' : '') + '</button> ' +
+        '<button class="btn xs ghost" data-act="aRelease" data-v="' + esc(s.key) + '" title="ปลดล็อกเครื่อง"' + (s.dev ? '' : ' disabled') + '>🔓</button> ' +
+        '<button class="btn xs ghost" data-act="aResetOne" data-v="' + esc(s.key) + '" title="รีเซ็ตคะแนน">♻️</button></td></tr>';
+    }).join('');
+    var table = '<div class="card tblWrap"><table class="live"><thead><tr><th></th><th>เลขที่</th><th>ชื่อ</th><th>กำลังทำ (สด)</th><th>🛡</th><th>PRE</th><th>POST</th><th>เครื่อง</th><th>จัดการ</th></tr></thead><tbody>' + (rows || '<tr><td colspan="9" class="center muted" style="padding:30px">ไม่มีข้อมูล</td></tr>') + '</tbody></table></div>';
+    var feed = '<div class="card pad" style="padding:14px"><div class="row" style="margin-bottom:8px"><b>⚡ ทุกการกระทำ (สด)</b><span class="spacer"></span><button class="btn xs ghost" data-act="aClearFeed">ล้าง</button></div><div class="feed">' +
+      (A.feed.filter(function (e) { return A.cls === 'all' || e.cls === A.cls; }).slice(0, 120).map(function (e) {
+        return '<div class="ev ' + esc(e.type) + '"><div class="t">' + esc(e.t) + ' · ม.' + esc(e.cls) + ' เลขที่ ' + esc(e.no) + '</div><b>' + esc(e.name) + '</b> — ' + esc(e.d) + '</div>';
+      }).join('') || '<div class="muted small">ยังไม่มีความเคลื่อนไหว</div>') + '</div></div>';
+    var scrollY = $('aLive').querySelector('.tblWrap') ? $('aLive').querySelector('.tblWrap').scrollTop : 0;
+    var feedY = $('aLive').querySelector('.feed') ? $('aLive').querySelector('.feed').scrollTop : 0;
+    var selStart = keepFocus ? document.activeElement.selectionStart : 0;
+    $('aLive').innerHTML = stats + ctr + '<div class="alay">' + table + feed + '</div>';
+    var tw = $('aLive').querySelector('.tblWrap'); if (tw) tw.scrollTop = scrollY;
+    var fw = $('aLive').querySelector('.feed'); if (fw) fw.scrollTop = feedY;
+    var si = $('aSearch');
+    si.addEventListener('input', function () { A.q = si.value; renderLive(); });
+    if (keepFocus) { si.focus(); try { si.setSelectionRange(selStart, selStart); } catch (e) {} }
+    $('aSort').addEventListener('change', function () { A.sort = this.value; renderLive(); });
+    $('aOnly').addEventListener('change', function () { A.onlyOn = this.checked; renderLive(); });
+  }
+  function findS(key) { var o = null; (A.data ? A.data.students : []).forEach(function (s) { if (s.key === key) o = s; }); return o; }
+
+  /* ----- chat drawer ----- */
+  function aChat(el, key) {
+    closeDrawer();
+    var s = findS(key); if (!s) return;
+    A.chatKey = key;
+    var dr = document.createElement('div'); dr.className = 'drawer'; dr.id = 'aDrawer';
+    dr.innerHTML = '<div class="ch" style="padding:16px;display:flex;gap:10px;align-items:center;background:linear-gradient(135deg,#3b86ff,#7a5cff);color:#fff">' +
+      (A.photos[key] ? '<img class="aph" src="' + A.photos[key] + '">' : '<div style="font-size:28px">🧑‍🎓</div>') + '<div style="flex:1"><b>' + esc(s.name) + '</b><div class="small">ม.' + s.cls + ' · เลขที่ ' + s.no + '</div></div><button data-act="aCloseDrawer" style="color:#fff;font-size:24px">✕</button></div>' +
+      '<div class="msgs" id="aMsgs" style="flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:#faf9ff"></div>' +
+      '<div class="quick">' + ['ตั้งใจทำนะ 💪', 'อย่าสลับแท็บนะ 🚫', 'เหลือเวลา 5 นาที ⏰', 'ส่งคำตอบได้แล้ว ✅', 'ทำได้ดีมาก 👏', 'มาพบครูหลังเลิกเรียน'].map(function (q) { return '<button data-act="aQuick" data-v="' + esc(q) + '">' + esc(q) + '</button>'; }).join('') + '</div>' +
+      '<div class="chatIn"><input class="inp" id="aChatInp" placeholder="พิมพ์ข้อความ… (นักเรียนจะเห็นเด้งขึ้นทันที)" maxlength="500"><button class="btn sm" data-act="aSendChat">ส่ง</button></div>';
+    document.body.appendChild(dr);
+    $('aChatInp').addEventListener('keydown', function (e) { if (e.key === 'Enter') aSendChat(); });
+    $('aChatInp').focus();
+    loadThread();
+    A.chatTimer = setInterval(loadThread, 4000);
+  }
+  function closeDrawer() { var d = $('aDrawer'); if (d) d.remove(); A.chatKey = null; if (A.chatTimer) clearInterval(A.chatTimer); A.chatTimer = null; }
+  function loadThread() {
+    var key = A.chatKey; if (!key) return;
+    call('adminThread', { key: key }).then(function (r) {
+      if (!r.ok || key !== A.chatKey || !$('aMsgs')) return;
+      var box = $('aMsgs'), atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
+      box.innerHTML = (r.messages || []).map(function (m) { return '<div class="msg ' + (m.from === 'teacher' ? 'student' : 'teacher') + '"><small>' + (m.from === 'teacher' ? 'ครูโอ๊ต' : 'นักเรียน') + ' · ' + esc(m.t) + '</small>' + esc(m.text) + '</div>'; }).join('') || '<div class="muted small center">ยังไม่มีข้อความ</div>';
+      if (atBottom || !box.dataset.init) { box.scrollTop = box.scrollHeight; box.dataset.init = 1; }
+    });
+  }
+  function aSendChat(el, preset) {
+    var inp = $('aChatInp'); if (!inp) return;
+    var t = (preset || inp.value).trim(); if (!t) return;
+    if (!preset) inp.value = '';
+    var key = A.chatKey;
+    call('adminChat', { key: key, text: t }).then(function (r) { if (r.ok) { toast('ส่งแล้ว — เด้งขึ้นที่จอนักเรียน ✅', 'good', 1800); loadThread(); } else toast('ส่งไม่สำเร็จ: ' + esc(r.error), 'bad'); });
+  }
+  function aBroadcast() {
+    var targets = filtered().filter(online);
+    if (!targets.length) { toast('ไม่มีนักเรียนออนไลน์ในตัวกรองนี้', 'bad'); return; }
+    var m = modal({ icon: '📢', title: 'ส่งข้อความถึง ' + targets.length + ' คนที่ออนไลน์', html: '<textarea class="inp" id="bcTxt" rows="3" maxlength="500" placeholder="ข้อความ…"></textarea>',
+      buttons: [{ label: 'ยกเลิก', cls: 'ghost' }, { label: 'ส่งเลย', cls: 'sun', onClick: function () {
+        var t = m.querySelector('#bcTxt').value.trim(); if (!t) return false;
+        var ok = 0, n = 0;
+        (function next() {
+          if (n >= targets.length) { toast('ส่งแล้ว ' + ok + '/' + targets.length + ' คน', ok === targets.length ? 'good' : 'bad'); return; }
+          call('adminChat', { key: targets[n++].key, text: t }).then(function (r) { if (r.ok) ok++; next(); });
+        })();
+      } }] });
+  }
+
+  /* ----- actions ----- */
+  function aRelease(el, key) {
+    var s = findS(key);
+    confirmBox('ปลดล็อกเครื่อง?', 'ปลดล็อก <b>' + esc(s ? s.name : key) + '</b> ให้เข้าจากเครื่องใหม่ได้ (เครื่องเดิมจะถูกออกจากระบบเมื่อมีการเข้าจากเครื่องใหม่)', 'ปลดล็อก').then(function (y) {
+      if (!y) return;
+      call('adminRelease', { key: key }).then(function (r) { toast(r.ok ? 'ปลดล็อกแล้ว 🔓' : 'ไม่สำเร็จ', r.ok ? 'good' : 'bad'); poll(); });
+    });
+  }
+  function aResetOne(el, key) { resetDialog('student', key); }
+  function resetDialog(scope, target) {
+    var s = scope === 'student' ? findS(target) : null;
+    var who = scope === 'all' ? 'นักเรียนทุกคน' : scope === 'class' ? 'ทั้งห้อง ม.' + target : esc(s ? s.name : target);
+    var m = modal({ icon: '♻️', title: 'รีเซ็ตคะแนน: ' + who, html: '<div class="field"><label>เลือกชุด</label><select class="inp" id="rsTest"><option value="both">PRE และ POST</option><option value="pre">PRE-TEST เท่านั้น</option><option value="post">POST-TEST เท่านั้น</option></select></div><p class="small" style="color:#c22740">ลบประวัติการสอบทั้งหมดของชุดที่เลือก (รวมรอบซ่อม) — กู้คืนไม่ได้</p>' + (scope === 'all' ? '<div class="field"><label>พิมพ์คำว่า RESET เพื่อยืนยัน</label><input class="inp" id="rsConf"></div>' : ''),
+      buttons: [{ label: 'ยกเลิก', cls: 'ghost' }, { label: 'รีเซ็ต', cls: 'coral', onClick: function () {
+        if (scope === 'all' && m.querySelector('#rsConf').value.trim().toUpperCase() !== 'RESET') { toast('พิมพ์ RESET ให้ถูกต้อง', 'bad'); return false; }
+        var test = m.querySelector('#rsTest').value;
+        call('adminReset', { scope: scope, target: target, test: test }).then(function (r) { toast(r.ok ? 'รีเซ็ตแล้ว (ลบ ' + r.removed + ' รายการ)' : 'ไม่สำเร็จ: ' + esc(r.error), r.ok ? 'good' : 'bad'); poll(); });
+      } }] });
+  }
+  function aHist(el, key) {
+    var s = findS(key);
+    call('adminAttempts', { key: key }).then(function (r) {
+      var rows = (r.attempts || []).map(function (a) { return '<tr><td>' + (a.test === 'pre' ? 'PRE' : 'POST') + '</td><td>' + (a.mode === 'repair' ? '🛠 ซ่อม' : 'ปกติ') + ' ' + a.round + '</td><td><b>' + a.score + '/' + a.total + '</b></td><td>' + a.viol + '</td><td>' + fmtDur(a.dur) + '</td><td class="small">' + esc(a.at) + '</td></tr>'; }).join('');
+      modal({ icon: '📚', title: 'ประวัติ: ' + esc(s ? s.name : key), wide: true, dismiss: true, html: rows ? '<div class="tblWrap"><table class="live"><thead><tr><th>ชุด</th><th>รอบ</th><th>คะแนน</th><th>🛡</th><th>เวลา</th><th>ส่งเมื่อ</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '<div class="empty">ยังไม่เคยส่ง</div>', buttons: [{ label: 'ปิด', cls: 'ghost' }] });
+    });
+  }
+  function aCsv() {
+    var d = A.data; if (!d) return;
+    var lines = [['ชั้น', 'เลขที่', 'ชื่อ-นามสกุล', 'PRE สูงสุด', 'PRE สถานะ', 'PRE ซ่อม', 'PRE รอบ', 'POST สูงสุด', 'POST สถานะ', 'POST ซ่อม', 'POST รอบ']];
+    var th = { none: 'ยังไม่ทำ', pass: 'ผ่าน', fail: 'ไม่ผ่าน', repaired: 'ผ่าน(ซ่อม)' };
+    filtered().forEach(function (s) { lines.push([s.cls, s.no, s.name, s.pre.best < 0 ? '' : s.pre.best, th[s.pre.status], s.pre.repairDone + '/' + s.pre.need, s.pre.n, s.post.best < 0 ? '' : s.post.best, th[s.post.status], s.post.repairDone + '/' + s.post.need, s.post.n]); });
+    var csv = '﻿' + lines.map(function (l) { return l.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'REWIND_scores_' + (A.cls === 'all' ? 'all' : A.cls.replace('/', '-')) + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  /* ----- settings ----- */
+  function renderSet() {
+    var st = A.data ? A.data.settings : null;
+    if (!st) { $('aSet').innerHTML = '<div class="card pad muted center" style="margin-top:16px">กำลังโหลด…</div>'; A.setRendered = false; return; }
+    A.setRendered = true;
+    var tg = TOG.map(function (t) {
+      var on = st[t[0]] === 'on';
+      return '<div class="tog"><div class="tx"><b>' + t[1] + '</b><span>' + t[2] + '</span></div><span class="swLbl ' + (on ? 'on' : 'off') + '" id="lbl_' + t[0] + '">' + (on ? 'เปิด' : 'ปิด') + '</span><button class="sw' + (on ? ' on' : '') + '" data-act="aToggle" data-v="' + t[0] + '" id="sw_' + t[0] + '" role="switch" aria-checked="' + on + '"></button></div>';
+    }).join('');
+    var nums = NUMS.map(function (n) {
+      return '<div class="field"><label>' + n[1] + '</label><div class="row" style="flex-wrap:nowrap"><input class="inp" id="set_' + n[0] + '" value="' + esc(st[n[0]]) + '" inputmode="numeric"><button class="btn sm" data-act="aSave" data-v="' + n[0] + '">บันทึก</button></div></div>';
+    }).join('');
+    var imgs = IMGS.map(function (g) {
+      return '<div class="field"><label>' + g[1] + ' <span class="muted small">(แนะนำ ' + g[2] + ')</span></label><div class="row" style="flex-wrap:nowrap"><input class="inp" id="set_' + g[0] + '" value="' + esc(st[g[0]]) + '" placeholder="https://i.postimg.cc/....jpg"><button class="btn sm" data-act="aSave" data-v="' + g[0] + '">บันทึก</button><button class="btn sm ghost" data-act="aClearImg" data-v="' + g[0] + '">ลบ</button></div>' +
+        (st[g[0]] ? '<img class="imgPrev" src="' + esc(st[g[0]]) + '" alt="">' : '<div class="small muted" style="padding:8px 12px;border-radius:10px;background:#f6f4ff;margin-top:6px">ยังไม่ใส่รูป → ใช้ภาพเริ่มต้นของระบบ</div>') + '</div>';
+    }).join('');
+    $('aSet').innerHTML = '<div class="setGrid" style="margin-top:16px"><div class="card pad"><h3 style="margin-bottom:12px">🔘 ปุ่มเปิด/ปิด <span class="small muted">(มีผลกับนักเรียนภายใน 2 วินาที)</span></h3><div style="display:grid;gap:10px">' + tg + '</div></div>' +
+      '<div class="card pad"><h3 style="margin-bottom:12px">🎯 เกณฑ์ / เวลา / รหัส</h3>' + nums + '</div>' +
+      '<div class="card pad"><h3 style="margin-bottom:12px">🖼 รูปภาพ</h3><p class="small muted">อัปโหลดรูปที่ postimg.cc แล้วคัดลอก "Direct link" (ลงท้าย .jpg/.png) มาวาง · รูปไม่มีตัวอักษรทับ</p>' + imgs + '</div>' +
+      '<div class="card pad"><h3 style="margin-bottom:12px">📢 ประกาศถึงนักเรียน</h3><textarea class="inp" id="set_notice" rows="4" maxlength="300" placeholder="เช่น วันนี้ทำ PRE-TEST ให้เสร็จภายในคาบ">' + esc(st.notice) + '</textarea><div class="row" style="margin-top:10px"><button class="btn sm" data-act="aSave" data-v="notice">บันทึกประกาศ</button><button class="btn sm ghost" data-act="aClearImg" data-v="notice">ลบประกาศ</button></div>' +
+      '<hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><div class="small muted">ลิงก์นักเรียน: <b>' + esc(location.origin + location.pathname) + '</b><br>ลิงก์ครู: <b>' + esc(location.origin + location.pathname) + '?admin=1</b><br>โหมด: <b>' + (GAS_URL ? 'ออนไลน์ (Google Sheets)' : 'ออฟไลน์ทดลอง (ยังไม่ใส่ GAS_URL)') + '</b></div></div></div>';
+  }
+  function setVal(key, val, after) {
+    if (A.setBusy[key]) return;
+    A.setBusy[key] = true;
+    call('adminSet', { key: key, value: val }).then(function (r) {
+      A.setBusy[key] = false;
+      if (!r.ok) { toast('บันทึกไม่สำเร็จ: ' + ({ bad_value: 'ค่าไม่ถูกต้อง', network: 'เน็ตหลุด' }[r.error] || esc(r.error)), 'bad'); if (after) after(false); return; }
+      if (A.data) A.data.settings[key] = r.value;
+      if (key === 'adminPin') { A.pin = r.value; try { sessionStorage.setItem('rw_pin', r.value); } catch (e) {} }
+      toast('บันทึกแล้ว ✅', 'good', 1600);
+      if (after) after(true);
+    });
+  }
+  function aToggle(el, key) {
+    var cur = A.data && A.data.settings[key] === 'on', nv = cur ? 'off' : 'on';
+    var sw = $('sw_' + key), lb = $('lbl_' + key);
+    sw.classList.add('busy'); sw.classList.toggle('on', nv === 'on'); lb.textContent = nv === 'on' ? 'เปิด' : 'ปิด'; lb.className = 'swLbl ' + nv;
+    setVal(key, nv, function (ok) {
+      sw.classList.remove('busy');
+      if (!ok) { sw.classList.toggle('on', cur); lb.textContent = cur ? 'เปิด' : 'ปิด'; lb.className = 'swLbl ' + (cur ? 'on' : 'off'); }
+      sw.setAttribute('aria-checked', String(ok ? nv === 'on' : cur));
+    });
+  }
+  function aSave(el, key) { var inp = $('set_' + key); setVal(key, inp.value.trim(), function (ok) { if (ok && /Img$/.test(key)) renderSet(); }); }
+  function aClearImg(el, key) { var inp = $('set_' + key); if (inp) inp.value = ''; setVal(key, '', function (ok) { if (ok) renderSet(); }); }
+
+  /* ----- tools ----- */
+  function renderTools() {
+    $('aTools').innerHTML = '<div class="setGrid" style="margin-top:16px">' +
+      '<div class="card pad"><h3>🔓 อุปกรณ์</h3><p class="muted small">ปลดล็อกรายคนได้ที่แท็บ "สด" (ปุ่ม 🔓) · ปุ่มนี้ปลดทุกคนพร้อมกัน</p><button class="btn coral" data-act="aReleaseAll">ปลดล็อกเครื่องทั้งหมด</button></div>' +
+      '<div class="card pad"><h3>♻️ รีเซ็ตคะแนน</h3><p class="muted small">รายคนกด ♻️ ที่แท็บ "สด"</p><div class="row">' + CLASSES.map(function (c) { return '<button class="btn sm ghost" data-act="aResetCls" data-v="' + c + '">รีเซ็ต ม.' + c + '</button>'; }).join('') + '<button class="btn sm coral" data-act="aResetAll">รีเซ็ตทุกคน</button></div></div>' +
+      '<div class="card pad"><h3>📄 ชีทรายชื่อ</h3><p class="small">ใส่ชื่อในชีท <b>Roster</b> ของ Google Sheet: <b>ชื่อ | นามสกุล | ชั้น | เลขที่</b> (ชั้นพิมพ์ 6/1, 6/2, 6/3) — ระบบอ่านใหม่ทุก 1 นาที</p></div>' +
+      '<div class="card pad"><h3>🧾 ผลสอบทั้งหมด</h3><p class="small">ทุกครั้งที่ส่งจะบันทึกในชีท <b>Attempts</b> · การกระทำทั้งหมดอยู่ในชีท <b>Log</b> · แชตอยู่ในชีท <b>Chat</b></p><button class="btn sm ghost" data-act="aCsv">⬇️ ดาวน์โหลดสรุปคะแนน CSV</button></div></div>';
+  }
+  function aReleaseAll() { confirmBox('ปลดล็อกทุกเครื่อง?', 'นักเรียนทุกคนจะผูกเครื่องใหม่ตอนเข้าสู่ระบบครั้งถัดไป', 'ปลดล็อกทั้งหมด', 'coral').then(function (y) { if (y) call('adminRelease', { key: 'ALL' }).then(function (r) { toast(r.ok ? 'ปลดล็อกทั้งหมดแล้ว' : 'ไม่สำเร็จ', r.ok ? 'good' : 'bad'); }); }); }
+
+  var api2 = {
+    adminLogin: adminLogin, aLogout: aLogout, tab: tab, aChat: aChat, aCloseDrawer: closeDrawer, aSendChat: function () { aSendChat(); },
+    aQuick: function (el, v) { aSendChat(null, v); }, aBroadcast: aBroadcast, aRelease: aRelease, aResetOne: aResetOne, aHist: function (el, v) { aHist(el, v); },
+    aCsv: aCsv, aToggle: aToggle, aSave: aSave, aClearImg: aClearImg, aReleaseAll: aReleaseAll,
+    aResetCls: function (el, v) { resetDialog('class', v); }, aResetAll: function () { resetDialog('all', ''); },
+    aCls: function (el, v) { A.cls = v; renderLive(); }, aClearFeed: function () { A.feed = []; renderLive(); },
+    aSound: function () { A.sound = !A.sound; $('aSound').textContent = A.sound ? '🔔' : '🔕'; if (A.sound) SND.ding(); },
+    _state: A, _poll: poll
+  };
+  try { var sp = sessionStorage.getItem('rw_pin'); if (sp && /[?&]admin=1/.test(location.search)) { A.pin = sp; setTimeout(function () { api('adminLogin', { pin: sp }).then(function (r) { if (r.ok) enter(); }); }, 0); } } catch (e) {}
+  return api2;
+})();
+
+/* prevent hash jump on admin name links */
+document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href="#"]'); if (a) e.preventDefault(); });
+
+window.REWIND = { S: S, api: api, BANK: BANK, TESTS: TESTS, isCorrect: isCorrect, isAnswered: isAnswered, derive: derive, ADMIN: ADMIN, submitAttempt: submitAttempt, go: go, renderQ: renderQ, drawCard: drawCard, heartbeat: heartbeat, LocalServer: LocalServer };
+boot();
+})();
+
+</script>
+</body>
+</html>
