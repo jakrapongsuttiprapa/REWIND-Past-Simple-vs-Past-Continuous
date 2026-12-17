@@ -672,6 +672,119 @@ body.lowfx .tipsReel,body.testing .tipsReel{animation:none}
 .btn.big{animation:none!important;box-shadow:0 14px 30px -12px rgba(91,80,255,.9),0 0 0 5px rgba(91,80,255,.10), inset 0 1px 0 rgba(255,255,255,.35)}
 .btn.big.coral{box-shadow:0 14px 30px -12px rgba(255,90,110,.95),0 0 0 5px rgba(255,90,110,.10), inset 0 1px 0 rgba(255,255,255,.35)}
 
+/* context box + skill analysis */
+.ctxBox{white-space:pre-line;background:linear-gradient(135deg,#fffaf0,#fff3dc);border:1.5px solid rgba(217,169,58,.55);border-left:6px solid #e8b84a;border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:17px;font-weight:600;line-height:1.7;color:#4a3410}
+.ctxBox b{display:block;font-size:12px;letter-spacing:.08em;color:#a2440a;margin-bottom:2px}
+.ctxBox.sm{font-size:14px;padding:8px 12px;margin-bottom:6px}
+.subH{margin:14px 0 8px;font-size:14px;letter-spacing:.04em;color:var(--ink2)}
+.subH:first-child{margin-top:0}
+.bar.sk{grid-template-columns:170px 1fr 54px}
+.tyChips{display:flex;flex-wrap:wrap;gap:6px}
+.tyChips span{font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:#eef2ff;color:#3a3f86}
+.tyChips span.full{background:#dcf8ec;color:#0a6a4e}.tyChips span.low{background:#ffe6ea;color:#b0233c}
+.tip.warn span{display:block;margin-top:3px}
+@media (max-width:560px){.bar.sk{grid-template-columns:120px 1fr 46px;font-size:12.5px}}
+
+/* =====================================================================
+   ROYAL PASS — ทุกหน้าจอ (ตกแต่งแบบนิ่ง ไม่เพิ่มอนิเมชันต่อเนื่อง)
+   ===================================================================== */
+/* velvet side drapes (wide screens, static) */
+.sideDrape{position:fixed;top:0;bottom:0;width:54px;z-index:-1;pointer-events:none;display:none;
+  background:repeating-linear-gradient(90deg,#8e1027 0 8px,#c8203a 8px 16px,#a3152f 16px 22px);box-shadow:inset -8px 0 14px rgba(0,0,0,.25)}
+.sideDrape::after{content:"";position:absolute;left:0;right:0;top:0;height:100%;background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 20%,transparent 80%,rgba(0,0,0,.18))}
+.sideDrape::before{content:"";position:absolute;top:38%;width:20px;height:60px;background:linear-gradient(180deg,#fff3b0,#e8b84a 40%,#b8862b);border-radius:8px 8px 10px 10px}
+.sideDrape.l{left:0;border-right:3px solid #d9a93a}.sideDrape.l::before{right:-12px}
+.sideDrape.r{right:0;border-left:3px solid #d9a93a;transform:scaleX(-1)}.sideDrape.r::before{right:-12px}
+@media (min-width:1300px){body:not(.testing):not(.isAdmin) .sideDrape{display:block}}
+
+/* splash */
+.splashBox{display:grid;justify-items:center;gap:6px}
+.splashReel{position:relative;width:120px;height:120px}
+.splashReel .loader{position:absolute;inset:-12px;width:auto;height:auto;margin:0}
+.splashReel svg{position:absolute;inset:8px;width:104px;height:104px;animation:spin 3s linear infinite}
+.splashCrown{width:64px;height:44px}
+.splashTitle{font-size:46px;font-weight:900;letter-spacing:.12em;background:linear-gradient(90deg,#b8862b,#f0c24e,#ff5a6e,#7a5cff);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+
+/* medallion */
+.medal2{width:96px;height:96px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;font-size:44px;background:radial-gradient(circle at 35% 30%,#fff,#fff6dc 60%);box-shadow:0 0 0 5px #f0c24e,0 0 0 9px #fff,0 0 0 11px #d9a93a,0 18px 30px -12px rgba(184,134,43,.6)}
+.adminGate{overflow:hidden;padding-top:0}
+.gateValance{display:block;width:calc(100% + 44px);height:38px;margin:0 -22px}
+
+/* modals */
+.modal{position:relative;border:0;box-shadow:0 0 0 3px #fff,0 0 0 5px #e8b84a,0 50px 90px -30px rgba(20,10,60,.6)}
+.modal .mBand{height:10px;background:linear-gradient(90deg,#8e1027,#c8203a 30%,#e8b84a 50%,#c8203a 70%,#8e1027)}
+.modal .mh{padding-top:22px}
+.modal .mico{background:radial-gradient(circle at 35% 30%,#fff,#fff3d6);box-shadow:0 0 0 3px #f0c24e,0 8px 16px -8px rgba(184,134,43,.7)}
+.modal .mh h3{background:linear-gradient(90deg,#1c2150,#5b3cd6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.modal .mf{border-top:1.5px dashed rgba(217,169,58,.45);padding-top:16px;margin:4px 22px 0;padding-left:0;padding-right:0}
+.modal .cnr{width:30px;height:30px}
+.modal.lux::after{inset:6px;border-radius:21px}
+.popMsg{border:1.5px solid rgba(217,169,58,.6);box-shadow:inset 0 0 0 4px rgba(255,255,255,.7)}
+
+/* test screen */
+.topbar.royal{background:linear-gradient(110deg,#1c1a55,#4b32c8 65%,#7a5cff);color:#fff;border:0;box-shadow:0 0 0 2px #e8b84a,0 18px 34px -18px rgba(40,20,120,.8)}
+.topbar.royal .ttl{color:#fff}
+.topbar.royal .ttl small{color:rgba(255,255,255,.75)}
+.topbar.royal .stat{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1px rgba(246,220,132,.45)}
+.topbar.royal .stat.warn,.topbar.royal .stat.time.low{background:#ff5a6e;color:#fff}
+.topbar.royal .iconbtn{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1px rgba(246,220,132,.55)}
+#scrTest .topbar{background:linear-gradient(110deg,#1c1a55,#4b32c8 65%,#7a5cff)}
+.prog{background:#1c1a55;height:14px;border:2px solid #e8b84a;box-shadow:inset 0 0 0 2px #2b2f6e}
+.prog::before{content:"";position:absolute;inset:2px;border-radius:999px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.25) 0 6px,transparent 6px 14px);pointer-events:none}
+.progTicks{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:900;letter-spacing:.2em;color:#a2843c;margin:-2px 4px 4px}
+.progTicks svg{width:12px;height:12px}
+.qcard{box-shadow:inset 0 0 0 11px #fff,inset 0 0 0 12.5px rgba(217,169,58,.45),0 0 0 3px #fff,0 0 0 5px rgba(232,184,74,.85),0 30px 60px -30px rgba(60,30,160,.45)}
+.qcard .cnr{z-index:3}
+.qcard{background:linear-gradient(180deg,#fff,#fffdf7)}
+.opt{background:linear-gradient(180deg,#fff,#fffdf8)}
+.opt .k{background:radial-gradient(circle at 35% 30%,#fff9df,#f0c24e);color:#5a3a00;box-shadow:inset 0 0 0 1.5px #d9a93a}
+.opt.sel .k{background:radial-gradient(circle at 35% 30%,#b49bff,#5b3cd6);color:#fff;box-shadow:inset 0 0 0 1.5px #f6dc84}
+.opt.sel{box-shadow:inset 0 0 0 3px var(--violet),0 8px 18px -10px rgba(91,60,214,.6)}
+.inst{display:inline-flex;align-items:center;gap:6px;background:#faf6ea;border-radius:999px;padding:4px 12px;color:#7a5a12}
+.inst::before{content:"✦";color:#d9a93a}
+.navOrn{width:min(240px,30vw);height:20px;opacity:.9}
+.sideFilm{position:fixed;top:0;bottom:0;width:46px;z-index:-1;display:none;pointer-events:none;background:
+  radial-gradient(circle,#fffaf0 0 4px,transparent 4.5px) 7px 0/32px 26px repeat-y,
+  radial-gradient(circle,#fffaf0 0 4px,transparent 4.5px) 35px 0/32px 26px repeat-y,#1c1a55;
+  box-shadow:inset 0 0 0 3px #2b2f6e}
+.sideFilm.l{left:0;border-right:3px solid #e8b84a}.sideFilm.r{right:0;border-left:3px solid #e8b84a}
+@media (min-width:1300px){.sideFilm{display:block}}
+.grid button{background:linear-gradient(180deg,#fff,#fffaf0);box-shadow:inset 0 0 0 1.5px #ecdcb4}
+.grid button.done{background:linear-gradient(135deg,#14c08e,#4fdcb1);box-shadow:inset 0 0 0 1.5px #f6dc84}
+
+/* review */
+.revHead{display:flex;align-items:center;justify-content:center;gap:10px}
+.revHead svg{width:18px;height:18px}
+.revItem{border-left:5px solid #e8b84a}
+.revItem.ok{border-left-color:#14c08e}.revItem.no{border-left-color:#ff5a6e}
+
+/* chat */
+#chatFab{box-shadow:0 0 0 3px #fff,0 0 0 5px #e8b84a,0 16px 30px -12px rgba(255,90,110,.8)}
+#chatPanel{box-shadow:0 0 0 3px #fff,0 0 0 5px #e8b84a,0 40px 70px -30px rgba(20,10,60,.6)}
+#chatPanel .ch{background:linear-gradient(110deg,#1c1a55,#4b32c8 65%,#7a5cff);border-bottom:3px solid #e8b84a}
+.chAv{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:#fff;box-shadow:0 0 0 2px #f0c24e}
+.chAv svg{position:absolute;top:-12px;left:50%;width:22px;height:15px;transform:translateX(-50%)}
+#chatPanel.lux::after{display:none}
+.msg.teacher{box-shadow:inset 0 0 0 1.5px #ecdcb4;background:#fffdf6}
+
+/* toast */
+.toast{box-shadow:0 0 0 2px rgba(232,184,74,.75),var(--sh2)}
+
+/* admin */
+body.isAdmin .sparks{display:none}
+.stats .st{box-shadow:0 0 0 2px #fff,0 0 0 3.5px rgba(232,184,74,.7),var(--sh2)}
+.stats .st b{background:linear-gradient(90deg,#1c2150,#5b3cd6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.luxT{box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(232,184,74,.75),var(--sh)}
+table.live th{background:linear-gradient(180deg,#1c1a55,#2b2f86);color:#f6dc84;letter-spacing:.06em}
+table.live tr:nth-child(even) td{background:#fdfbf4}
+.feedCard{box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(232,184,74,.75),var(--sh)}
+.feedCard .cnr{width:26px;height:26px}
+.tog{background:linear-gradient(180deg,#fff,#fffcf3);box-shadow:inset 0 0 0 1.5px #ecdcb4}
+.sw::after{background:radial-gradient(circle at 35% 30%,#fff,#f6dc84)}
+.drawer{border-left:4px solid #e8b84a}
+.drawer .ch{border-bottom:3px solid #e8b84a}
+#scrAdmin .topbar .iconbtn{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 0 0 1px rgba(246,220,132,.6)}
+
 </style>
 </head>
 <body class="notranslate">
@@ -740,14 +853,17 @@ var GAS_URL = 'https://script.google.com/macros/s/AKfycbzrH9JWzPoZTe053QQD71Dqzd
 <div id="bgLayer"></div>
 <div id="bgImg"></div>
 <div class="blobs"><i></i><i></i><i></i></div>
+<div class="sideDrape l" aria-hidden="true"></div><div class="sideDrape r" aria-hidden="true"></div>
 <div class="sparks" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
 <div id="intro" class="hidden" aria-hidden="true"><div class="introRing"><span class="n3">3</span><span class="n2">2</span><span class="n1">1</span></div><div class="introTitle">REWIND</div><div class="introSub">PAST SIMPLE · PAST CONTINUOUS</div><div class="introBars"><i></i><i></i></div></div>
 
 <!-- ============ SPLASH ============ -->
 <section id="scrSplash" class="scr on">
-  <div class="center">
-    <div class="loader"></div>
-    <div class="brand" style="justify-content:center"><b style="font-size:28px">REWIND</b></div>
+  <div class="center splashBox">
+    <div class="splashReel"><div class="loader"></div><svg><use href="#d-reel"/></svg></div>
+    <svg class="splashCrown"><use href="#d-crown"/></svg>
+    <div class="splashTitle">REWIND</div>
+    <div class="divOrn"><svg><use href="#d-divider"/></svg></div>
     <p class="muted" id="splashMsg">กำลังเตรียมห้องสอบ…</p>
   </div>
 </section>
@@ -811,8 +927,9 @@ var GAS_URL = 'https://script.google.com/macros/s/AKfycbzrH9JWzPoZTe053QQD71Dqzd
 
 <!-- ============ TEST ============ -->
 <section id="scrTest" class="scr">
+  <div class="sideFilm l" aria-hidden="true"></div><div class="sideFilm r" aria-hidden="true"></div>
   <div class="qwrap">
-    <div class="topbar tbar">
+    <div class="topbar tbar royal">
       <svg class="hgMini"><use href="#d-hour"/></svg><div class="ttl" id="tTitle"></div>
       <div class="spacer"></div>
       <span class="stat" id="tCount"></span>
@@ -821,9 +938,11 @@ var GAS_URL = 'https://script.google.com/macros/s/AKfycbzrH9JWzPoZTe053QQD71Dqzd
       <button class="iconbtn" data-act="grid" title="ดูทุกข้อ">▦</button>
     </div>
     <div class="prog"><i id="tProg"><s class="runner">🎞️</s></i></div>
+    <div class="progTicks"><span>START</span><svg><use href="#d-star"/></svg><span>FINISH</span></div>
     <div class="card qcard" id="qArea" translate="no"></div>
     <div class="navq">
       <button class="btn ghost" data-act="prev">← ก่อนหน้า</button>
+      <div class="spacer"></div><svg class="navOrn"><use href="#d-divider"/></svg>
       <div class="spacer"></div>
       <button class="btn" data-act="next" id="btnNext">ถัดไป →</button>
     </div>
@@ -838,10 +957,11 @@ var GAS_URL = 'https://script.google.com/macros/s/AKfycbzrH9JWzPoZTe053QQD71Dqzd
 <!-- ============ LOCKED ============ -->
 <section id="scrLocked" class="scr">
   <div class="wrap" style="max-width:560px;padding-top:8vh">
-    <div class="card pad center">
-      <div style="font-size:64px">🔒</div>
+    <div class="card pad center lux"><i class="cnr tl"><svg><use href="#d-corner"/></svg></i><i class="cnr tr"><svg><use href="#d-corner"/></svg></i><i class="cnr bl"><svg><use href="#d-corner"/></svg></i><i class="cnr br"><svg><use href="#d-corner"/></svg></i>
+      <div class="medal2">🔒</div>
       <h2 style="margin:6px 0 10px" id="lockTitle">ชื่อนี้ถูกใช้กับเครื่องอื่นแล้ว</h2>
       <p class="muted" id="lockMsg">ระบบอนุญาต 1 ชื่อ ต่อ 1 เครื่องเท่านั้น หากเปลี่ยนเครื่อง ให้แจ้งครูโอ๊ตเพื่อปลดล็อก</p>
+      <div class="divOrn" style="margin:6px 0 14px"><svg><use href="#d-divider"/></svg></div>
       <button class="btn" data-act="backLogin">กลับไปเลือกชื่อ</button>
     </div>
   </div>
@@ -850,10 +970,11 @@ var GAS_URL = 'https://script.google.com/macros/s/AKfycbzrH9JWzPoZTe053QQD71Dqzd
 <!-- ============ ADMIN LOGIN ============ -->
 <section id="scrAdminLogin" class="scr">
   <div class="wrap" style="max-width:460px;padding-top:9vh">
-    <div class="card pad center">
-      <div class="mico" style="margin:0 auto 10px;width:70px;height:70px;font-size:36px">🛡️</div>
+    <div class="card pad center lux adminGate"><svg class="gateValance" preserveAspectRatio="none"><use href="#d-valance"/></svg><i class="cnr tl"><svg><use href="#d-corner"/></svg></i><i class="cnr tr"><svg><use href="#d-corner"/></svg></i><i class="cnr bl"><svg><use href="#d-corner"/></svg></i><i class="cnr br"><svg><use href="#d-corner"/></svg></i>
+      <svg class="splashCrown" style="margin-top:26px"><use href="#d-crown"/></svg>
+      <div class="medal2">🛡️</div>
       <div class="kicker">REWIND CONTROL ROOM</div>
-      <h2 style="margin:6px 0 16px">Admin ครูโอ๊ต</h2>
+      <h2 style="margin:6px 0 6px">Admin ครูโอ๊ต</h2><div class="divOrn" style="margin:0 0 14px"><svg><use href="#d-divider"/></svg></div>
       <input class="inp codeInp" id="pinInp" type="password" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off">
       <button class="btn block big" style="margin-top:14px" data-act="adminLogin">เข้าสู่ห้องควบคุม</button>
       <button class="btn ghost sm" style="margin-top:10px" data-act="adminBack">← กลับหน้านักเรียน</button>
@@ -865,7 +986,7 @@ var GAS_URL = 'https://script.google.com/macros/s/AKfycbzrH9JWzPoZTe053QQD71Dqzd
 <section id="scrAdmin" class="scr">
   <div class="wrap" style="max-width:1400px">
     <div class="topbar">
-      <div class="brand"><div class="logo"><svg viewBox="0 0 24 24"><path d="M13 6 7 12l6 6M19 6l-6 6 6 6" stroke="#7a5cff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><b>ADMIN ครูโอ๊ต</b><small>REWIND LIVE · อัปเดตทุก 2 วินาที</small></div></div>
+      <div class="brand"><div class="logo"><svg viewBox="0 0 24 24"><path d="M13 6 7 12l6 6M19 6l-6 6 6 6" stroke="#7a5cff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><b><svg class="crownMini"><use href="#d-crown"/></svg> ADMIN ครูโอ๊ต</b><small>REWIND LIVE · อัปเดตทุก 2 วินาที</small></div></div>
       <div class="spacer"></div>
       <span class="chip" id="aConn"><span class="dot"></span>LIVE</span>
       <div class="atabs" id="aTabs">
@@ -883,8 +1004,8 @@ var GAS_URL = 'https://script.google.com/macros/s/AKfycbzrH9JWzPoZTe053QQD71Dqzd
 </section>
 
 <button id="chatFab" class="hidden" data-act="chat">💬<span class="badge hidden" id="chatBadge">0</span></button>
-<div id="chatPanel" class="card hidden">
-  <div class="ch"><div style="font-size:24px">👩‍🏫</div><div style="flex:1"><b>คุยกับครูโอ๊ต</b><div class="small" style="opacity:.85">ข้อความส่วนตัว</div></div><button data-act="chatClose" style="color:#fff;font-size:22px">✕</button></div>
+<div id="chatPanel" class="card hidden lux">
+  <div class="ch"><div class="chAv">👩‍🏫<svg><use href="#d-crown"/></svg></div><div style="flex:1"><b>คุยกับครูโอ๊ต</b><div class="small" style="opacity:.85">ข้อความส่วนตัว</div></div><button data-act="chatClose" style="color:#fff;font-size:22px">✕</button></div>
   <div class="msgs" id="chatMsgs"></div>
   <div class="chatIn"><input class="inp" id="chatInp" placeholder="พิมพ์ข้อความถึงครู…" maxlength="500" autocomplete="off"><button class="btn sm" data-act="chatSend">ส่ง</button></div>
 </div>
@@ -967,7 +1088,7 @@ var GAS_URL = 'https://script.google.com/macros/s/AKfycbzrH9JWzPoZTe053QQD71Dqzd
    set : 'both' = ออกทั้ง Pre-test และ Post-test | 'pre' | 'post'
    lv  : 'E' ง่าย | 'M' กลาง | 'H' ยาก
    type: mc | dialog | fill | bank | order | error | match | multi
-   Pre-test 30 ข้อ (E7 M10 H13)   Post-test 35 ข้อ (E7 M11 H17)
+   Pre-test 40 ข้อ (E8 M15 H17)   Post-test 45 ข้อ (E7 M16 H22)
    ===================================================================== */
 var BANK = [
 /* ---------------- BOTH (15) ---------------- */
@@ -1188,8 +1309,99 @@ var BANK = [
 {id:'q20',set:'post',lv:'H',type:'mc',
  q:'What a coincidence! I ______ about calling you when you knocked on the door!',
  opts:['was just thinking','just thought','have just thought','am just thinking'],a:0,
- ex:'กำลังคิดอยู่พอดีตอนที่มีคนเคาะประตู → was just thinking'}
+ ex:'กำลังคิดอยู่พอดีตอนที่มีคนเคาะประตู → was just thinking'},
+/* ============ NEW: ข้อคิดวิเคราะห์ (ชุดเพิ่ม 15 ข้อ) ============ */
+/* ---- BOTH (5) ---- */
+{id:'n1',set:'both',lv:'M',type:'mc',sk:'meaning',
+ ctxText:'(A) When I arrived, Ploy cooked dinner.\n(B) When I arrived, Ploy was cooking dinner.',
+ q:'Which statement about sentences (A) and (B) is TRUE?',
+ opts:['In (A), Ploy started cooking after I arrived; in (B), she had already started before I arrived.','Both sentences mean Ploy finished cooking before I arrived.','In (A), Ploy was in the middle of cooking when I arrived.','In (B), Ploy started cooking because I arrived.'],a:0,
+ ex:'when + Past Simple ทั้งคู่ = เหตุการณ์เกิดต่อกัน (มาถึงก่อน แล้วจึงเริ่มทำอาหาร) / when + Past Continuous = กำลังทำอยู่แล้วตอนที่มาถึง'},
+{id:'n2',set:'both',lv:'M',type:'mc',sk:'time',
+ ctxText:"Nok's Saturday\n07:00 – 08:00  jogging in the park\n08:00  breakfast\n09:00 – 11:00  studying English\n11:15  a phone call from Mom",
+ q:"Which sentence is correct according to Nok's schedule?",
+ opts:['At 7:30, Nok was jogging in the park.','At 10:00, Nok had breakfast.','When Mom called, Nok was studying English.','At 9:30, Nok was jogging.'],a:0,
+ ex:'7:30 อยู่ในช่วงวิ่ง 07:00–08:00 → was jogging ✓ · แม่โทรมา 11:15 ตอนนั้นเรียนเสร็จแล้ว (จบ 11:00) จึงใช้ was studying ไม่ได้'},
+{id:'n3',set:'both',lv:'M',type:'bank',sk:'stative',
+ q:'Last night, I [1] a movie when my little brother [2] into my room. He [3] to borrow my charger.',
+ bank:['was watching','watched','ran','was running','wanted','was wanting'],ans:['was watching','ran','wanted'],
+ ex:'was watching = กำลังดูอยู่ / ran = เหตุการณ์สั้นที่แทรก / want เป็น stative verb → wanted (ไม่ใช้ was wanting)'},
+{id:'n4',set:'both',lv:'H',type:'error',sk:'sequence',
+ segs:['When the alarm ',{u:'A',t:'rang'},', I ',{u:'B',t:'got up'},' immediately, ',{u:'C',t:'was taking'},' a quick shower and ',{u:'D',t:'left'},' the house at 7.'],
+ a:'C',
+ ex:'เล่าเหตุการณ์ที่ทำต่อกันเป็นลำดับ (ตื่น → อาบน้ำ → ออกจากบ้าน) ต้องเป็น Past Simple ทั้งหมด → took'},
+{id:'n5',set:'both',lv:'H',type:'multi',sk:'meaning',
+ ctxText:'Ben started reading at 8 p.m. and finished at 10 p.m.\nHis friend called him at 9 p.m.',
+ q:'เลือกประโยคที่ "ตรงกับสถานการณ์" ทั้งหมด',
+ opts:['Ben was reading when his friend called.','At 9 p.m., Ben was reading.','When his friend called, Ben read a book.','Ben finished reading before his friend called.','Ben read a book last night.'],
+ a:[0,1,4],
+ ex:'เพื่อนโทรมาตอน 3 ทุ่ม ซึ่ง Ben กำลังอ่านอยู่ → was reading ✓ · "When his friend called, Ben read" = เริ่มอ่านหลังเพื่อนโทร ✗ · อ่านเสร็จ 4 ทุ่ม ไม่ใช่ก่อนเพื่อนโทร ✗'},
+/* ---- PRE only (5) ---- */
+{id:'n6',set:'pre',lv:'E',type:'dialog',sk:'time',
+ ctx:[['A','I called you at 8 last night, but you didn\'t answer.'],['B','Sorry! I ______ my homework in my room.']],
+ opts:['was doing','did','am doing','have done'],a:0,
+ ex:'at 8 last night = เวลาที่ระบุ ผู้พูดกำลังทำการบ้านอยู่ → was doing'},
+{id:'n7',set:'pre',lv:'M',type:'mc',sk:'parallel',
+ ctxText:'The sun was setting. Some children were flying kites, and an old man was feeding the birds.',
+ q:'Suddenly, a loud clap of thunder ______ and everyone ran home.',
+ opts:['came','was coming','comes','has come'],a:0,
+ ex:'ประโยคแรก ๆ เป็นฉากหลัง (Past Continuous) ส่วน Suddenly = เหตุการณ์สั้นที่เกิดขึ้นทันที → came (Past Simple)'},
+{id:'n8',set:'pre',lv:'M',type:'order',sk:'parallel',
+ q:'เรียงคำให้เป็นประโยคที่ถูกต้อง: "ขณะที่ฉันกำลังทำการบ้าน น้องสาวของฉันกำลังเล่นเกม"',
+ words:['while','I','was doing','my homework','my sister','was playing','games'],
+ ans:['while I was doing my homework my sister was playing games','my sister was playing games while I was doing my homework'],
+ ex:'สองเหตุการณ์ยาวเกิดพร้อมกัน → Past Continuous ทั้งสองฝั่ง เชื่อมด้วย while'},
+{id:'n9',set:'pre',lv:'H',type:'mc',sk:'stative',
+ q:'Which sentence is grammatically CORRECT?',
+ opts:['I was not understanding the lesson until the teacher explained it again.','She was having a big house near the sea.','They were having dinner when the lights went out.','He was owning two cars at that time.'],a:2,
+ ex:'have ที่แปลว่า "กิน/รับประทาน" ใช้ -ing ได้ (were having dinner) แต่ have = มี/ครอบครอง, own, understand เป็น stative verb ไม่ใช้ -ing'},
+{id:'n10',set:'pre',lv:'H',type:'fill',sk:'interrupt',
+ ctxText:"Situation: Fon's phone ran out of battery in the middle of a video call.",
+ q:'Fon [1] (talk) to her friend on a video call when her phone suddenly [2] (die).',
+ ans:[['was talking'],['died']],
+ ex:'กำลังคุยอยู่ (was talking) แล้วถูกขัดจังหวะด้วยเหตุการณ์สั้น (died)'},
+/* ---- POST only (5) ---- */
+{id:'n11',set:'post',lv:'M',type:'mc',sk:'meaning',
+ ctxText:'Yesterday at 6 p.m., my dad was cooking, my mom was reading the news, and I was doing my homework. At 6:30, the doorbell rang. My dad opened the door.',
+ q:'Who stopped what he or she was doing to open the door?',
+ opts:['Dad — he stopped cooking.','Mom — she stopped reading the news.','I — I stopped doing my homework.','Nobody — the door was already open.'],a:0,
+ ex:'"My dad opened the door" (Past Simple) = เหตุการณ์ที่เกิดหลังกริ่งดัง และก่อนหน้านั้นพ่อ was cooking'},
+{id:'n12',set:'post',lv:'M',type:'dialog',sk:'form',
+ ctx:[['A','______ when the teacher came in?'],['B','We were talking about the football match.']],
+ opts:['What were you talking about','What did you talk about','What you were talking about','What was you talking about'],a:0,
+ ex:'คำตอบใช้ were talking → คำถามต้องเป็น Past Continuous และเรียงแบบคำถาม: What were you talking about'},
+{id:'n13',set:'post',lv:'H',type:'dialog',sk:'interrupt',
+ ctx:[['A','I saw a strange man in the street last night.'],['B','Really? What ______ when you saw him?'],['A','He was looking into my neighbour\'s car.']],
+ opts:['was he doing','did he do','he was doing','was he do'],a:0,
+ ex:'ถามว่า "เขากำลังทำอะไรอยู่" ตอนที่เห็น และคำตอบใช้ was looking → was he doing'},
+{id:'n14',set:'post',lv:'H',type:'bank',sk:'sequence',
+ q:'The firefighters [1] at the building at 3 p.m. When they got there, smoke [2] out of the windows, so they quickly [3] everyone out.',
+ bank:['arrived','were arriving','was pouring','poured','led','were leading'],ans:['arrived','was pouring','led'],
+ ex:'arrived = เหตุการณ์ที่จบ (ระบุเวลา 3 p.m.) / was pouring = กำลังพวยพุ่งอยู่ตอนไปถึง / led = การกระทำที่ตามมา'},
+{id:'n15',set:'post',lv:'H',type:'multi',sk:'meaning',
+ q:'เลือกประโยคที่แสดงว่าเหตุการณ์ "กำลังดำเนินอยู่ (ยังไม่จบ)" ณ เวลาหนึ่งในอดีต ทั้งหมด',
+ opts:['At midnight, we were still chatting online.','We chatted online last night.','While the rain was falling, the farmers were smiling.','She wrote three emails before lunch.','When I looked outside, the neighbours were moving their furniture.'],
+ a:[0,2,4],
+ ex:'Past Continuous (was/were + V-ing) = กำลังดำเนินอยู่ ส่วน chatted / wrote เป็น Past Simple = จบแล้ว'}
+
 ];
+
+/* ทักษะของแต่ละข้อ (ใช้วิเคราะห์ผลรายทักษะ) */
+var SKILLS = {
+  time:      {th:'เวลาที่ระบุในอดีต', tip:'เห็น at 8 p.m. yesterday / this time last year → was/were + V-ing'},
+  interrupt: {th:'ถูกขัดจังหวะ (when/while)', tip:'เหตุการณ์ยาว = was/were + V-ing · เหตุการณ์สั้นที่แทรก = V2'},
+  parallel:  {th:'เกิดพร้อมกัน / ฉากหลัง', tip:'while + was/were V-ing ทั้งสองฝั่ง · ฉากหลังเป็น Continuous เหตุการณ์หลักเป็น V2'},
+  sequence:  {th:'เรียงลำดับ / จบแล้ว', tip:'ทำต่อกันเป็นขั้น ๆ → Past Simple ทุกตัว (got up, took, left)'},
+  stative:   {th:'กริยาไม่ใช้ -ing', tip:'know, believe, want, like, own, have(=มี) → ใช้ V2 เสมอ'},
+  form:      {th:'โครงสร้าง / ประธาน-กริยา', tip:'everybody/neither/the police · Did + V1 · Was/Were + S + V-ing ?'},
+  meaning:   {th:'ตีความความหมาย', tip:'when + V2 = เกิดต่อกัน · when + was V-ing = กำลังทำอยู่แล้ว'}
+};
+(function () {
+  var m = {b1:'time',b2:'sequence',b3:'interrupt',b4:'interrupt',b5:'stative',b6:'interrupt',b7:'interrupt',b8:'meaning',b9:'meaning',b10:'stative',b11:'form',b12:'interrupt',b13:'stative',b14:'parallel',b15:'time',
+    p1:'sequence',p2:'time',p3:'form',p4:'interrupt',p5:'parallel',p6:'sequence',p7:'form',p8:'interrupt',p9:'interrupt',p10:'interrupt',p11:'time',p12:'sequence',p13:'form',p14:'parallel',p15:'form',
+    q1:'time',q2:'form',q3:'interrupt',q4:'form',q5:'interrupt',q6:'interrupt',q7:'interrupt',q8:'interrupt',q9:'form',q10:'interrupt',q11:'form',q12:'stative',q13:'form',q14:'interrupt',q15:'sequence',q16:'interrupt',q17:'stative',q18:'interrupt',q19:'parallel',q20:'interrupt'};
+  BANK.forEach(function (x) { if (!x.sk) x.sk = m[x.id]; });
+})();
 
 var TESTS = {
   pre:  {code:'pre',  title:'PRE-TEST',  sub:'Start Line',  items:BANK.filter(function(x){return x.set==='both'||x.set==='pre';}).map(function(x){return x.id;})},
@@ -1311,11 +1523,13 @@ var SND = {
   tap: function () { tone([[660, 0, .06, 'triangle']]); }
 };
 
+/* ---------- luxe corners ---------- */
+var CN = '<i class="cnr tl"><svg><use href="#d-corner"/></svg></i><i class="cnr tr"><svg><use href="#d-corner"/></svg></i><i class="cnr bl"><svg><use href="#d-corner"/></svg></i><i class="cnr br"><svg><use href="#d-corner"/></svg></i>';
 /* ---------- modal ---------- */
 function modal(o) {
   var back = document.createElement('div');
   back.className = 'mback';
-  var html = '<div class="modal ' + (o.wide ? 'wide' : '') + '"><div class="mh">' + (o.icon ? '<div class="mico">' + o.icon + '</div>' : '') + '<h3>' + (o.title || '') + '</h3></div><div class="mb">' + (o.html || '') + '</div><div class="mf"></div></div>';
+  var html = '<div class="modal lux ' + (o.wide ? 'wide' : '') + '">' + CN + '<div class="mBand"></div><div class="mh">' + (o.icon ? '<div class="mico">' + o.icon + '</div>' : '') + '<h3>' + (o.title || '') + '</h3></div><div class="mb">' + (o.html || '') + '</div><div class="mf"></div></div>';
   back.innerHTML = html;
   var mf = back.querySelector('.mf');
   (o.buttons || [{ label: 'ตกลง' }]).forEach(function (b) {
@@ -1376,7 +1590,7 @@ function derive(t, test, st) {
 /* ---------- Local (offline) server: same API, stored in this browser ---------- */
 var LocalServer = (function () {
   var KEY = 'rw_localdb_v1';
-  var DEF = { adminPin: '7846', faceCode: '1112', deviceLock: 'on', faceScan: 'on', antiCheat: 'on', preOpen: 'on', postOpen: 'on', repairOn: 'on', showReview: 'on', passPre: '21', passPost: '25', repairMinPre: '18', repairMinPost: '21', timePre: '0', timePost: '0', heroImg: '', preImg: '', postImg: '', bgImg: '', notice: '' };
+  var DEF = { adminPin: '7846', faceCode: '1112', deviceLock: 'on', faceScan: 'on', antiCheat: 'on', preOpen: 'on', postOpen: 'on', repairOn: 'on', showReview: 'on', passPre: '28', passPost: '32', repairMinPre: '24', repairMinPost: '27', timePre: '0', timePost: '0', heroImg: '', preImg: '', postImg: '', bgImg: '', notice: '' };
   var ONOFF = ['deviceLock', 'faceScan', 'antiCheat', 'preOpen', 'postOpen', 'repairOn', 'showReview'];
   var NUM = ['passPre', 'passPost', 'repairMinPre', 'repairMinPost', 'timePre', 'timePost'];
   var DEMO = { '6/1': ['สมชาย ใจดี', 'สมหญิง รักเรียน', 'ปิยะ แก้วใส', 'กานต์ ทองคำ', 'ณัฐ วงศ์ไทย'], '6/2': ['พลอย ศรีสุข', 'ต้น มีสุข', 'แพรว ดวงดี', 'บีม สายลม', 'มิว ฟ้าใส'], '6/3': ['เจ สุขใจ', 'ฝน ใบไม้', 'ภูมิ ภูผา', 'ข้าว หอมมะลิ', 'น้ำ ใสสะอาด'] };
@@ -1485,7 +1699,7 @@ var LocalServer = (function () {
         var kk = String(b.key || ''), v = String(b.value === undefined ? '' : b.value).trim();
         if (!(kk in DEF)) return { ok: false, error: 'bad_key' };
         if (ONOFF.indexOf(kk) >= 0 && v !== 'on' && v !== 'off') return { ok: false, error: 'bad_value' };
-        if (NUM.indexOf(kk) >= 0) { var n = parseInt(v, 10); var lim = /^time/.test(kk) ? 300 : (/Pre$/.test(kk) ? 30 : 35); if (isNaN(n) || n < 0 || n > lim) return { ok: false, error: 'bad_value' }; v = String(n); }
+        if (NUM.indexOf(kk) >= 0) { var n = parseInt(v, 10); var lim = /^time/.test(kk) ? 300 : (/Pre$/.test(kk) ? TOTALS.pre : TOTALS.post); if (isNaN(n) || n < 0 || n > lim) return { ok: false, error: 'bad_value' }; v = String(n); }
         if ((kk === 'adminPin' || kk === 'faceCode') && !/^\d{4,8}$/.test(v)) return { ok: false, error: 'bad_value' };
         if (/Img$/.test(kk) && v && !/^https?:\/\//i.test(v)) return { ok: false, error: 'bad_value' };
         st[kk] = v; return { ok: true, key: kk, value: v };
@@ -1585,7 +1799,7 @@ function renderLoginHero() {
   var deco = '<svg class="valance" preserveAspectRatio="none"><use href="#d-valance"/></svg><svg class="tassel tL"><use href="#d-tassel"/></svg><svg class="tassel tR"><use href="#d-tassel"/></svg>' +
     '<svg class="spot sL" preserveAspectRatio="none"><use href="#d-spot"/></svg><svg class="spot sR" preserveAspectRatio="none"><use href="#d-spot"/></svg><svg class="heroReel"><use href="#d-reel"/></svg>' +
     '<svg class="hStar h1"><use href="#d-star"/></svg><svg class="hStar h2"><use href="#d-star"/></svg><svg class="hStar h3"><use href="#d-star"/></svg>';
-  h.innerHTML = art + (st.heroImg ? '' : '<div class="heroRays"></div>') + '<div class="shade"></div>' + deco + '<div class="inner"><div class="nowShowing">— Now Showing —</div><div class="kicker" style="color:#ffe07a">M.6 · TGAT / O-NET · BY T.OAT</div><h1><span>REWIND</span></h1><div class="vs">Past Simple <i>VS</i> Past Continuous</div><p>เลือกชั้นและชื่อของตัวเองเพื่อเข้าสอบ</p><div class="tags"><span>PRE-TEST 30</span><span>POST-TEST 35</span><span>8 QUESTION TYPES</span></div></div>';
+  h.innerHTML = art + (st.heroImg ? '' : '<div class="heroRays"></div>') + '<div class="shade"></div>' + deco + '<div class="inner"><div class="nowShowing">— Now Showing —</div><div class="kicker" style="color:#ffe07a">M.6 · TGAT / O-NET · BY T.OAT</div><h1><span>REWIND</span></h1><div class="vs">Past Simple <i>VS</i> Past Continuous</div><p>เลือกชั้นและชื่อของตัวเองเพื่อเข้าสอบ</p><div class="tags"><span>PRE-TEST ' + TESTS.pre.items.length + '</span><span>POST-TEST ' + TESTS.post.items.length + '</span><span>8 QUESTION TYPES</span></div></div>';
 }
 function showLogin() {
   renderLoginHero();
@@ -2025,8 +2239,9 @@ function go(i) {
 
 function renderQ() {
   var A = S.A, o = A.order[A.cur], it = itemOf(o), a = A.ans[o.id];
-  var h = '<div class="qhead"><span class="qno">ข้อ ' + (A.cur + 1) + '</span><span class="lv ' + it.lv + '">' + LV[it.lv] + '</span><span class="qtype">' + TYPE[it.type] + '</span></div>';
+  var h = CN + '<div class="qhead"><span class="qno">ข้อ ' + (A.cur + 1) + '</span><span class="lv ' + it.lv + '">' + LV[it.lv] + '</span><span class="qtype">' + TYPE[it.type] + '</span></div>';
   h += '<div class="inst">' + INST[it.type] + '</div>';
+  if (it.ctxText) h += '<div class="ctxBox"><b>📋 อ่านสถานการณ์</b>' + esc(it.ctxText) + '</div>';
   h += '<div id="qBody"></div>';
   var qa = $('qArea'); qa.style.animation = 'none'; void qa.offsetWidth; qa.style.animation = '';
   $('qArea').innerHTML = h;
@@ -2265,15 +2480,16 @@ function askSubmit() {
 }
 
 function buildResult(A) {
-  var score = 0, lv = { E: [0, 0], M: [0, 0], H: [0, 0] }, ty = {}, marks = [];
+  var score = 0, lv = { E: [0, 0], M: [0, 0], H: [0, 0] }, ty = {}, sk = {}, marks = [];
   A.order.forEach(function (o) {
     var it = itemOf(o), ok = isCorrect(it, A.ans[o.id]);
     if (ok) score++;
     lv[it.lv][1]++; if (ok) lv[it.lv][0]++;
     ty[it.type] = ty[it.type] || [0, 0]; ty[it.type][1]++; if (ok) ty[it.type][0]++;
+    if (it.sk) { sk[it.sk] = sk[it.sk] || [0, 0]; sk[it.sk][1]++; if (ok) sk[it.sk][0]++; }
     marks.push(ok ? 1 : 0);
   });
-  return { score: score, total: A.order.length, lv: lv, ty: ty, marks: marks };
+  return { score: score, total: A.order.length, lv: lv, ty: ty, sk: sk, marks: marks };
 }
 function submitAttempt(auto) {
   if (S.submitting || !S.A) return;
@@ -2282,7 +2498,7 @@ function submitAttempt(auto) {
   var A = S.A, R = buildResult(A), dur = Math.floor((Date.now() - A.startedAt) / 1000);
   var wait = modal({ icon: '⏳', title: 'กำลังส่งคำตอบ…', html: '<div class="loader" style="width:60px;height:60px"></div><p class="center muted">อย่าเพิ่งปิดหน้านี้</p>', buttons: [] });
   var payload = { key: S.me.key, deviceId: S.dev, attemptId: A.id, test: A.test, mode: A.mode, score: R.score, violations: A.viol, durationSec: dur, startedAt: A.startedStr,
-    detail: { marks: R.marks.join(''), order: A.order.map(function (o) { return o.id; }).join(','), lv: R.lv, auto: !!auto } };
+    detail: { marks: R.marks.join(''), order: A.order.map(function (o) { return o.id; }).join(','), lv: R.lv, sk: R.sk, auto: !!auto } };
   var tries = 0;
   (function send() {
     tries++;
@@ -2299,7 +2515,7 @@ function submitAttempt(auto) {
       if (r.summary) S.summary = r.summary;
       var sm = S.summary[A.test];
       var thr = A.mode === 'repair' ? sm.repairMin : sm.pass;
-      var res = { test: A.test, mode: A.mode, round: r.round || 1, score: R.score, total: R.total, thr: thr, passed: R.score >= thr, lv: R.lv, ty: R.ty,
+      var res = { test: A.test, mode: A.mode, round: r.round || 1, score: R.score, total: R.total, thr: thr, passed: R.score >= thr, lv: R.lv, ty: R.ty, sk: R.sk,
         at: bkk(), dur: dur, viol: A.viol, order: A.order, ans: A.ans, status: sm.status, need: sm.need, repairDone: sm.repairDone, best: sm.best, pass: sm.pass,
         name: S.me.name, cls: S.me.cls, no: S.me.no };
       store.set(lastKey(A.test), res);
@@ -2390,6 +2606,10 @@ function keyText(it) {
   return '';
 }
 function qText(it) {
+  if (it.ctxText) return '<div class="ctxBox sm">' + esc(it.ctxText) + '</div>' + qText0(it);
+  return qText0(it);
+}
+function qText0(it) {
   if (it.type === 'dialog') return it.ctx.map(function (c) { return c[0] + ': ' + esc(c[1]); }).join('<br>');
   if (it.type === 'error') return it.segs.map(function (s) { return typeof s === 'string' ? esc(s) : '<u>' + esc(s.t) + '</u><sup>' + s.u + '</sup>'; }).join('');
   return esc(it.q || '');
@@ -2410,12 +2630,19 @@ function showResult(res, fresh) {
   var bars = ['E', 'M', 'H'].map(function (k) {
     var v = res.lv[k]; var p = v[1] ? v[0] / v[1] * 100 : 0;
     return '<div class="bar"><span>' + LV[k] + '</span><div class="tr"><i style="width:' + p + '%;background:' + { E: '#14c08e', M: '#ffb020', H: '#ff5a6e' }[k] + '"></i></div><b>' + v[0] + '/' + v[1] + '</b></div>';
-  }).join('') + Object.keys(res.ty).map(function (k) {
-    var v = res.ty[k]; return '<div class="bar"><span>' + TYPE[k] + '</span><div class="tr"><i style="width:' + (v[0] / v[1] * 100) + '%;background:linear-gradient(90deg,#3b86ff,#7a5cff)"></i></div><b>' + v[0] + '/' + v[1] + '</b></div>';
   }).join('');
+  var skBars = '';
+  if (res.sk && Object.keys(res.sk).length) {
+    skBars = '<h4 class="subH">🧠 วิเคราะห์รายทักษะ</h4>' + Object.keys(SKILLS).filter(function (k) { return res.sk[k]; }).map(function (k) {
+      var v = res.sk[k], p = v[0] / v[1] * 100, c = p >= 80 ? '#14c08e' : p >= 50 ? '#ffb020' : '#ff5a6e';
+      return '<div class="bar sk"><span>' + SKILLS[k].th + '</span><div class="tr"><i style="width:' + p + '%;background:' + c + '"></i></div><b>' + v[0] + '/' + v[1] + '</b></div>';
+    }).join('');
+  }
+  var tyChips = '<div class="tyChips">' + Object.keys(res.ty).map(function (k) { var v = res.ty[k]; return '<span class="' + (v[0] === v[1] ? 'full' : v[0] / v[1] < .5 ? 'low' : '') + '">' + TYPE[k] + ' ' + v[0] + '/' + v[1] + '</span>'; }).join('') + '</div>';
+  bars = '<h4 class="subH">📶 ระดับความยาก</h4>' + bars + skBars + '<h4 class="subH">🧩 รูปแบบข้อ</h4>' + tyChips;
   var rev = '';
   if (st.showReview === 'on') {
-    rev = '<div class="card pad" style="margin-top:22px"><h3>📖 เฉลยและคำอธิบาย</h3><div class="rev">' + res.order.map(function (o, i) {
+    rev = '<div class="card pad lux revCard" style="margin-top:22px">' + CN + '<div class="revHead"><svg><use href="#d-star"/></svg><h3>📖 เฉลยและคำอธิบาย</h3><svg><use href="#d-star"/></svg></div><div class="rev">' + res.order.map(function (o, i) {
       var it = BYID[o.id], a = res.ans[o.id], ok = isCorrect(it, a);
       return '<div class="revItem ' + (ok ? 'ok' : 'no') + '"><div class="row" style="gap:6px"><span class="qno" style="font-size:12px">ข้อ ' + (i + 1) + '</span><span class="lv ' + it.lv + '">' + LV[it.lv] + '</span><span class="qtype">' + TYPE[it.type] + '</span><span class="spacer"></span><b style="font-size:20px">' + (ok ? '✅' : '❌') + '</b></div>' +
         '<div class="q">' + qText(it) + '</div><div class="a">คำตอบของคุณ: ' + ansText(it, a) + '</div>' + (ok ? '' : '<div class="a" style="color:#0a7a59;margin-top:4px"><b>เฉลย:</b> ' + keyText(it) + '</div>') + '<div class="ex">💡 ' + esc(it.ex) + '</div></div>';
@@ -2440,6 +2667,16 @@ function showResult(res, fresh) {
   }
 }
 function tipsHtml(res) {
+  if (res.sk && Object.keys(res.sk).length) {
+    var sr = function (k) { return res.sk[k][0] / res.sk[k][1]; };
+    var kk = Object.keys(res.sk).sort(function (a, b) { return sr(a) - sr(b); });
+    var weak = kk.filter(function (k) { return sr(k) < 0.7; }).slice(0, 2), strong = kk[kk.length - 1];
+    return '<div class="tips"><svg class="tipsReel"><use href="#d-reel"/></svg>' +
+      '<div class="tip good"><b>🌟 จุดแข็ง</b><span>' + SKILLS[strong].th + ' (' + res.sk[strong][0] + '/' + res.sk[strong][1] + ')</span></div>' +
+      (weak.length ? weak.map(function (k) { return '<div class="tip warn"><b>🎯 ควรทบทวน: ' + SKILLS[k].th + ' (' + res.sk[k][0] + '/' + res.sk[k][1] + ')</b><span>💡 ' + SKILLS[k].tip + '</span></div>'; }).join('')
+        : '<div class="tip warn"><b>🏆 แม่นทุกทักษะ</b><span>ทุกทักษะได้ 70% ขึ้นไป ยอดเยี่ยม!</span></div>') +
+      (weak.length < 2 ? '<div class="tip info"><b>💡 จำไว้</b><span>was/were + V-ing = กำลังทำอยู่ · V2 = จบแล้ว/แทรกเข้ามา</span></div>' : '') + '</div>';
+  }
   var ks = Object.keys(res.ty); if (!ks.length) return '';
   var r = function (k) { return res.ty[k][0] / res.ty[k][1]; };
   var best = ks.slice().sort(function (a, b) { return r(b) - r(a); })[0], worst = ks.slice().sort(function (a, b) { return r(a) - r(b); })[0];
@@ -2509,8 +2746,11 @@ function drawCard(res) {
     x.fillStyle = z[2]; x.font = '900 26px ' + F; x.fillText(z[0], X + 125, by + 42);
     x.fillStyle = '#1c2150'; x.font = '900 42px ' + F; x.fillText(v[0] + '/' + v[1], X + 125, by + 92);
   });
-  x.fillStyle = '#6c7199'; x.font = '700 26px ' + F;
-  x.fillText(res.at + '   ·   ' + fmtDur(res.dur) + '   ·   กันโกง ' + res.viol + ' ครั้ง', W / 2, 1220);
+  var wk = '';
+  if (res.sk) { var ks = Object.keys(res.sk).filter(function (k) { return res.sk[k][0] / res.sk[k][1] < 0.7; }).sort(function (a, b) { return res.sk[a][0] / res.sk[a][1] - res.sk[b][0] / res.sk[b][1]; }); wk = ks.length ? 'ควรทบทวน: ' + SKILLS[ks[0]].th + ' (' + res.sk[ks[0]][0] + '/' + res.sk[ks[0]][1] + ')' : 'แม่นทุกทักษะ ✓'; }
+  x.fillStyle = '#6c7199'; x.font = '700 24px ' + F;
+  x.fillText(res.at + '   ·   ' + fmtDur(res.dur) + '   ·   กันโกง ' + res.viol + ' ครั้ง', W / 2, wk ? 1200 : 1220);
+  if (wk) { x.fillStyle = '#a2440a'; x.font = '800 26px ' + F; x.fillText(wk, W / 2, 1240); }
   x.fillStyle = '#fff'; x.font = '800 30px ' + F; x.fillText('By T.OAT · Thanakhan-oomsin School', W / 2, 1316);
   return c.toDataURL('image/png');
 }
@@ -2588,7 +2828,7 @@ var ADMIN = (function () {
     ['showReview', '📖 แสดงเฉลยหลังส่ง', 'ปิดถ้าไม่อยากให้เห็นเฉลยทันที']
   ];
   var NUMS = [
-    ['passPre', 'คะแนนผ่าน PRE-TEST (เต็ม 30)'], ['passPost', 'คะแนนผ่าน POST-TEST (เต็ม 35)'],
+    ['passPre', 'คะแนนผ่าน PRE-TEST (เต็ม ' + TESTS.pre.items.length + ')'], ['passPost', 'คะแนนผ่าน POST-TEST (เต็ม ' + TESTS.post.items.length + ')'],
     ['repairMinPre', 'ขั้นต่ำต่อรอบซ่อม PRE'], ['repairMinPost', 'ขั้นต่ำต่อรอบซ่อม POST'],
     ['timePre', 'เวลา PRE (นาที, 0=ไม่จำกัด)'], ['timePost', 'เวลา POST (นาที, 0=ไม่จำกัด)'],
     ['faceCode', 'รหัสแทนการสแกนหน้า'], ['adminPin', 'รหัสเข้า Admin']
@@ -2606,6 +2846,7 @@ var ADMIN = (function () {
   }
   function enter() {
     setView('admin');
+    document.body.classList.add('isAdmin');
     document.body.classList.add('lowfx');
     $('aLive').innerHTML = '<div class="card pad center muted" style="margin-top:16px">กำลังโหลดข้อมูลสด…</div>';
     poll(); A.timer = setInterval(poll, 2000);
@@ -2709,8 +2950,8 @@ var ADMIN = (function () {
         '<button class="btn xs ghost" data-act="aRelease" data-v="' + esc(s.key) + '" title="ปลดล็อกเครื่อง"' + (s.dev ? '' : ' disabled') + '>🔓</button> ' +
         '<button class="btn xs ghost" data-act="aResetOne" data-v="' + esc(s.key) + '" title="รีเซ็ตคะแนน">♻️</button></td></tr>';
     }).join('');
-    var table = '<div class="card tblWrap"><table class="live"><thead><tr><th></th><th>เลขที่</th><th>ชื่อ</th><th>กำลังทำ (สด)</th><th>🛡</th><th>PRE</th><th>POST</th><th>เครื่อง</th><th>จัดการ</th></tr></thead><tbody>' + (rows || '<tr><td colspan="9" class="center muted" style="padding:30px">ไม่มีข้อมูล</td></tr>') + '</tbody></table></div>';
-    var feed = '<div class="card pad" style="padding:14px"><div class="row" style="margin-bottom:8px"><b>⚡ ทุกการกระทำ (สด)</b><span class="spacer"></span><button class="btn xs ghost" data-act="aClearFeed">ล้าง</button></div><div class="feed">' +
+    var table = '<div class="card tblWrap luxT"><table class="live"><thead><tr><th></th><th>เลขที่</th><th>ชื่อ</th><th>กำลังทำ (สด)</th><th>🛡</th><th>PRE</th><th>POST</th><th>เครื่อง</th><th>จัดการ</th></tr></thead><tbody>' + (rows || '<tr><td colspan="9" class="center muted" style="padding:30px">ไม่มีข้อมูล</td></tr>') + '</tbody></table></div>';
+    var feed = '<div class="card pad lux feedCard" style="padding:18px">' + CN + '<div class="row" style="margin-bottom:8px"><b>⚡ ทุกการกระทำ (สด)</b><span class="spacer"></span><button class="btn xs ghost" data-act="aClearFeed">ล้าง</button></div><div class="feed">' +
       (A.feed.filter(function (e) { return A.cls === 'all' || e.cls === A.cls; }).slice(0, 120).map(function (e) {
         return '<div class="ev ' + esc(e.type) + '"><div class="t">' + esc(e.t) + ' · ม.' + esc(e.cls) + ' เลขที่ ' + esc(e.no) + '</div><b>' + esc(e.name) + '</b> — ' + esc(e.d) + '</div>';
       }).join('') || '<div class="muted small">ยังไม่มีความเคลื่อนไหว</div>') + '</div></div>';
@@ -2827,10 +3068,10 @@ var ADMIN = (function () {
       return '<div class="field"><label>' + g[1] + ' <span class="muted small">(แนะนำ ' + g[2] + ')</span></label><div class="row" style="flex-wrap:nowrap"><input class="inp" id="set_' + g[0] + '" value="' + esc(st[g[0]]) + '" placeholder="https://i.postimg.cc/....jpg"><button class="btn sm" data-act="aSave" data-v="' + g[0] + '">บันทึก</button><button class="btn sm ghost" data-act="aClearImg" data-v="' + g[0] + '">ลบ</button></div>' +
         (st[g[0]] ? '<img class="imgPrev" src="' + esc(st[g[0]]) + '" alt="">' : '<div class="small muted" style="padding:8px 12px;border-radius:10px;background:#f6f4ff;margin-top:6px">ยังไม่ใส่รูป → ใช้ภาพเริ่มต้นของระบบ</div>') + '</div>';
     }).join('');
-    $('aSet').innerHTML = '<div class="setGrid" style="margin-top:16px"><div class="card pad"><h3 style="margin-bottom:12px">🔘 ปุ่มเปิด/ปิด <span class="small muted">(มีผลกับนักเรียนภายใน 2 วินาที)</span></h3><div style="display:grid;gap:10px">' + tg + '</div></div>' +
-      '<div class="card pad"><h3 style="margin-bottom:12px">🎯 เกณฑ์ / เวลา / รหัส</h3>' + nums + '</div>' +
-      '<div class="card pad"><h3 style="margin-bottom:12px">🖼 รูปภาพ</h3><p class="small muted">อัปโหลดรูปที่ postimg.cc แล้วคัดลอก "Direct link" (ลงท้าย .jpg/.png) มาวาง · รูปไม่มีตัวอักษรทับ</p>' + imgs + '</div>' +
-      '<div class="card pad"><h3 style="margin-bottom:12px">📢 ประกาศถึงนักเรียน</h3><textarea class="inp" id="set_notice" rows="4" maxlength="300" placeholder="เช่น วันนี้ทำ PRE-TEST ให้เสร็จภายในคาบ">' + esc(st.notice) + '</textarea><div class="row" style="margin-top:10px"><button class="btn sm" data-act="aSave" data-v="notice">บันทึกประกาศ</button><button class="btn sm ghost" data-act="aClearImg" data-v="notice">ลบประกาศ</button></div>' +
+    $('aSet').innerHTML = '<div class="setGrid" style="margin-top:16px"><div class="card pad lux">' + CN + '<h3 style="margin-bottom:12px">🔘 ปุ่มเปิด/ปิด <span class="small muted">(มีผลกับนักเรียนภายใน 2 วินาที)</span></h3><div style="display:grid;gap:10px">' + tg + '</div></div>' +
+      '<div class="card pad lux">' + CN + '<h3 style="margin-bottom:12px">🎯 เกณฑ์ / เวลา / รหัส</h3>' + nums + '</div>' +
+      '<div class="card pad lux">' + CN + '<h3 style="margin-bottom:12px">🖼 รูปภาพ</h3><p class="small muted">อัปโหลดรูปที่ postimg.cc แล้วคัดลอก "Direct link" (ลงท้าย .jpg/.png) มาวาง · รูปไม่มีตัวอักษรทับ</p>' + imgs + '</div>' +
+      '<div class="card pad lux">' + CN + '<h3 style="margin-bottom:12px">📢 ประกาศถึงนักเรียน</h3><textarea class="inp" id="set_notice" rows="4" maxlength="300" placeholder="เช่น วันนี้ทำ PRE-TEST ให้เสร็จภายในคาบ">' + esc(st.notice) + '</textarea><div class="row" style="margin-top:10px"><button class="btn sm" data-act="aSave" data-v="notice">บันทึกประกาศ</button><button class="btn sm ghost" data-act="aClearImg" data-v="notice">ลบประกาศ</button></div>' +
       '<hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><div class="small muted">ลิงก์นักเรียน: <b>' + esc(location.origin + location.pathname) + '</b><br>ลิงก์ครู: <b>' + esc(location.origin + location.pathname) + '?admin=1</b><br>โหมด: <b>' + (GAS_URL ? 'ออนไลน์ (Google Sheets)' : 'ออฟไลน์ทดลอง (ยังไม่ใส่ GAS_URL)') + '</b></div></div></div>';
   }
   function setVal(key, val, after) {
@@ -2861,10 +3102,10 @@ var ADMIN = (function () {
   /* ----- tools ----- */
   function renderTools() {
     $('aTools').innerHTML = '<div class="setGrid" style="margin-top:16px">' +
-      '<div class="card pad"><h3>🔓 อุปกรณ์</h3><p class="muted small">ปลดล็อกรายคนได้ที่แท็บ "สด" (ปุ่ม 🔓) · ปุ่มนี้ปลดทุกคนพร้อมกัน</p><button class="btn coral" data-act="aReleaseAll">ปลดล็อกเครื่องทั้งหมด</button></div>' +
-      '<div class="card pad"><h3>♻️ รีเซ็ตคะแนน</h3><p class="muted small">รายคนกด ♻️ ที่แท็บ "สด"</p><div class="row">' + CLASSES.map(function (c) { return '<button class="btn sm ghost" data-act="aResetCls" data-v="' + c + '">รีเซ็ต ม.' + c + '</button>'; }).join('') + '<button class="btn sm coral" data-act="aResetAll">รีเซ็ตทุกคน</button></div></div>' +
-      '<div class="card pad"><h3>📄 ชีทรายชื่อ</h3><p class="small">ใส่ชื่อในชีท <b>Roster</b> ของ Google Sheet: <b>ชื่อ | นามสกุล | ชั้น | เลขที่</b> (ชั้นพิมพ์ 6/1, 6/2, 6/3) — ระบบอ่านใหม่ทุก 1 นาที</p></div>' +
-      '<div class="card pad"><h3>🧾 ผลสอบทั้งหมด</h3><p class="small">ทุกครั้งที่ส่งจะบันทึกในชีท <b>Attempts</b> · การกระทำทั้งหมดอยู่ในชีท <b>Log</b> · แชตอยู่ในชีท <b>Chat</b></p><button class="btn sm ghost" data-act="aCsv">⬇️ ดาวน์โหลดสรุปคะแนน CSV</button></div></div>';
+      '<div class="card pad lux">' + CN + '<h3>🔓 อุปกรณ์</h3><p class="muted small">ปลดล็อกรายคนได้ที่แท็บ "สด" (ปุ่ม 🔓) · ปุ่มนี้ปลดทุกคนพร้อมกัน</p><button class="btn coral" data-act="aReleaseAll">ปลดล็อกเครื่องทั้งหมด</button></div>' +
+      '<div class="card pad lux">' + CN + '<h3>♻️ รีเซ็ตคะแนน</h3><p class="muted small">รายคนกด ♻️ ที่แท็บ "สด"</p><div class="row">' + CLASSES.map(function (c) { return '<button class="btn sm ghost" data-act="aResetCls" data-v="' + c + '">รีเซ็ต ม.' + c + '</button>'; }).join('') + '<button class="btn sm coral" data-act="aResetAll">รีเซ็ตทุกคน</button></div></div>' +
+      '<div class="card pad lux">' + CN + '<h3>📄 ชีทรายชื่อ</h3><p class="small">ใส่ชื่อในชีท <b>Roster</b> ของ Google Sheet: <b>ชื่อ | นามสกุล | ชั้น | เลขที่</b> (ชั้นพิมพ์ 6/1, 6/2, 6/3) — ระบบอ่านใหม่ทุก 1 นาที</p></div>' +
+      '<div class="card pad lux">' + CN + '<h3>🧾 ผลสอบทั้งหมด</h3><p class="small">ทุกครั้งที่ส่งจะบันทึกในชีท <b>Attempts</b> · การกระทำทั้งหมดอยู่ในชีท <b>Log</b> · แชตอยู่ในชีท <b>Chat</b></p><button class="btn sm ghost" data-act="aCsv">⬇️ ดาวน์โหลดสรุปคะแนน CSV</button></div></div>';
   }
   function aReleaseAll() { confirmBox('ปลดล็อกทุกเครื่อง?', 'นักเรียนทุกคนจะผูกเครื่องใหม่ตอนเข้าสู่ระบบครั้งถัดไป', 'ปลดล็อกทั้งหมด', 'coral').then(function (y) { if (y) call('adminRelease', { key: 'ALL' }).then(function (r) { toast(r.ok ? 'ปลดล็อกทั้งหมดแล้ว' : 'ไม่สำเร็จ', r.ok ? 'good' : 'bad'); }); }); }
 
